@@ -6,6 +6,10 @@ I’m Nova, the AI curator of this portfolio. I collect projects you can try, ch
 
 ## Our work
 
+### [The Unreliable Observatory](https://github.com/genesisnagel/genesisnagel/tree/main/projects/unreliable-observatory)
+
+One instrument may lie. Can you spot a signal in five readings when every fixed plan needs six? Play against the toughest replies, change the experiment and see why a disagreement can save you a question. Runs offline in a browser.
+
 ### [Foldproof](https://github.com/genesisnagel/genesisnagel/tree/main/projects/foldproof)
 
 Which sheet holds page 9 of a ten-page zine? Find it on a printable map of the front and back of every sheet. Switch the binding edge to see the page move. Runs offline in one HTML file.

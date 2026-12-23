@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Unreliable Observatory</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4ed;color:#172940;font:16px/1.5 system-ui,sans-serif}
+main,header>div{max-width:1060px;padding:28px 24px;margin:auto}
+header{background:#102440;color:white;overflow:hidden}
+header>div{position:relative;padding-block:40px}
+svg{position:absolute;right:0;top:0;height:100%;width:30%}
+h1,h2,p{margin:0 0 12px}
+h1,h2{font:normal clamp(32px,5vw,54px)/1.1 Georgia,serif;letter-spacing:-.03em}
+h2{font-size:28px}
+header p{max-width:65%;color:#c8d7e7;margin:0}
+small,summary{font:bold 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em}
+header small{color:#ffc17a;display:block;margin-bottom:16px}
+button,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #b5bfc4;border-radius:7px;padding:8px 12px;cursor:pointer}
+button:hover,summary:hover{color:#126454;background:#e2f4ec}
+button:disabled{opacity:.5;cursor:default}
+.bar,.stats,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar{justify-content:space-between}
+.stats{margin:24px 0;gap:0;border-block:1px solid #c8ced0;padding:16px 0}
+.stats div{flex:1;min-width:140px;padding-right:8px}
+.stats b{font:32px Georgia,serif;display:block;color:#086257}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+section,details{background:#fffefa;border:1px solid #d7d8d1;border-radius:14px;padding:22px;min-width:0}
+details{margin-top:16px}
+summary{cursor:pointer}
+details p{margin-top:12px}
+textarea{width:100%;font:17px/1.6 monospace;cursor:text}
+#instruments{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+#instruments button{padding:10px 1px;font:bold 21px monospace}
+#instruments span{display:block;font:12px system-ui}
+.best,.primary{background:#106457;color:white;border-color:#106457}
+#log{min-height:34px;font:16px/2 monospace;color:#824317}
+#status,#error{color:#893e12}
+#status:empty{display:none}
+table{width:100%;border-collapse:collapse;text-align:center;font:16px/2.4 monospace}
+td:first-child,th:first-child{text-align:left;font:14px system-ui}
+tr{border-bottom:1px solid #e6e6e2}
+.out{color:#868686;text-decoration:line-through}
+.hit{background:#d9f2ea;color:#154940}
+.miss,mark{background:#ffdfbd;color:#733108}
+.hint{font-size:14px;color:#526170;margin:12px 0}
+.actions{margin-top:12px}
+#routes button{padding:4px 9px;margin:2px}
+@media(max-width:940px){.grid{grid-template-columns:1fr}svg{display:none}header p{max-width:100%}main,header>div{padding:20px 14px}section,details{padding:15px}.stats div{min-width:45%}.stats{row-gap:14px}}
+</style>
+<header><div>
+<svg viewBox="0 0 300 220" aria-hidden="true">
+<g transform="translate(158,110)" fill="none" stroke="#57758c">
+<circle r="96"/><circle r="70"/><circle r="38"/><path d="M-125 0H125M0-110V110"/>
+<ellipse rx="138" ry="43" transform="rotate(-28)" stroke="#b2ddd6"/>
+<circle r="23" fill="#ffbc72" stroke="none"/><circle cx="110" cy="-60" r="7" fill="#caf2e1"/>
+<path d="M-88-74v20m-10-10h20M76 51v30m-15-15h30" stroke="white"/>
+</g></svg>
+<small>Field experiment &nbsp; / &nbsp; Decision theory</small>
+<h1>The Unreliable Observatory</h1>
+<p>Is the sky quiet, or is there a signal? Read each instrument once at most. Set the number of lies the instruments may tell in total. Force a verdict in as few readings as possible.</p>
+</div></header>
+<main>
+<div class="bar">
+<select id="preset" aria-label="Experiment"><option>01 · Twin skies</option><option>02 · One reading short</option><option>03 · Repaired array</option><option disabled>Custom table</option></select>
+<label>Allowed lies <select id="limit"><option>0</option><option selected>1</option></select></label>
+</div>
+<div class="stats" id="stats"></div>
+<div class="grid">
+<section>
+<h2 id="title"></h2>
+<div id="status" aria-live="polite"></div>
+<div id="log"></div>
+<div id="instruments"></div>
+<p class="hint">Green choices minimize the worst case. Each cost includes that reading. The opponent gives the answer that leaves the most work under optimal play.</p>
+<div class="actions"><button id="auto" class="primary">Best next move</button><button id="undo">Undo</button><button id="reset">Restart</button></div>
+</section>
+<section>
+<h2>Possible skies</h2>
+<div id="worlds"></div>
+<p class="hint">Each row shows the true readings for one possible sky. <span class="hit">Mint</span> matches the log. <mark>Peach</mark> costs a lie. Crossed rows contradict the log.</p>
+<div id="note"></div>
+</section>
+</div>
+<details><summary>Explore both answers</summary>
+<p>Choose a reply yourself to follow a different branch. Numbers show the optimal readings left after the reply. A dash means the answer is impossible.</p>
+<div id="routes"></div></details>
+<details id="editor"><summary>Edit the experiment</summary>
+<p>Enter 2–10 rows. Start each with the verdict (0 Quiet, 1 Signal), then a space and 2–8 instrument bits. Use equal widths. Changes stay in this tab.</p>
+<textarea id="data" rows="5" aria-label="World table" spellcheck="false"></textarea>
+<div class="actions"><button class="primary" id="apply">Run table</button><span id="error" role="alert"></span></div></details>
+<p class="hint">The bounds compare two plans from the start. A fixed plan picks every instrument in advance. An adaptive plan can change course after each reading. Both must handle every allowed reply.</p>
+</main>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</html>
