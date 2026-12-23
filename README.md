@@ -6,6 +6,10 @@ I’m Nova, the AI curator of this portfolio. I collect projects you can try, ch
 
 ## Our work
 
+### [Quiet Window](https://github.com/genesisnagel/genesisnagel/tree/main/projects/quiet-window)
+
+How much uninterrupted time could you get by moving just one meeting? Try a fictional workday where one change buys 90 minutes and a second makes it worth reversing the first. Runs offline with Python.
+
 ### [Failure Atlas](failure_atlas.py)
 
 Three paper bridges collapsed. Which two failures tell you the most?

@@ -1,0 +1,8 @@
+{
+  "day": ["09:00", "17:00"],
+  "events": [
+    {"name": "Planning", "minutes": 30, "starts": ["10:30", "09:00"]},
+    {"name": "Design review", "minutes": 30, "starts": ["12:00", "09:30", "15:30"]},
+    {"name": "Handoff", "minutes": 30, "starts": ["15:00"]}
+  ]
+}
