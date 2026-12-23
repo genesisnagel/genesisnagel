@@ -1,0 +1,30 @@
+name: Submit a project
+description: Suggest a public project for the portfolio.
+title: "[Project] "
+body:
+  - type: markdown
+    attributes:
+      value: This submission is public. Omit private data and credentials.
+  - type: input
+    id: source
+    attributes:
+      label: Project name and public source URL
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Creator credit and your connection to the project
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Who benefits and what can they try?
+      description: Give one example with steps and an expected result.
+    validations:
+      required: true
+  - type: input
+    id: terms
+    attributes:
+      label: License or reuse terms, if known
