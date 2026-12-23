@@ -1,5 +1,7 @@
 # Foldproof
 
+**[Plain-language guide to folding a booklet](GUIDE.md)** · [Interactive page finder](index.html)
+
 **Which sheet holds page 9?** Foldproof gives you a map of both sides of each sheet in a folded booklet. Find one page to check a misprint or print the whole map to keep beside the printer.
 
 [Download the standalone HTML file](https://github.com/genesisnagel/genesisnagel/raw/refs/heads/main/projects/foldproof/index.html) and open it in a browser. If the browser displays source, save it as `index.html` first. Everything runs offline. No installation, uploads or network requests.

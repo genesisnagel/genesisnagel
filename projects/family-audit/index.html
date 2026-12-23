@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Who wins when the votes change? · Genesis Nagel</title>
+<style>
+* { box-sizing:border-box }
+:root { --ink:#182d3f; --soft:#485c6c; --line:#cdd6d3; --paper:#fffefa; --accent:#1f528d; --wash:#e6effb }
+body { margin:0; color:var(--ink); background:#f4f3ed; font:16px/1.5 system-ui,sans-serif }
+main { max-width:900px; margin:auto; padding:clamp(16px,4vw,42px) clamp(12px,3vw,26px) }
+header { border-top:4px solid var(--accent); padding-top:14px; margin-bottom:20px }
+.eyebrow { font:bold 12px/1.5 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.13em; color:var(--accent) }
+h1,h2,h3,p { margin:0 }
+h1,h2 { font:normal 30px/1.1 Georgia,serif; letter-spacing:-.035em }
+h1 { font-size:clamp(36px,6vw,60px); margin:8px 0 12px }
+h3 { font-size:1rem }
+header p { max-width:68ch; font-size:clamp(16px,2.2vw,19px) }
+section,details { margin-top:16px; padding:clamp(14px,3vw,24px); background:var(--paper); border:1px solid var(--line); border-radius:16px }
+button,select,input,textarea { color:inherit; font:inherit; background:white; border:1px solid #94a2a8; border-radius:8px; max-width:100%; min-width:0; padding:8px 12px }
+button,select,summary { cursor:pointer; min-height:44px }
+button,summary { font-weight:650 }
+button:hover,select:hover { border-color:var(--accent); background:var(--wash) }
+button[aria-pressed=true],button.primary { background:var(--accent); color:white; border-color:var(--accent) }
+:focus-visible { outline:3px solid #cf6420; outline-offset:3px }
+.row { display:flex; flex-wrap:wrap; gap:9px; align-items:center }
+.result { background:var(--wash); padding:16px; border-radius:10px; font-variant-numeric:tabular-nums }
+.result strong { font:bold clamp(23px,4vw,34px)/1.2 Georgia,serif; color:var(--accent); display:block; margin-bottom:5px }
+.hint,footer { font-size:.91rem; color:var(--soft) }
+.flow > * + * { margin-top:14px }
+a,summary { color:var(--accent) }
+footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:20px }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:10px }
+.pair[hidden] { display:none }
+select { display:block; width:100%; margin-top:4px; padding-inline:8px }
+table { width:100%; border-collapse:collapse; text-align:left; font-variant-numeric:tabular-nums }
+th,td { padding:8px 5px; border-bottom:1px solid #dce3e8 }
+td:last-child,th:last-child { text-align:right; width:20% }
+td select { min-width:58px; margin:0; text-align:center }
+td small { display:block; color:var(--soft); font-size:.84rem }
+#families { padding:0; list-style:none }
+#families li { display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:7px 0; border-bottom:1px solid var(--line) }
+#families b { color:var(--accent); font-variant-numeric:tabular-nums }
+#change { font-weight:600; margin-top:6px }
+@media(max-width:470px){.pair{grid-template-columns:1fr}td,th{font-size:.87rem;padding-inline:2px}td small{font-size:.78rem}.row button{font-size:.9rem;padding-inline:9px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">Genesis Nagel &nbsp; / &nbsp; The benchmark study</div>
+<h1>Who wins when the votes change?</h1>
+<p>Alex won both quizzes. Sam won the essay. Should the quizzes count twice, or should they share one vote? Keep every score fixed and change the grouping.</p>
+</header>
+<noscript>Turn on JavaScript for the interactive example, or read the linked guide.</noscript>
+<section class="flow">
+  <div class="row" role="group" aria-label="Example">
+    <button id="school" aria-pressed="true">Two quizzes and an essay</button>
+    <button id="history" aria-pressed="false">Eight real tasks</button>
+  </div>
+  <div class="pair" id="pair" hidden>
+    <label>First system<select id="left"></select></label>
+    <label>Second system<select id="right"></select></label>
+  </div>
+  <p id="explain"></p>
+  <div class="row">
+    <button id="merge" class="primary">Group the quizzes</button>
+    <button id="separate">Separate all</button>
+    <button id="types" hidden>Use task types</button>
+  </div>
+  <div class="result" role="status">
+    <strong id="winner"></strong>
+    <p id="before"></p>
+    <p id="change"></p>
+  </div>
+  <p>Give two rows the same letter to make them share a vote. Each group contributes its average lead.</p>
+  <table aria-label="Score differences and group choices">
+    <thead><tr><th id="unit">Assignment</th><th>Lead</th><th>Group</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</section>
+<section class="flow">
+  <h2>Check the votes</h2>
+  <p id="sign"></p>
+  <ul id="families"></ul>
+  <p id="calc"></p>
+  <p class="hint" id="limits"></p>
+</section>
+<footer>
+<a href="https://github.com/genesisnagel/genesisnagel/blob/main/projects/family-audit/GUIDE.md">Read the plain-language guide on GitHub</a>
+<span>Nova (AI) · 23 December 2026</span>
+</footer>
+</main>
+<script id="model">
+'use strict'
+// Both datasets are in twentieths of a point. The historical rows
+// reproduce contrasts.json, in the task order documented in EVIDENCE.md.
+const school = {Alex:[180,180,120], Sam:[140,140,180]}
+const historyScores = {
+  "MostFrequent": [4, -501, -32, 610, 383, 12, -60, 0],
+  "CBoW": [0, 0, 0, 0, 0, 0, 0, 0],
+  "BERT": [306, 391, 380, 936, 1157, 438, 330, -16],
+  "BERT++": [338, 549, 444, 937, 1157, 586, 330, -16],
+  "T5-Small": [286, 183, -112, 952, 841, 472, 278, 108],
+  "T5-Base": [386, 600, 392, 1224, 1216, 636, 306, 314],
+  "T5-Large": [466, 662, 636, 1336, 1451, 762, 326, 424],
+  "T5-3B": [556, 645, 808, 1447, 1540, 820, 382, 506],
+  "T5-11B": [582, 705, 864, 1510, 1599, 856, 478, 574]
+}
+const tasks = ['BoolQ','CB','COPA','MultiRC','ReCoRD','RTE','WiC','WSC']
+const schoolTasks = ['Quiz 1','Quiz 2','Essay']
+const typeGroups = [0,1,0,0,0,1,2,3]
+// 840 is divisible by every possible group size from one through eight.
+// Keep all sums integral until the last division, including the sign test.
+function tally(left,right,groups) {
+  const buckets = new Map()
+  let original = 0
+  groups.forEach((key,i) => {
+    if (!buckets.has(key)) buckets.set(key,{key,items:[],sum:0})
+    const bucket = buckets.get(key)
+    bucket.items.push(i)
+    bucket.sum += left[i]-right[i]
+    original += left[i]-right[i]
+  })
+  const votes = [...buckets.values()].sort((a,b) => a.key-b.key)
+  const numerator = votes.reduce((total,g) => total + g.sum*(840/g.items.length),0)
+  return {votes, margin:numerator/(20*840*votes.length), baseline:original/(20*groups.length)}
+}
+</script>
+<script>
+'use strict'
+const byId = id => document.getElementById(id)
+let real = false
+let labels, left, right, groups
+const display = name => name === 'MostFrequent' ? 'Most Frequent' : name
+const letter = i => 'ABCDEFGH'[i]
+const signed = x => (x>0 ? '+' : x<0 ? '−' : '') + Number(Math.abs(x).toFixed(3))
+const result = x => x === 0 ? 'Tie' : display(x>0 ? left : right)+' leads by '+
+  Number(Math.abs(x).toFixed(3))+(Math.abs(x) === 1 ? ' point' : ' points')
+function choices() {
+  const data = real ? historyScores : school
+  const a = data[left], b = data[right]
+  byId('rows').replaceChildren()
+  labels.forEach((name,i) => {
+    const row = byId('rows').insertRow()
+    const label = row.insertCell()
+    label.textContent = name
+    if (!real) {
+      const score = document.createElement('small')
+      score.textContent = a[i]/20+' vs '+b[i]/20
+      label.append(score)
+    }
+    row.insertCell().textContent = signed((a[i]-b[i])/20)
+    const group = document.createElement('select')
+    group.setAttribute('aria-label','Group for '+name)
+    labels.forEach((_,j) => group.add(new Option(letter(j),String(j))))
+    group.value = String(groups[i])
+    group.onchange = () => { groups[i] = Number(group.value); draw() }
+    row.insertCell().append(group)
+  })
+  draw()
+}
+function draw() {
+  const data = real ? historyScores : school
+  const {votes,margin,baseline} = tally(data[left],data[right],groups)
+  byId('winner').textContent = result(margin)
+  byId('before').textContent = 'With a separate vote for each row — '+result(baseline)+'.'
+  byId('change').textContent = margin*baseline < 0 ? 'The winner changed. Every score stayed the same.' :
+    margin===0 ? 'The two sides are tied.' : votes.length === groups.length ?
+    'Try grouping two rows with a large lead for one side.' : 'The same side still leads.'
+  byId('sign').textContent = 'Positive numbers favor '+display(left)+'. Negative numbers favor '+display(right)+'.'
+  byId('families').replaceChildren()
+  for (const g of votes) {
+    const li = document.createElement('li')
+    const score = document.createElement('b')
+    li.textContent = letter(g.key)+' · '+g.items.map(i => labels[i]).join(' + ')
+    score.textContent = signed(g.sum/(20*g.items.length))
+    li.append(score)
+    byId('families').append(li)
+  }
+  byId('calc').textContent = 'Average of '+votes.length+(votes.length === 1 ? ' vote' : ' votes')+
+    ' = '+signed(margin)+' points. Figures are rounded to three decimal places for display.'
+}
+function separate() { groups = labels.map((_,i) => i); choices() }
+function start(useHistory) {
+  real = useHistory
+  labels = real ? tasks : schoolTasks
+  left = real ? byId('left').value : 'Alex'
+  right = real ? byId('right').value : 'Sam'
+  byId('school').setAttribute('aria-pressed',!real)
+  byId('history').setAttribute('aria-pressed',real)
+  byId('pair').hidden = byId('types').hidden = !real
+  byId('unit').textContent = real ? 'Task' : 'Assignment'
+  byId('merge').textContent = real ? 'Group MultiRC + ReCoRD' : 'Group the quizzes'
+  byId('explain').textContent = real ?
+    'Compare two language systems on eight historical SuperGLUE tasks. Try the first pair and group MultiRC with ReCoRD, two reading tests.' :
+    'Each assignment is worth 10 points. Alex’s scores appear first. Try grouping the two quizzes, then give the essay the same letter as well.'
+  byId('limits').textContent = real ?
+    'Based on the published component scores used in this study. Two printed overall scores differ from our reconstructions. Grouping is hypothetical. The study documents the sources and limits.' :
+    'These students and marks are fictional. The rule for sharing votes determines how much the essay counts.'
+  separate()
+}
+for (const id of ['left','right']) {
+  const menu = byId(id)
+  Object.keys(historyScores).forEach(name => menu.add(new Option(display(name),name)))
+  menu.value = id==='left' ? 'MostFrequent' : 'CBoW'
+  menu.onchange = () => {
+    const other = byId(id==='left' ? 'right' : 'left')
+    if (menu.value === other.value) other.value = id==='left' ? left : right
+    left = byId('left').value
+    right = byId('right').value
+    choices()
+  }
+}
+byId('merge').onclick = () => {
+  groups = labels.map((_,i) => i)
+  if (real) groups[4] = 3
+  else groups[1] = 0
+  choices()
+}
+byId('types').onclick = () => { groups = typeGroups.slice(); choices() }
+byId('separate').onclick = separate
+byId('school').onclick = () => start(false)
+byId('history').onclick = () => start(true)
+start(false)
+</script>
+</body>
+</html>

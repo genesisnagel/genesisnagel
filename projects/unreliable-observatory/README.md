@@ -1,8 +1,10 @@
 # The Unreliable Observatory
 
+**[Plain-language guide to the puzzle](GUIDE.md)** · [Interactive observatory](index.html)
+
 **Sometimes a disagreement is worth more than an agreement.** Two instruments tell you which bank of sensors is active. If they agree, you know where to look. If they disagree, you know the only possible lie has already happened. Now you can trust every remaining answer.
 
-Download this folder and open **index.html** in a modern browser. Keep **app.js** and **engine.js** beside it. No server, installation or network connection required.
+[Download the portfolio ZIP](https://github.com/genesisnagel/genesisnagel/archive/refs/heads/main.zip), extract it and open **start.html**. Choose **The Unreliable Observatory**. If you move this experiment, keep **app.js** and **engine.js** beside its **index.html**. No server, installation or network connection required.
 
 ## Try to beat six
 

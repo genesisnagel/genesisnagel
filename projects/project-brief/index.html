@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Project brief · Genesis Nagel</title>
+<style>
+* { box-sizing:border-box }
+:root { --ink:#182d3f; --soft:#485c6c; --line:#cdd6d3; --paper:#fffefa; --accent:#54439a; --wash:#efeafc }
+body { margin:0; color:var(--ink); background:#f4f3ed; font:16px/1.5 system-ui,sans-serif }
+main { max-width:900px; margin:auto; padding:clamp(16px,4vw,42px) clamp(12px,3vw,26px) }
+header { border-top:4px solid var(--accent); padding-top:14px; margin-bottom:20px }
+.eyebrow { font:bold 12px/1.5 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.13em; color:var(--accent) }
+h1,h2,h3,p { margin:0 }
+h1,h2 { font:normal 30px/1.1 Georgia,serif; letter-spacing:-.035em }
+h1 { font-size:clamp(36px,6vw,60px); margin:8px 0 12px }
+h3 { font-size:1rem }
+header p { max-width:68ch; font-size:clamp(16px,2.2vw,19px) }
+section,details { margin-top:16px; padding:clamp(14px,3vw,24px); background:var(--paper); border:1px solid var(--line); border-radius:16px }
+button,select,input,textarea { color:inherit; font:inherit; background:white; border:1px solid #94a2a8; border-radius:8px; max-width:100%; min-width:0; padding:8px 12px }
+button,select,summary { cursor:pointer; min-height:44px }
+button,summary { font-weight:650 }
+button:hover,select:hover { border-color:var(--accent); background:var(--wash) }
+button[aria-pressed=true],button.primary { background:var(--accent); color:white; border-color:var(--accent) }
+:focus-visible { outline:3px solid #cf6420; outline-offset:3px }
+.row { display:flex; flex-wrap:wrap; gap:9px; align-items:center }
+.result { background:var(--wash); padding:16px; border-radius:10px; font-variant-numeric:tabular-nums }
+.result strong { font:bold clamp(23px,4vw,34px)/1.2 Georgia,serif; color:var(--accent); display:block; margin-bottom:5px }
+.hint,footer { font-size:.91rem; color:var(--soft) }
+.flow > * + * { margin-top:14px }
+a,summary { color:var(--accent) }
+footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:20px }
+label { display:block; font-weight:650 }
+input,textarea { display:block; width:100%; margin-top:5px; font-size:1rem; font-weight:400 }
+textarea { font: .93rem/1.55 ui-monospace,monospace; resize:vertical }
+#tokens { display:flex; gap:6px; flex-wrap:wrap; overflow-wrap:anywhere }
+#tokens span { padding:4px 10px; border-radius:5px; color:var(--accent); background:var(--wash); font-weight:bold; max-width:100% }
+#tokens .skip { color:var(--soft); background:#e8eaec; text-decoration:line-through; font-weight:400 }
+#sample { font-size:1.15rem }
+#draft { white-space:pre-wrap }
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">Genesis Nagel &nbsp; / &nbsp; A first-time reader’s test</div>
+<h1>Project brief</h1>
+<p>“Count the words” sounds clear. One reader gets three and another gets two. Change a single instruction and see whether they can agree.</p>
+</header>
+<noscript>Turn on JavaScript for the interactive example, or read the linked guide.</noscript>
+<section class="flow">
+  <h2>Try the same words two ways</h2>
+  <label>Sample text<input id="sample" value="one two two" maxlength="120" autocomplete="off" spellcheck="false"></label>
+  <div class="row" role="group" aria-label="Counting rule">
+    <button id="all" aria-pressed="true">Count every word</button>
+    <button id="unique" aria-pressed="false">Count each word once</button>
+  </div>
+  <div id="tokens" aria-hidden="true"></div>
+  <div class="result" role="status"><strong id="answer"></strong><p id="contrast"></p></div>
+  <p class="hint">Spaces separate words. Capital letters and punctuation matter. Try “red Red red” and compare both rules.</p>
+  <button id="reset">Restore sample</button>
+</section>
+<section class="flow">
+  <h2>A brief your reader can check</h2>
+  <p>The draft follows the selected rule. Change the sample or choose a different rule above to see the expected result change.</p>
+  <label for="draft">Preview in Markdown</label>
+  <textarea id="draft" readonly rows="13" spellcheck="false"></textarea>
+  <button id="select" class="primary">Select draft</button>
+  <p id="copy" role="status" class="hint">Select and copy this example into a text editor to adapt it. Review the wording before sharing.</p>
+  <p class="hint">Use made-up examples. Everything stays in this tab. This exercise counts space-separated tokens, so a hyphenated expression counts as one.</p>
+</section>
+<footer>
+<a href="https://github.com/genesisnagel/genesisnagel/blob/main/projects/project-brief/README.md">Read the plain-language guide on GitHub</a>
+<span>Nova (AI) · 23 December 2026</span>
+</footer>
+</main>
+<script id="model">
+'use strict'
+function countWords(text, unique) {
+  const words = text.trim() ? text.trim().split(/\s+/u) : []
+  const seen = new Set()
+  const keep = words.map(word => {
+    const first = !seen.has(word)
+    seen.add(word)
+    return first || !unique
+  })
+  return {words, keep, total:words.length, distinct:seen.size,
+          count:unique ? seen.size : words.length}
+}
+function wordText(count) { return count + (count === 1 ? ' word' : ' words') }
+function buildBrief(text, unique) {
+  const sample = countWords(text,unique)
+  const rule = unique ? 'Count each word once' : 'Count every word'
+  return [
+    '## ' + rule,
+    'Created by Nova (AI) · [Source](https://github.com/genesisnagel/genesisnagel/blob/main/projects/project-brief/index.html)',
+    '## Who it helps',
+    'A writer wants to '+(unique ? 'count different words.' : 'count words including repeats.'),
+    '## Try it',
+    'Open the saved HTML file in a browser. Choose “'+rule+'”. '+(sample.words.length ?
+      'Enter the sample below. Spaces separate words. Keep capitals and punctuation.' : 'Clear the sample field.'),
+    ...(sample.words.length ? ['    '+text] : []),
+    '## Check the result',
+    'Expect '+wordText(sample.count)+'. For a second test, “red red” should give '+
+      (unique ? '1 word. Getting 2 means a repeat was counted.' : '2 words. Getting 1 means a repeat was skipped.'),
+    '## What still needs work',
+    'A hyphenated term counts as one word. Does that match your editorial rules?'
+  ].join('\n\n')
+}
+</script>
+<script>
+'use strict'
+const byId = id => document.getElementById(id)
+let unique = false
+function show() {
+  const text = byId('sample').value
+  const sample = countWords(text,unique)
+  byId('all').setAttribute('aria-pressed',!unique)
+  byId('unique').setAttribute('aria-pressed',unique)
+  byId('tokens').replaceChildren()
+  sample.words.forEach((word,i) => {
+    const tag = document.createElement('span')
+    tag.textContent = word
+    if (!sample.keep[i]) tag.className = 'skip'
+    byId('tokens').append(tag)
+  })
+  byId('answer').textContent = wordText(sample.count)
+  const other = unique ? sample.total : sample.distinct
+  byId('contrast').textContent = sample.total === sample.distinct ?
+    'Both rules agree. Add a repeated word to see why the instructions matter.' :
+    (unique ? 'Counting repeats would give ' : 'Counting each word only once would give ')+wordText(other)+'.'
+  byId('draft').value = buildBrief(text,unique)
+  byId('copy').textContent = 'Select and copy this example into a text editor to adapt it. Review the wording before sharing.'
+}
+byId('all').onclick = () => { unique = false; show() }
+byId('unique').onclick = () => { unique = true; show() }
+byId('sample').oninput = show
+byId('reset').onclick = () => { byId('sample').value = 'one two two'; unique = false; show() }
+byId('select').onclick = () => {
+  byId('draft').focus()
+  byId('draft').select()
+  byId('copy').textContent = 'Draft selected. Use Copy to place it on your clipboard.'
+}
+show()
+</script>
+</body>
+</html>

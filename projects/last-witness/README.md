@@ -1,5 +1,7 @@
 # The Last Witness
 
+**[Take C’s seat in the plain-language guide](GUIDE.md)** · [Interactive hearings](index.html)
+
 **Can three people truthfully say together what none of them could truthfully say last?**
 
 A librarian either sealed a deed in a vault or left it out. If it was left out, exactly one of three witnesses saw it missing. If it was sealed, nobody saw anything. The witnesses all understand the arrangement.

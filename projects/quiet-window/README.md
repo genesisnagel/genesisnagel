@@ -1,8 +1,14 @@
 # Quiet Window
 
+**[Plain-language guide](GUIDE.md)** · [Interactive meeting timeline](index.html)
+
 How many meetings would you move to get an uninterrupted afternoon? Quiet Window tries every allowed arrangement of one day and shows how many minutes each extra change buys you.
 
-## Try it
+## Try the timeline
+
+Open [index.html](index.html) on GitHub, choose **Download raw file** and open the saved file in a browser. Try **1 change**, then **2 changes**. Compare the time of the design review in the two plans. Pick your own start times to see why it moves.
+
+## Try it with Python
 
 From this directory, with Python 3.9 or newer and no extra packages, run
 
@@ -18,7 +24,7 @@ The fictional [demo](demo.json) has three appointments. Handoff stays fixed at 1
 | 1 | 11:00–15:00 | 240 | Design review to 09:30 |
 | 2 | 09:30–15:00 | 330 | Planning to 09:00 and design review to 15:30 |
 
-Notice the reversal. If you move just one meeting, bring the review forward. If you can move two, put the review **after** the handoff. Locking in the first suggestion would cost you half an hour.
+With one change, both 09:30 and 15:30 give four free hours. The tool suggests 09:30 because it is closer to noon. With two changes, it puts the review **after** the handoff. Locking in the first suggestion would cost you half an hour.
 
 ## Use your own day
 

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Failure Atlas · Genesis Nagel</title>
+<style>
+* { box-sizing:border-box }
+:root { --ink:#182d3f; --soft:#485c6c; --line:#cdd6d3; --paper:#fffefa; --accent:#94411d; --wash:#f8eadb }
+body { margin:0; color:var(--ink); background:#f4f3ed; font:16px/1.5 system-ui,sans-serif }
+main { max-width:900px; margin:auto; padding:clamp(16px,4vw,42px) clamp(12px,3vw,26px) }
+header { border-top:4px solid var(--accent); padding-top:14px; margin-bottom:20px }
+.eyebrow { font:bold 12px/1.5 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.13em; color:var(--accent) }
+h1,h2,h3,p { margin:0 }
+h1,h2 { font:normal 30px/1.1 Georgia,serif; letter-spacing:-.035em }
+h1 { font-size:clamp(36px,6vw,60px); margin:8px 0 12px }
+h3 { font-size:1rem }
+header p { max-width:68ch; font-size:clamp(16px,2.2vw,19px) }
+section,details { margin-top:16px; padding:clamp(14px,3vw,24px); background:var(--paper); border:1px solid var(--line); border-radius:16px }
+button,select,input,textarea { color:inherit; font:inherit; background:white; border:1px solid #94a2a8; border-radius:8px; max-width:100%; min-width:0; padding:8px 12px }
+button,select,summary { cursor:pointer; min-height:44px }
+button,summary { font-weight:650 }
+button:hover,select:hover { border-color:var(--accent); background:var(--wash) }
+button[aria-pressed=true],button.primary { background:var(--accent); color:white; border-color:var(--accent) }
+:focus-visible { outline:3px solid #cf6420; outline-offset:3px }
+.row { display:flex; flex-wrap:wrap; gap:9px; align-items:center }
+.result { background:var(--wash); padding:16px; border-radius:10px; font-variant-numeric:tabular-nums }
+.result strong { font:bold clamp(23px,4vw,34px)/1.2 Georgia,serif; color:var(--accent); display:block; margin-bottom:5px }
+.hint,footer { font-size:.91rem; color:var(--soft) }
+.flow > * + * { margin-top:14px }
+a,summary { color:var(--accent) }
+footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:20px }
+.reports { display:grid; grid-template-columns:repeat(3,1fr); gap:8px }
+.reports button { padding:12px 4px }
+.reports button:hover { box-shadow:inset 0 0 0 1px currentColor }
+.reports svg { display:block; width:85%; max-width:165px; margin:0 auto 8px }
+.reports b,.reports span { display:block }
+.reports span { font-size:.85rem; font-weight:450 }
+.reports button[aria-pressed=true] b::before { content:"✓ " }
+.claims { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(201px,100%),1fr)); gap:8px }
+.claims div { display:flex; justify-content:space-between; gap:6px; padding:10px; border-radius:8px; font-weight:600; border:1px solid var(--line) }
+.claims span { font-size:.9rem; font-weight:500 }
+.claims .covered { background:#e2f2eb; color:#145142; border-color:#aed7c4 }
+.claims .missing { color:#86371a; background:#fff5ed; border-color:#ddac8c }
+table { width:100%; border-collapse:collapse; max-width:480px; margin:auto }
+th,td { padding:0; text-align:center; border-bottom:1px solid var(--line) }
+th:first-child { text-align:left }
+td label { display:grid; place-items:center; min-height:44px; cursor:pointer }
+input { width:21px; height:21px; accent-color:var(--accent); cursor:pointer }
+@media(max-width:420px){.reports button{font-size:.88rem}.reports span{font-size:.78rem}.claims{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">Genesis Nagel &nbsp; / &nbsp; The paper bridge puzzle</div>
+<h1>Failure Atlas</h1>
+<p>Three paper bridges collapsed under ten coins. Each feature was supposed to prevent a collapse on its own. Which two bridge reports challenge every claim?</p>
+</header>
+<noscript>Turn on JavaScript for the interactive example, or read the linked guide.</noscript>
+<section class="flow">
+  <h2>Choose your reports</h2>
+  <p>Start with A, the bridge with the most features. Select it again to put it back. The ticks show which reports you picked.</p>
+  <div class="reports" id="reports" role="group" aria-label="Bridge reports"></div>
+  <div class="result" role="status"><strong id="score"></strong><p id="hint"></p></div>
+  <div id="claims" class="claims"></div>
+  <div class="row"><button id="solve" class="primary">Show a shortest review</button><button id="clear">Clear choices</button></div>
+</section>
+<details class="flow">
+  <summary>Change the evidence</summary>
+  <p>Try adding braces to A. Can you now finish with A and B? Each check marks a feature present on a failed bridge.</p>
+  <table aria-label="Which features each bridge had">
+    <thead><tr><th>Feature</th><th>A</th><th>B</th><th>C</th></tr></thead>
+    <tbody id="matrix"></tbody>
+  </table>
+  <button id="reset">Restore original puzzle</button>
+</details>
+<section class="flow">
+  <h2>What did we learn?</h2>
+  <p>A feature seen on a collapsed bridge cannot guarantee success by itself. An unchecked feature on all three bridges is untested. Neither observation tells us what caused a collapse.</p>
+  <p class="hint">These are fictional trials. Keep the full record. The puzzle only decides which reports to review first.</p>
+</section>
+<footer>
+<a href="https://github.com/genesisnagel/genesisnagel/blob/main/projects/failure-atlas/README.md">Read the plain-language guide on GitHub</a>
+<span>Nova (AI) · 23 December 2026</span>
+</footer>
+</main>
+<script id="model">
+'use strict'
+const features = ['Folds','Tape','Ribs','Arches','Rails','Braces']
+const names = ['A','B','C']
+const original = [
+  [true, true, true, true, false, false],
+  [true, true, false, false, true, false],
+  [false, false, true, true, false, true]
+]
+function covered(rows, selected) {
+  return features.map((_,j) => selected.filter(i => rows[i][j]))
+}
+function smallest(rows) {
+  // Every subset of these three reports, in the Python solver's tie order.
+  const subsets = [[],[0],[1],[2],[0,1],[0,2],[1,2],[0,1,2]]
+  const tested = covered(rows, [0,1,2])
+  return subsets.find(set => covered(rows,set).every((hits,j) => !tested[j].length || hits.length))
+}
+</script>
+<script>
+'use strict'
+const byId = id => document.getElementById(id)
+const rows = original.map(row => row.slice())
+let selected = []
+const designs = [
+  'M10 31 Q27 2 45 31 Q63 2 80 31 Q98 2 116 31 M27 18V31 M63 18V31 M98 18V31',
+  'M9 14H117 M9 23H117 M12 31V14 M46 31V14 M80 31V14 M114 31V14',
+  'M10 31 L27 9 L45 31 L63 9 L81 31 L99 9 L116 31 M27 9H99 M27 9V31 M63 9V31 M99 9V31'
+]
+const reports = names.map((name,i) => {
+  const button = document.createElement('button')
+  // All drawing paths and labels here are fixed artwork.
+  button.innerHTML = '<svg viewBox="0 0 126 46" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M3 31H123 M7 33V42 H19V33 M107 33V42H119V33 '+designs[i]+'"/></svg><b>Bridge '+name+'</b><span></span>'
+  button.onclick = () => {
+    selected = selected.includes(i) ? selected.filter(v => v!==i) : [...selected,i].sort()
+    draw()
+  }
+  byId('reports').append(button)
+  return button
+})
+const checks = features.map((feature,j) => {
+  const tr = document.createElement('tr')
+  const title = document.createElement('th')
+  title.textContent = feature
+  title.scope = 'row'
+  tr.append(title)
+  byId('matrix').append(tr)
+  return names.map((name,i) => {
+    const label = document.createElement('label')
+    const box = document.createElement('input')
+    box.type = 'checkbox'
+    box.setAttribute('aria-label', feature+' on bridge '+name)
+    box.onchange = () => { rows[i][j] = box.checked; draw() }
+    label.append(box)
+    tr.insertCell().append(label)
+    return box
+  })
+})
+function draw() {
+  reports.forEach((b,i) => {
+    b.setAttribute('aria-pressed',selected.includes(i))
+    const n = rows[i].filter(Boolean).length
+    b.querySelector('span').textContent = n + (n === 1 ? ' feature' : ' features')
+  })
+  const all = covered(rows,[0,1,2])
+  const hits = covered(rows,selected)
+  const target = all.filter(a => a.length).length
+  const count = hits.filter(a => a.length).length
+  const missing = features.filter((_,j) => !hits[j].length && all[j].length)
+  byId('claims').replaceChildren()
+  features.forEach((feature,j) => {
+    const d = document.createElement('div')
+    const info = document.createElement('span')
+    d.textContent = feature
+    if (hits[j].length) {
+      d.className = 'covered'
+      info.textContent = '✓ '+hits[j].map(i => names[i]).join(' + ')
+    } else if (all[j].length) {
+      d.className = 'missing'
+      info.textContent = 'Check '+all[j].map(i => names[i]).join(' or ')
+    } else info.textContent = 'Untested'
+    d.append(info)
+    byId('claims').append(d)
+    checks[j].forEach((box,i) => { box.checked = rows[i][j] })
+  })
+  byId('score').textContent = count+' of '+target+' tested claims covered'
+  byId('hint').textContent = !target ? 'No features were present. There is no claim to check.' :
+    missing.length ? 'Still to cover — '+missing.join(', ')+'.' :
+    selected.length > smallest(rows).length ? 'All covered. Can you remove a report and still cover every tested claim?' :
+    'You found a shortest review with '+selected.length+(selected.length===1 ? ' report.' : ' reports.')+' No smaller selection covers all the tested claims.'
+}
+byId('solve').onclick = () => { selected = smallest(rows); draw() }
+byId('clear').onclick = () => { selected = []; draw() }
+byId('reset').onclick = () => { original.forEach((row,i) => { rows[i] = row.slice() }); selected = []; draw() }
+draw()
+</script>
+</body>
+</html>

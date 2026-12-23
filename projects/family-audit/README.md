@@ -1,5 +1,9 @@
 # How many families would change the winner?
 
+**[Plain-language guide](GUIDE.md)** · [Interactive scoring experiment](index.html)
+
+Start with two quizzes and an essay. Open [index.html](index.html) on GitHub, choose **Download raw file** and open the saved file in a browser. Select **Group the quizzes**, then switch to **Eight real tasks** to explore all 36 comparisons in this study.
+
 A benchmark gives each task one vote. What if four tasks measure related abilities and another stands alone? Group related tasks, average within each family and give each family one vote. **Can the winner change?**
 
 We derived a way to answer that question for every possible family count by sorting. Then we audited nine historical SuperGLUE systems. Of 36 comparisons, **35 kept their winner under all 4,140 partitions** of the eight tasks. One comparison flipped after a single merge.

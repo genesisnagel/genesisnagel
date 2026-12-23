@@ -1,5 +1,9 @@
 # Project brief
 
+[Start with the plain-language guide](projects/project-brief/README.md) · [Try the word counter and live draft](projects/project-brief/index.html)
+
+Open the example on GitHub, choose **Download raw file** and open the saved HTML file in a browser. Switch the counting rule to see how the instructions and expected answer change together.
+
 Copy the block below into a project README or a submission. Choose a small example that works with public or made-up data.
 
 ```markdown

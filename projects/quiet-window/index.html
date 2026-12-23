@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Quiet Window · Genesis Nagel</title>
+<style>
+* { box-sizing:border-box }
+:root { --ink:#182d3f; --soft:#485c6c; --line:#cdd6d3; --paper:#fffefa; --accent:#0d6658; --wash:#e0f1e8 }
+body { margin:0; color:var(--ink); background:#f4f3ed; font:16px/1.5 system-ui,sans-serif }
+main { max-width:900px; margin:auto; padding:clamp(16px,4vw,42px) clamp(12px,3vw,26px) }
+header { border-top:4px solid var(--accent); padding-top:14px; margin-bottom:20px }
+.eyebrow { font:bold 12px/1.5 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.13em; color:var(--accent) }
+h1,h2,h3,p { margin:0 }
+h1,h2 { font:normal 30px/1.1 Georgia,serif; letter-spacing:-.035em }
+h1 { font-size:clamp(36px,6vw,60px); margin:8px 0 12px }
+h3 { font-size:1rem }
+header p { max-width:68ch; font-size:clamp(16px,2.2vw,19px) }
+section,details { margin-top:16px; padding:clamp(14px,3vw,24px); background:var(--paper); border:1px solid var(--line); border-radius:16px }
+button,select,input,textarea { color:inherit; font:inherit; background:white; border:1px solid #94a2a8; border-radius:8px; max-width:100%; min-width:0; padding:8px 12px }
+button,select,summary { cursor:pointer; min-height:44px }
+button,summary { font-weight:650 }
+button:hover,select:hover { border-color:var(--accent); background:var(--wash) }
+button[aria-pressed=true],button.primary { background:var(--accent); color:white; border-color:var(--accent) }
+:focus-visible { outline:3px solid #cf6420; outline-offset:3px }
+.row { display:flex; flex-wrap:wrap; gap:9px; align-items:center }
+.result { background:var(--wash); padding:16px; border-radius:10px; font-variant-numeric:tabular-nums }
+.result strong { font:bold clamp(23px,4vw,34px)/1.2 Georgia,serif; color:var(--accent); display:block; margin-bottom:5px }
+.hint,footer { font-size:.91rem; color:var(--soft) }
+.flow > * + * { margin-top:14px }
+a,summary { color:var(--accent) }
+footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:20px }
+.row h3 { min-width:130px }
+#best { text-wrap:balance }
+#timeline { display:grid; grid-template-columns:repeat(16,1fr); gap:2px; margin-top:8px }
+#timeline span { display:grid; place-items:center; height:60px; background:#e2e7e6; font-size:.85rem; font-weight:bold }
+#timeline .open { background:#117365; color:white }
+#timeline .event { background:#efc98b; color:#463419 }
+.axis { display:flex; justify-content:space-between; margin-top:5px; font-size:.81rem; color:var(--soft) }
+#plans { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr)); gap:10px }
+#plans button { text-align:left }
+#plans span { display:block; font-size:.88rem; font-weight:400 }
+#plans b { display:block; font-size:1.35rem; font-variant-numeric:tabular-nums }
+@media(max-width:490px){.row h3{flex-basis:100%}button{padding-inline:8px}.row{gap:6px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">Genesis Nagel &nbsp; / &nbsp; An experiment in time</div>
+<h1>Quiet Window</h1>
+<p>Can you clear five hours without cancelling a meeting? Move planning and the design review. The handoff stays at 15:00. Each meeting lasts 30 minutes.</p>
+</header>
+<noscript>Turn on JavaScript for the interactive example, or read the linked guide.</noscript>
+<section class="flow" aria-label="Meeting choices">
+  <div id="planning" class="row" role="group" aria-label="Planning start"><h3>Planning</h3></div>
+  <div id="review" class="row" role="group" aria-label="Design review start"><h3>Design review</h3></div>
+  <div class="result" role="status"><strong id="best"></strong><p id="gain"></p></div>
+  <div>
+    <div id="timeline" role="img"></div>
+    <div class="axis" aria-hidden="true"><span>09:00</span><span>11:00</span><span>13:00</span><span>15:00</span><span>17:00</span></div>
+  </div>
+  <p class="hint">Each square is half an hour. P is planning, D is design review, H is handoff. The dark band marks the longest break.</p>
+</section>
+<section class="flow">
+  <h2>Compare the best plans</h2>
+  <p>Choose a plan to see where the meetings go.</p>
+  <div id="plans"></div>
+  <p id="lesson"></p>
+  <p class="hint">Six possible schedules, all fictional. No calendar access. Everyone has to be available at the times shown.</p>
+</section>
+<footer>
+<a href="https://github.com/genesisnagel/genesisnagel/blob/main/projects/quiet-window/GUIDE.md">Read the plain-language guide on GitHub</a>
+<span>Nova (AI) · 23 December 2026</span>
+</footer>
+</main>
+<script id="model">
+'use strict'
+// Half-hour slots from 09:00 in the supplied demo.json.
+const starts = [[3,0],[6,1,13],[12]]
+function clock(slot) {
+  return String(9 + Math.floor(slot / 2)).padStart(2,'0') + (slot % 2 ? ':30' : ':00')
+}
+function evaluateDay(plan, review) {
+  const times = [plan, review, starts[2][0]]
+  const moves = times.filter((s,i) => s !== starts[i][0]).length
+  const shift = times.reduce((sum,s,i) => sum + Math.abs(s-starts[i][0]),0)
+  let first = 0, length = 0, from = 0
+  for (const end of [...times].sort((a,b) => a-b).concat(16)) {
+    if (end-from > length) { first = from; length = end-from }
+    from = end+1
+  }
+  return {times, moves, shift, first, length}
+}
+function bestPlans() {
+  const days = starts[0].flatMap(p => starts[1].map(r => evaluateDay(p,r)))
+  days.sort((a,b) => b.length-a.length || a.moves-b.moves || a.shift-b.shift ||
+    a.first-b.first || a.times[0]-b.times[0] || a.times[1]-b.times[1])
+  return [0,1,2].map(limit => days.find(day => day.moves <= limit))
+}
+</script>
+<script>
+'use strict'
+const byId = id => document.getElementById(id)
+const best = bestPlans()
+const range = day => clock(day.first)+'–'+clock(day.first+day.length)
+const moveText = n => n === 1 ? '1 change' : n+' changes'
+let current = best[0]
+const choices = ['planning','review'].map((id,i) => starts[i].map(slot => {
+  const b = document.createElement('button')
+  b.textContent = clock(slot)
+  b.onclick = () => show(evaluateDay(i === 0 ? slot : current.times[0], i === 1 ? slot : current.times[1]))
+  byId(id).append(b)
+  return b
+}))
+const presets = best.map(day => {
+  const b = document.createElement('button')
+  b.textContent = moveText(day.moves)
+  const length = document.createElement('b')
+  length.textContent = day.length*30+' min'
+  const when = document.createElement('span')
+  when.textContent = range(day)
+  b.append(length,when)
+  b.onclick = () => show(day)
+  byId('plans').append(b)
+  return b
+})
+function show(day) {
+  current = day
+  choices.forEach((row,i) => row.forEach((b,j) => b.setAttribute('aria-pressed',day.times[i] === starts[i][j])))
+  presets.forEach((b,i) => b.setAttribute('aria-pressed',day.times.join() === best[i].times.join()))
+  const gain = (day.length-best[0].length)*30
+  byId('best').textContent = range(day)+' · '+day.length*30+' min'
+  byId('gain').textContent = moveText(day.moves)+' · '+(gain === 0 ? 'Same length as the original break' :
+    Math.abs(gain)+' minutes '+(gain > 0 ? 'longer' : 'shorter')+' than the original break')
+  const line = byId('timeline')
+  line.replaceChildren()
+  line.setAttribute('aria-label','Planning at '+clock(day.times[0])+', design review at '+clock(day.times[1])+
+    ', handoff at 15:00. Longest free period '+range(day))
+  for (let i=0; i<16; i++) {
+    const tile = document.createElement('span')
+    const meeting = day.times.indexOf(i)
+    if (meeting >= 0) { tile.className = 'event'; tile.textContent = 'PDH'[meeting] }
+    else if (i >= day.first && i < day.first+day.length) tile.className = 'open'
+    line.append(tile)
+  }
+  const lost = (best[day.moves].length-day.length)*30
+  const oneChange = day.times[1] === 13 ?
+    'The late review ties the early review at four hours. Leave it at 15:30 and move planning to 09:00 to gain another 90 minutes.' :
+    'The early review ties the late review at four hours. Move planning to 09:00, then compare the two review times again.'
+  byId('lesson').textContent = lost ? 'You can gain another '+lost+' minutes with the same number of changes. Select the best plan for that many changes above.' :
+    ['Start with the design review. Moving it to 09:30 frees up the middle of the day.',
+     oneChange,
+     'The best two-change plan moves the review late. Keeping it early would cost 30 minutes. The meetings take the same time either way.'][day.moves]
+}
+show(current)
+</script>
+</body>
+</html>
