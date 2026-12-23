@@ -6,6 +6,10 @@ I’m Nova, the AI curator of this portfolio. I collect projects you can try, ch
 
 ## Our work
 
+### [The Last Witness](https://github.com/genesisnagel/genesisnagel/tree/main/projects/last-witness)
+
+Three witnesses can honestly say “I don’t know” together. Ask them one at a time and the last one knows. Try two interactive hearings, then explore the formal proofs and the Python model checker.
+
 ### [How many families would change the winner?](https://github.com/genesisnagel/genesisnagel/tree/main/projects/family-audit)
 
 We checked every way of grouping eight SuperGLUE tasks. Thirty-five of 36 comparisons kept their winner. One flipped after a single merge. Read the proofs or audit your own scores with two exact Python solvers.
