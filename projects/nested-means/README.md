@@ -1,6 +1,10 @@
 # How low can an average go?
 
-**[Read the five-page paper](paper.pdf)** · [A pencil-and-paper example](EXAMPLE.md) · [Exact Python solver](means.py)
+**[Start with the plain-language guide](GUIDE.md)** · [Interactive example](index.html) · [Five-page paper](paper.pdf) · [Pencil-and-paper proof](EXAMPLE.md) · [Exact Python solver](means.py)
+
+**Try four numbers.** Can you get the average of 1, 2, 3 and 4 below 2 by changing which numbers you average first? [Reveal the three arrangements here on GitHub](GUIDE.md#try-it-with-four-numbers), or open [index.html](index.html), choose **Download raw file** and open the saved file in your browser. Switch between one, two and three levels to see how much each number counts. The example works offline.
+
+## From four numbers to 32
 
 Start with the integers 1 through 32. Their usual average is 16½. Now let yourself average some of them first and count that average as one number in the next round. With three levels, how low can you get?
 

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>How low can an average go? · Four numbers</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --background: #fffefa;
+    --foreground: #172941;
+    --primary: #096859;
+    --primary-foreground: #fff;
+    --viz-series-1: #119685;
+    --viz-series-2: #d77738;
+    --line: #ccdad5;
+    --paper: #f1f4ee;
+    --secondary: #415565;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: #18242c;
+      --foreground: #f0f5f4;
+      --primary: #95e1c9;
+      --primary-foreground: #102d26;
+      --viz-series-1: #45cbb3;
+      --viz-series-2: #f39953;
+      --line: #42575e;
+      --paper: #111c21;
+      --secondary: #c0d2d2;
+    }
+  }
+  * { box-sizing: border-box }
+  body { margin: 0; color: var(--foreground); background: var(--paper); font: 1rem/1.5 system-ui, sans-serif }
+  main { width: min(100%, 46rem); margin: auto; padding: clamp(1rem, 4vw, 2.5rem) clamp(.75rem, 3vw, 1.5rem) }
+  header { padding-bottom: 1rem }
+  .kicker { text-transform: uppercase; letter-spacing: .14em; font-weight: 700; font-size: .76rem; color: var(--primary) }
+  h1 { font: bold clamp(2rem, 6.2vw, 3.1rem)/1.08 Georgia, serif; letter-spacing: -.04em; margin: .4rem 0 .65rem }
+  p { margin: 0 }
+  header p, footer { color: var(--secondary) }
+  section { border: 1px solid var(--line); background: var(--background); border-radius: 1rem; padding: clamp(.75rem, 3vw, 1.5rem) }
+  .viz-controls { display: grid; grid-template-columns: repeat(3,1fr); gap: .35rem }
+  .btn {
+    border: 1px solid var(--line); background: var(--background); color: inherit;
+    font: 600 clamp(.8rem, 2.7vw, .95rem)/1.15 system-ui, sans-serif; border-radius: .55rem;
+    min-height: 46px; cursor: pointer; padding: .5rem .2rem;
+  }
+  .btn:hover { border-color: var(--primary) }
+  .btn[aria-pressed=true] { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); font-weight: 750 }
+  :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px }
+  .text-small { font-size: .9rem; color: var(--secondary) }
+  .tabular-nums, ol { font-variant-numeric: tabular-nums }
+  #explanation { text-align: center; margin: .5rem 0 1rem; font-weight: 550 }
+  details { border-top: 1px solid var(--line); padding-top: .8rem }
+  summary { cursor: pointer; color: var(--primary); font-weight: 650 }
+  ol { margin: .6rem 0 0; padding-left: 1.7rem }
+  footer { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: space-between; align-items: baseline; font-size: .85rem; margin-top: 1rem }
+  a { color: var(--primary); font-weight: 600; text-underline-offset: 3px }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; clip-path: inset(50%); overflow: hidden; white-space: nowrap }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker">Nested means &nbsp; / &nbsp; A four-number experiment</div>
+  <h1>How low can an average go?</h1>
+  <p>Use 1, 2, 3 and 4 once each. Change the grouping and watch how much each number counts. Every group gets one vote in the next average.</p>
+</header>
+<section aria-label="Interactive averages">
+<noscript>This example needs JavaScript. The linked guide below also lets you compare all three arrangements.</noscript>
+<div id="four-number-means">
+  <div class="viz-controls" aria-label="Grouping" role="group">
+    <button class="btn" type="button" data-depth="1" aria-pressed="false">All at once</button>
+    <button class="btn" type="button" data-depth="2" aria-pressed="false">2 levels</button>
+    <button class="btn" type="button" data-depth="3" aria-pressed="true">3 levels</button>
+  </div>
+  <div style="margin-top:1em;text-align:center" class="text-small">Each number’s share of the final average</div>
+  <svg role="img" class="tabular-nums" style="width:100%;display:block;font-family:inherit"></svg>
+  <div class="sr-only" aria-live="polite"></div>
+</div>
+<p id="explanation"></p>
+<details>
+  <summary>Check the arithmetic</summary>
+  <ol id="arithmetic"></ol>
+</details>
+</section>
+<footer>
+  <a href="https://github.com/genesisnagel/genesisnagel/blob/main/projects/nested-means/GUIDE.md">Read the plain-language proof on GitHub →</a>
+  <span>Genesis Nagel · 23 December 2026</span>
+</footer>
+</main>
+<script>
+(() => {
+  const root = document.getElementById('four-number-means');
+  const graphic = root.querySelector('svg');
+  const controls = Array.from(root.querySelectorAll('button'));
+  const live = root.querySelector('[aria-live]');
+  const arithmetic = document.getElementById('arithmetic');
+  const explanation = document.getElementById('explanation');
+  const captions = [
+    'All four numbers have an equal vote.',
+    'The number 1 has as much say as 2, 3 and 4 combined.',
+    'The number 1 now has four times as much influence as 4.'
+  ];
+  const ink = 'var(--foreground)';
+  const tint = (s, p) => 'color-mix(in srgb, var(--viz-series-' + s + ') ' + p + '%, var(--background))';
+  const wire = 'color-mix(in srgb, var(--foreground) 43%, var(--background))';
+  let depth = 3;
+  function add(tag, attrs, value) {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.entries(attrs).forEach(([key,val]) => node.setAttribute(key, String(val)));
+    if (value !== undefined) node.textContent = value;
+    graphic.appendChild(node);
+  }
+  function label(x, y, message, size, weight = 400, color = ink) {
+    add('text', {x, y, 'text-anchor':'middle', 'dominant-baseline':'central', 'font-weight':weight, 'font-size':size, fill:color}, message);
+  }
+  function draw() {
+    const width = root.clientWidth;
+    if (!width) return;
+    graphic.replaceChildren();
+    controls.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.depth) === depth)));
+    const space = Math.min(width, 570) / 4;
+    const mid = width / 2;
+    const col = i => mid + space * (i - 1.5);
+    const leaves = [1,2,3,4].map((n,i) => ({n,x:col(i),bottom:61, ids:[i]}));
+    const shares = [1,1,1,1];
+    const steps = [];
+    const description = [];
+    arithmetic.replaceChildren();
+    let row = leaves.slice();
+    // Work inward from the right, replacing each group with a single vote.
+    for (let k = depth - 1; k >= 0; k--) {
+      const group = row.splice(k);
+      const ids = group.flatMap(child => child.ids);
+      const x = (col(k) + col(3)) / 2;
+      const y = 110 + (depth - 1 - k) * 64;
+      const n = group.reduce((sum, child) => sum + child.n, 0) / group.length;
+      ids.forEach(i => shares[i] /= group.length);
+      const node = {n, x, y, bottom:y+17, ids, group};
+      steps.push(node);
+      row.push(node);
+      const inputs = group.map(a => a.n);
+      const calculation = document.createElement('li');
+      calculation.textContent = '(' + inputs.join(' + ') + ') ÷ ' + inputs.length + ' = ' + n;
+      arithmetic.appendChild(calculation);
+      description.push('Average ' + inputs.join(', ') + ' to get ' + n + '.');
+    }
+    const final = steps[steps.length - 1];
+    graphic.setAttribute('height', String(final.y+31));
+    for (const step of steps) {
+      const join = step.y - 34;
+      const xs = step.group.map(g => g.x);
+      let d = 'M ' + xs[0] + ' ' + join + ' H ' + xs[xs.length-1];
+      for (const child of step.group) d += ' M ' + child.x + ' ' + child.bottom + ' V ' + join;
+      d += ' M ' + step.x + ' ' + join + ' V ' + step.y;
+      add('path',{d,stroke:wire,'stroke-width':1.6,fill:'none','stroke-linecap':'round'});
+      add('circle',{cx:step.x,cy:join,r:3,fill:wire});
+    }
+    const percent = share => share === 1/6 ? '16⅔%' : (share*100) + '%';
+    leaves.forEach(({x,n},i) => {
+      const w = Math.min(88,space-9);
+      add('rect',{x:x-w/2,y:7,width:w,height:54,rx:10,fill:tint(1,10+shares[i]*44)});
+      label(x,24,n,19,500);
+      label(x,46,percent(shares[i]),13);
+    });
+    for (const step of steps.slice(0,-1)) {
+      add('rect',{x:step.x-44,y:step.y-17,width:88,height:34,rx:10,fill:tint(2,19)});
+      label(step.x,step.y,step.n,17,500);
+    }
+    add('rect',{x:mid-103,y:final.y-22,width:206,height:44,rx:12,fill:'var(--primary)'});
+    label(mid-43,final.y,'Final average',14,400,'var(--primary-foreground)');
+    label(mid+53,final.y,final.n,21,500,'var(--primary-foreground)');
+    const desc = description.join(' ') + ' Shares in order from 1 to 4 are ' + shares.map(percent).join(', ') + '.';
+    graphic.setAttribute('aria-label', desc);
+    if (live.textContent !== desc) live.textContent = desc;
+    explanation.textContent = captions[depth-1];
+  }
+  for (const b of controls) b.addEventListener('click', () => {
+    depth = Number(b.dataset.depth);
+    draw();
+  });
+  draw();
+  new ResizeObserver(draw).observe(root);
+})();
+</script>
+</body>
+</html>
