@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foldproof · Booklet map</title>
+<style>
+* { box-sizing: border-box }
+body { margin:0; background:#f5f1e7; color:#123d39; font:17px/1.5 system-ui,sans-serif }
+main { max-width:950px; margin:auto; padding:36px 5% 60px }
+header, .bar, .row, form { display:flex; align-items:center; gap:16px; flex-wrap:wrap }
+header,.bar { justify-content:space-between }
+header { border-bottom:2px solid; padding-bottom:14px }
+small, label, .bar, .stamp { font:bold 13px/1.5 ui-monospace,monospace; letter-spacing:.04em }
+.stamp { display:flex; align-items:center; gap:10px }
+.stamp::before { content:""; width:28px; height:20px; background:linear-gradient(90deg,#cc492b 46%,transparent 46% 54%,#cc492b 54%); transform:skewY(-12deg) }
+h1 { font:normal clamp(58px,11vw,106px)/1 Georgia,serif; letter-spacing:-.06em; margin:32px 0 10px }
+h1 span { color:#bc4228 }
+h2 { font:normal 29px/1.1 Georgia,serif; margin:0 0 9px }
+p { margin:0 0 20px; max-width:66ch }
+form { padding:19px; background:#123d39; color:white; border-radius:12px; align-items:end }
+label { flex:1 1 135px }
+button,input,select { color:#123d39; background:#fffef9; font:600 17px system-ui; border:1px solid; border-radius:7px; padding:10px }
+input,select { width:100%; margin-top:6px; height:46px }
+button { cursor:pointer; font-size:14px }
+button:hover { background:#e0efd9 }
+:focus-visible { outline:3px solid #f79244; outline-offset:2px }
+#summary { font-weight:650; margin:23px 0 2px }
+#location { min-height:26px; color:#9b351e; margin-bottom:20px }
+article { border-top:1px solid #a2ada1; padding:14px 0 24px; break-inside:avoid }
+.row { margin-top:10px; gap:5% }
+.face { flex:1; text-align:center }
+.pair { display:flex; border:1px solid #8b9b8d; border-radius:5px; overflow:hidden; background:#fffef9; margin-bottom:6px; box-shadow:0 4px 0 #e2dece }
+.page { flex:1; font:normal clamp(24px,5vw,43px)/1 Georgia,serif; padding:22px 0 }
+.page + .page { border-left:1px dashed #849188 }
+.blank { background:repeating-linear-gradient(-45deg,#eeeeea 0 4px,#faf8f2 4px 8px); color:#60675f; font:600 13px system-ui; display:grid; place-items:center }
+.hit { background:#b83b20; color:white; box-shadow:inset 0 0 0 3px currentColor }
+aside { background:#e2eadc; padding:22px; border-radius:10px; margin:14px 0 }
+ol { padding-left:22px; margin-bottom:0 }
+li + li { margin-top:9px }
+footer { font-size:14px; margin-top:24px }
+[hidden] { display:none }
+@media print {
+ body { background:white; color:black; font-size:11pt }
+ main { padding:0 }
+ button,form,header,footer,.intro { display:none }
+ h1 { font-size:25pt; margin:0 }
+ article { padding:5px 0 10px }
+ .page { font-size:20pt; padding:9px 0 }
+ .blank { font-size:11pt }
+ .hit { color:black; text-decoration:underline }
+ aside { break-inside:avoid }
+}
+</style>
+<main>
+<header><div class="stamp">PAPER TOOLS / 01</div><button id="print" type="button">Print plan</button></header>
+<h1>Fold<span>proof</span></h1>
+<p class="intro">Map a folded booklet before you use any ink. Count the covers as pages. Each sheet holds four pages, two on each side.</p>
+<form id="controls">
+  <label>Pages · 1–128<input id="pages" type="number" min="1" max="128" required value="10"></label>
+  <label>Binding edge<select id="binding"><option value="left">Left</option><option value="right">Right</option></select></label>
+  <label>Find a page<input id="find" type="number" min="1" placeholder="Optional"></label>
+</form>
+<div role="status"><div id="summary"></div><div id="location"></div></div>
+<section id="map" aria-label="Sheet layouts"></section>
+<aside>
+<h2>Proof it on paper</h2>
+<ol>
+<li>For a quick printer check, make a four-page sample. Mark the top of every page with an arrow. Place the pairs side by side on landscape paper, viewing each face upright.</li>
+<li>Print one sheet double-sided at actual size. Turn it over from left to right. If the back is upside down, change the duplex flip setting and try again.</li>
+<li>Nest the sheets in order, sheet 1 outside. Fold along the dashed center line. Page 1 should face out with the fold at your chosen edge. Check that every page reads upright in sequence.</li>
+</ol>
+</aside>
+<footer>For one nested booklet. Blanks follow the final numbered page. This plan does not rearrange a PDF or set your printer’s feed order.</footer>
+</main>
+<script id="layout">
+function plan(count, binding) {
+  if (!Number.isInteger(count) || count < 1 || count > 128 ||
+      !["left", "right"].includes(binding)) throw new RangeError("Invalid booklet");
+  const total = Math.ceil(count / 4) * 4;
+  function face(left, right) {
+    const pair = [left, right].map(page => page > count ? null : page);
+    return binding === "left" ? pair : pair.reverse();
+  }
+  return Array.from({length: total / 4}, (_, sheet) => {
+    const low = 1 + 2 * sheet;
+    const high = total - 2 * sheet;
+    return [face(high, low), face(low + 1, high - 1)];
+  });
+}
+</script>
+<script>
+const $ = id => document.getElementById(id);
+function render() {
+  const count = $("pages").valueAsNumber;
+  const binding = $("binding").value;
+  const target = $("find").valueAsNumber;
+  $("map").replaceChildren();
+  $("location").textContent = "";
+  $("print").disabled = !$("pages").validity.valid;
+  if ($("print").disabled) {
+    $("summary").textContent = "Enter a whole number from 1 to 128.";
+    return;
+  }
+  const sheets = plan(count, binding);
+  const blanks = sheets.length * 4 - count;
+  $("summary").textContent = [
+    count + (count === 1 ? " page" : " pages"),
+    sheets.length + (sheets.length === 1 ? " sheet" : " sheets"),
+    blanks + (blanks === 1 ? " blank" : " blanks"),
+    binding + " binding"
+  ].join("  ·  ");
+  $("find").max = count;
+  if (!$("find").validity.valid) $("location").textContent = "Find a whole page from 1 to " + count + ".";
+  sheets.forEach((sheet, i) => {
+    const card = document.createElement("article");
+    const position = sheets.length === 1 ? "ONLY SHEET" :
+      i === 0 ? "OUTSIDE" : i === sheets.length - 1 ? "CENTER" : "INSIDE";
+    card.innerHTML = '<div class="bar"><span>SHEET ' + (i+1) +
+      '</span><span>' + position + '</span></div><div class="row"></div>';
+    sheet.forEach((pair, side) => {
+      const face = document.createElement("div");
+      face.className = "face";
+      const name = side ? "Back" : "Front";
+      face.innerHTML = '<div class="pair"></div><small>' + name + '</small>';
+      pair.forEach((n, index) => {
+        const cell = document.createElement("div");
+        cell.className = "page";
+        cell.textContent = n ?? "Blank";
+        if (n === null) cell.classList.add("blank");
+        if (n === target) {
+          cell.classList.add("hit");
+          $("location").textContent = "Page " + n + " → Sheet " + (i+1) + " · " +
+            name + " · " + (index ? "Right" : "Left");
+        }
+        face.firstElementChild.append(cell);
+      });
+      card.lastElementChild.append(face);
+    });
+    $("map").append(card);
+  });
+}
+$("controls").oninput = render;
+$("controls").onsubmit = event => event.preventDefault();
+$("print").onclick = () => window.print();
+render();
+</script>
+</html>
