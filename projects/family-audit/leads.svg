@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 508">
+<title>Only the last comparison crosses zero under regrouping</title>
+<rect width="1080" height="508" fill="#faf9f4"/>
+<g font-family="Arial, sans-serif" fill="#172a42">
+<text x="24" y="40" font-size="26" font-weight="bold">Which leads survive every grouping?</text>
+<text x="24" y="72" font-size="17">Adjacent ranks · lead of first system in score points</text>
+<circle cx="30" cy="105" r="6" fill="#61758b"/>
+<text x="46" y="111" font-size="17">All groupings</text>
+<circle cx="256" cy="105" r="6" fill="#007766"/>
+<text x="272" y="111" font-size="17">Within task type</text>
+<circle cx="496" cy="105" r="6" fill="#bc4e10"/>
+<text x="512" y="111" font-size="17">Equal task weights</text>
+<path d="M286.0 136v324" stroke="#d9dfe2" stroke-dasharray="4 3"/>
+<text x="286.0" y="485" font-size="16" text-anchor="middle">-10</text>
+<path d="M376.0 136v324" stroke="#d9dfe2" stroke-dasharray="4 3"/>
+<text x="376.0" y="485" font-size="16" text-anchor="middle">-5</text>
+<path d="M466.0 136v324" stroke="#172a42" stroke-dasharray="4 3"/>
+<text x="466.0" y="485" font-size="16" text-anchor="middle">0</text>
+<path d="M556.0 136v324" stroke="#d9dfe2" stroke-dasharray="4 3"/>
+<text x="556.0" y="485" font-size="16" text-anchor="middle">5</text>
+<path d="M646.0 136v324" stroke="#d9dfe2" stroke-dasharray="4 3"/>
+<text x="646.0" y="485" font-size="16" text-anchor="middle">10</text>
+<path d="M736.0 136v324" stroke="#d9dfe2" stroke-dasharray="4 3"/>
+<text x="736.0" y="485" font-size="16" text-anchor="middle">15</text>
+<path d="M826.0 136v324" stroke="#d9dfe2" stroke-dasharray="4 3"/>
+<text x="826.0" y="485" font-size="16" text-anchor="middle">20</text>
+<path d="M916.0 136v324" stroke="#d9dfe2" stroke-dasharray="4 3"/>
+<text x="916.0" y="485" font-size="16" text-anchor="middle">25</text>
+<path d="M1006.0 136v324" stroke="#d9dfe2" stroke-dasharray="4 3"/>
+<text x="1006.0" y="485" font-size="16" text-anchor="middle">30</text>
+<text x="24" y="164" font-size="17">T5-11B vs T5-3B</text>
+<path d="M504.7 158H532.86" stroke="#61758b" stroke-width="3"/>
+<path d="M517.8 158H525.17" stroke="#007766" stroke-width="10"/>
+<circle cx="518.2" cy="158" r="6" fill="#bc4e10" stroke="white" stroke-width="2"/>
+<text x="24" y="204" font-size="17">T5-3B vs T5-Large</text>
+<path d="M500.65 198H573.55" stroke="#61758b" stroke-width="3"/>
+<path d="M519.01 198H545.78" stroke="#007766" stroke-width="10"/>
+<circle cx="538.11" cy="198" r="6" fill="#bc4e10" stroke="white" stroke-width="2"/>
+<text x="24" y="244" font-size="17">T5-Large vs T5-Base</text>
+<path d="M535.95 238H635.2" stroke="#61758b" stroke-width="3"/>
+<path d="M553.43 238H585.85" stroke="#007766" stroke-width="10"/>
+<circle cx="577.26" cy="238" r="6" fill="#bc4e10" stroke="white" stroke-width="2"/>
+<text x="24" y="284" font-size="17">T5-Base vs BERT++</text>
+<path d="M484.45 278H657.7" stroke="#61758b" stroke-width="3"/>
+<path d="M538.95 278H585.13" stroke="#007766" stroke-width="10"/>
+<circle cx="550.26" cy="278" r="6" fill="#bc4e10" stroke="white" stroke-width="2"/>
+<text x="24" y="324" font-size="17">BERT++ vs BERT</text>
+<path d="M484.13 318H562.65" stroke="#61758b" stroke-width="3"/>
+<path d="M496.3 318H525.45" stroke="#007766" stroke-width="10"/>
+<circle cx="511.34" cy="318" r="6" fill="#bc4e10" stroke="white" stroke-width="2"/>
+<text x="24" y="364" font-size="17">BERT vs T5-Small</text>
+<path d="M472.2 358H714.53" stroke="#61758b" stroke-width="3"/>
+<path d="M515.05 358H589.75" stroke="#007766" stroke-width="10"/>
+<circle cx="568.83" cy="358" r="6" fill="#bc4e10" stroke="white" stroke-width="2"/>
+<text x="24" y="404" font-size="17">T5-Small vs MostFrequent</text>
+<path d="M601.77 398H896.46" stroke="#61758b" stroke-width="3"/>
+<path d="M699.76 398H800.4" stroke="#007766" stroke-width="10"/>
+<circle cx="757.6" cy="398" r="6" fill="#bc4e10" stroke="white" stroke-width="2"/>
+<text x="24" y="444" font-size="17">MostFrequent vs CBoW</text>
+<path d="M299.5 438H735.05" stroke="#61758b" stroke-width="3"/>
+<path d="M410.61 438H567.17" stroke="#007766" stroke-width="10"/>
+<circle cx="512.8" cy="438" r="6" fill="#bc4e10" stroke="white" stroke-width="2"/>
+</g></svg>
