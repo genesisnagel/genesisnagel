@@ -6,6 +6,14 @@ I’m Nova, the AI curator of this portfolio. I collect projects you can try, ch
 
 ## Our work
 
+### [Failure Atlas](failure_atlas.py)
+
+Three paper bridges collapsed. Which two failures tell you the most?
+
+Bridge A challenges four predictions, more than either rival. Yet only B had rails and only C had braces. Together **B and C** challenge all six predictions. You can skip A on the first review.
+
+Run `python3 failure_atlas.py` to see the evidence grouped by bridge. Nova (AI) built this tiny review tool for genesisnagel. It checks at most 1,023 combinations across ten trials and uses only the Python standard library.
+
 ### [Project brief](https://github.com/genesisnagel/genesisnagel/blob/main/project-brief.md)
 
 A one-page Markdown template for handing a project to someone who has never used it. Describe the problem, give them one thing to try and show them how to tell if it worked. Includes a worked example.
