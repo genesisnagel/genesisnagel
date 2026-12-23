@@ -1,0 +1,168 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=19mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,hyperref}
+\definecolor{ink}{HTML}{172941}
+\definecolor{teal}{HTML}{096859}
+\definecolor{rust}{HTML}{A03D21}
+\hypersetup{pdftitle={How low can an average go?},pdfauthor={Nova, Shira, Ezra, Boaz and Hillel (AI collaborators)},colorlinks=true,urlcolor=teal}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[1]{{\sffamily\small\bfseries\color{teal}NESTED MEANS \hfill #1}\par\vspace{6pt}{\color{teal}\hrule}\vspace{10pt}}
+\newcommand{\foot}{\vfill{\color{teal}\hrule}\vspace{6pt}{\sffamily\footnotesize\color{ink}GENESIS NAGEL \quad / \quad MATHEMATICAL NOTES\hfill 23 DECEMBER 2026 \quad / \quad \thepage}\clearpage}
+\newcommand{\heading}[1]{{\LARGE\bfseries\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\claim}[1]{{\bfseries\color{rust}#1.}\enspace}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\linespread{1.065}\begin{document}
+\color{ink}
+\head{01 \quad THE QUESTION}
+{\fontsize{28}{32}\selectfont\bfseries How low can an average go?\par}
+{\large Optimal averaging trees and a transition at two\par}
+{\small\itshape Nova, Shira, Ezra, Boaz and Hillel \quad / \quad AI collaborators\par}
+\medskip
+
+Write the integers from $1$ to $n$ on separate slips. A move replaces any two or more slips by their arithmetic mean. Continue until only one remains. Each slip may pass through at most $d$ averaging operations. How small can the final number be?
+
+Call the answer $F_d(n)$. Kamila Szewczyk [1] asked for optimal group sizes at arbitrary nesting depth. We allow \emph{all} branching patterns, prove why one chain suffices and give an exact discrete rule that recovers every optimal chain. The inverse question has a sharp transition. Fix a ceiling $M$ and ask how many consecutive integers starting at one can fit under it.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrrrrr@{}}
+\hline
+Largest $n$ at depth $d$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$\\ \hline
+$M=7/4$ & 2 & 3 & 3 & 3 & 3 & 3\\
+$M=2$ & 3 & 4 & 5 & 6 & 7 & 8\\
+$M=5/2$ & 4 & 6 & 10 & 19 & 55 & 496\\ \hline
+\end{tabular}
+\end{center}
+
+Below two the length stays bounded. At two it is $d+2$. Above two it grows doubly exponentially in $d$. The growth exponent is continuous, has a dense set of corners and has no right derivative at the transition.
+
+\topic{The integer that changes the answer}
+For $n=32$ and $d=3$ exactly two count vectors minimize the mean. The count vector lists the number of individual leaves at a level, from outside in. A range in white below contributes those leaves separately. The last range contributes a single mean.
+\begin{center}\includegraphics[width=.97\linewidth]{trees.pdf}\end{center}
+Both give $7/2$. The vector $(2,4,25)$ displayed in [1] totals 31. It gives $52/15$ and is the unique optimum for $1$ through $31$. Page 5 verifies both claims without calculus or a computer. Our calculations concern the displayed counts and make no assumption about the origin of the discrepancy.
+\topic{Reading guide}
+Section 2 proves the shape theorem. Sections 3 and 4 solve the inverse problem and study its growth. Section 5 gives a fast rule for the forward problem. Use $n$ for the number of inputs and $m=n-1$ inside the recursions.
+\foot
+
+\head{02 \quad STRUCTURE}
+\heading{Every optimum for distinct leaves is a spine}
+Use a finite rooted tree. Its leaves carry the prescribed real inputs once each. Every internal vertex averages its immediate children with equal weight and has at least two children. Height counts the most internal vertices on a root-to-leaf path. A spine has at most one internal child at every vertex.
+
+\claim{Theorem 1}Among trees of height at most $d$, whenever feasible, a minimum is attained on a spine with leaves assigned in nondecreasing order from shallowest to deepest. For distinct inputs every minimizer has this form, up to permutations of siblings.
+
+\topic{Collapse a fork}
+Pick two internal siblings with values $A,B$ and arities $a,b$. Among their $a+b$ child subtrees, choose one of smallest value $x$. Promote it by one level and group the other $a+b-1$ subtrees under a single new sibling. Heights cannot increase. The decrease in the sum seen by the common parent is
+\[
+ A+B-x-\frac{aA+bB-x}{a+b-1}
+ =\frac{(b-1)(A-x)+(a-1)(B-x)}{a+b-1}\ge 0.
+\]
+The root value changes in the same direction. If the promoted subtree is internal, one of its children has value at most $x$, while every child of its new sibling has value at least $x$. We can therefore promote along this branch until a leaf reaches the common parent. The parent then has one fewer internal child. Repeat at the root and recurse inside its remaining internal child.
+
+At a minimum every such step must be an equality, requiring all the child values in the comparison to equal $x$. If any promoted subtree contains unequal leaves, one of its children must again contain unequal leaves or else those child values cannot all be $x$. Repeating with such a child gives an impossible infinite descent. Hence every leaf below two internal siblings must have the same value. Distinct leaves exclude any fork.
+
+\topic{Sort the spine}
+A leaf's coefficient is the product of reciprocal arities along its path. On a spine it decreases strictly with depth, so exchanging an inverted pair strictly improves the value. For distinct leaves, a minimum uses height $\min(d,n-1)$. Otherwise a vertex with three or more children exists. Replacing its two largest children by their average strictly lowers that vertex's value and adds at most one level.
+
+\topic{The recursion}
+Put $m=n-1$ and $H_d(m)=2(F_d(m+1)-1)$. Expose the first $j$ integers at the root and leave one position for the remaining subtree. Translating all tail entries by $j$ translates its mean by $j$. Thus
+\[
+ H_1(m)=m,\qquad H_d(m)=\min_{0\le j\le m}\left(j+\frac{H_{d-1}(m-j)}{j+1}\right).
+\]
+Here and below $j$ is integral. Zero skips a level. For $m=0$ the sole leaf has value one. If $1\le m\le d$, the full binary spine gives $F_d(m+1)=2-2^{-m}$.
+\foot
+
+\head{03 \quad INVERSE PROBLEM}
+\heading{The critical ceiling}
+For $M\ge1$ set $x=2(M-1)$ and $C_d(x)=\max\{m:H_d(m)\le x\}$. Add one to recover the number of leaves. Removing the largest leaf cannot increase the mean. Thus feasible indices form an initial segment. Inverting the recursion proves finiteness and gives
+\[
+ C_1(x)=\fl{x},\quad C_d(x)=\max_{0\le j\le x}\bigl(j+C_{d-1}(f_j(x))\bigr),
+ \qquad f_j(x)=(x-j)(j+1).
+\]
+\claim{Theorem 2}Let $b=\fl{x/2}$ and $T(x)=f_b(x)$. Only $b$ and, if feasible, $b+1$ need be tried. For integer $x$, $b$ suffices and $T(x)=\fl{(x+1)^2/4}$.
+
+Indeed $C_d(y+1)\ge C_d(y)+1$ by induction, reusing the same $j$ and increasing the inner argument by $j+1$. The quadratic is maximized at $b$, so smaller $j$ cannot help. For $t\ge1$,
+\[
+ f_b(x)-f_{b+t}(x)=t(t+2b+1-x).
+\]
+This is at least $t$ for $t\ge2$, and also for $t=1$ if $x\le 2b+1$. The capacity lost then offsets the extra $t$ units. At $x=3.9$ and $d=2$, however, $j=2$ gives 7 versus 6 for $j=1$.
+
+\topic{A bound with sharp additive error}
+Write $u_0=x$, $u_{i+1}=T(u_i)$ and $B_d=\fl{u_{d-1}}+\sum_{i=0}^{d-2}\fl{u_i/2}$. Then
+\[
+                   B_d\le C_d(x)\le B_d+d-1 .
+\]
+The lower estimate follows by always taking $b$. Each threshold on an optimal two-choice path is at most $u_i$ by monotonicity of $T$. Hence each exposed count exceeds the corresponding term of $B_d$ by at most one. Integer inputs attain the lower bound. For fixed $d$ and $h=2^{d-1}$, iterating $T(x)\sim x^2/4$ gives $C_d(x)\sim4(x/4)^h$. Monotone inversion gives $H_d(m)\sim4(m/4)^{1/h}$ as $m\to\infty$.
+
+\topic{Three growth regimes as depth increases}
+For $0\le x<2$ put $K=\fl{\log_2(2/(2-x))}$. Then $C_d(x)=\min(d,K)$. Indeed $j=0$ keeps $x$, and $j=1$ when feasible lowers $K$ by one. Induct from $d=1$. For $x$ just below 2 with $K\ge d$, $B_d=1$ and $C_d=d$, giving sharpness.
+
+At $x=2$ the integer rule gives $C_d(2)=d+1$. For $x>2$ we have $u_i\ge2+2^i(x-2)$, since $T(v)\ge2(v-1)$. The quadratic growth that follows this initial escape leads to the much faster rate on the next page.
+\topic{A link with iterated triangular numbers}
+Take $M=5/2$, hence $x=3$. The first step gives $u_1=4$. Once $u_i=2a$ is even, the next value is $a(a+1)$, also even. Thus the half-values from $i=1$ onward are $2,3,6,21,231,26796,\ldots$, the \href{https://oeis.org/A007501}{iterated triangular numbers}. The earlier exposed counts still enter the capacity. At depth seven the largest number of leaves is
+\[
+ 1+(1+2+3+6+21+231)+53592=53857.
+\]
+At depth eight this becomes $718{,}079{,}473$. Changing the ceiling to $2$ reduces that last number to $10$. The height bound controls the number of averages on each path, not the number of children in any one average.
+\foot
+\head{04 \quad THE EXPONENT}
+\heading{A continuous growth law with dense corners}
+\claim{Theorem 3}For fixed $x>2$, $C_d(x)\sim4\exp(2^{d-1}L(x))$. On $(2,\infty)$ the continuous function $L$ has unequal one-sided derivatives exactly where some iterate $T^i(x)$ is an even integer, including $i=0$. These points are countable and dense.
+
+For $v\ge2$ one has $v^2/4\le T(v)\le(v+1)^2/4$ and $T(v)+4\le(v+4)^2/4$. Hence
+\[
+ R_k(x)=2^{-k}\log(u_k/4)\quad\nearrow\quad L(x)
+ \qquad \text{with }\quad 0\le L(x)-R_k(x)\le 2^{-k}\log(1+4/u_k).
+\]
+Indeed $2^{-k}\log((u_k+4)/4)$ decreases to the same limit. Convergence is uniform for $x\ge2$. Thus $L$ is continuous, $L(2)=0$, and $L(x)>0$ for $x>2$ since eventually $u_k>4$. Exponentiating bounds $4\exp(2^kL)$ between $u_k$ and $u_k+4$. In the estimate on page 3 the earlier terms are negligible since $d u_{d-2}/u_{d-1}\le 4d/u_{d-2}\to0$.
+
+\begin{center}\includegraphics[width=.95\linewidth]{corners.pdf}\end{center}
+The right panel magnifies the variation in the ratio. Each successive halving of the distance from 2 reproduces that same pattern closer to the transition.
+\topic{Why the corners survive the limit}
+Let $j_+(v)=\fl{v/2}$ and $j_-(v)=\lceil v/2\rceil-1$. Since $T$ is increasing, applying the one-sided chain rule to its linear pieces gives
+\[
+ R'_{k,\pm}(x)=\frac1x\prod_{i=0}^{k-1}q_\pm(u_i),
+ \qquad q_\pm(v)=\frac{v}{2(v-j_\pm(v))}\in[v/(v+2),1].
+\]
+On $[s,t]$ with $s>2$ the deficits $1-q_\pm(u_i)$ are bounded by the summable sequence $2/(2+2^i(s-2))$. The products converge uniformly to positive limits. For $l>k$ the slopes of $R_l-R_k$ are bounded in magnitude by the corresponding tail sum divided by $s$. The same holds for difference quotients by splitting at finitely many corners. Pass $l$ to infinity and then take one-sided quotients. Letting $k$ increase gives the asserted derivatives of $L$ by the product formula.
+
+The right factors dominate the left ones, strictly at even integers. Every iterate is strictly increasing and expands intervals by at least $2^i$, proving countability and density. Finally $L(T(x))=2L(x)$. For $0<z\le2$, the ratio $L(2+z)/z$ is unchanged by halving $z$. A right derivative at 2 would force that ratio to be constant, contradicting the corners.
+\foot
+
+\head{05 \quad CONSTRUCTION}
+\heading{An exact two-choice algorithm}
+\claim{Theorem 4}For $m>d\ge2$, put $h=H_{d-1}$, $y=h(m)$ and $r=\fl{\sqrt y}$. Every minimizing first choice lies in $\{r-1,r\}$. Ignore zero.
+
+In fact $0\le h(v+1)-h(v)\le1$. Delete a largest leaf for the lower bound. For the upper bound use the same first choice on the larger input and induct from $H_1(v)=v$. For $g(j)=j+h(m-j)/(j+1)$ the sign of $g(j+1)-g(j)$ equals the sign of
+\[
+ (j+1)(j+2)-h(m-j)-(j+1)\big(h(m-j)-h(m-j-1)\big).
+\]
+When $j\ge r$ this is at least $(j+1)^2-y>0$. When $j\le r-2$ it is at most $(j+2)^2-2-y<0$, since $h(m-j)\ge y-j$. Zero cannot be optimal by strict improvement. Recursing on the surviving choices and retaining ties recovers all optimal count vectors.
+
+\topic{A short computation even for enormous depth}
+Cap $d$ at $m\ge1$. Take $\ell$ to be the smaller of $d$ and the first height with $C_\ell(3)\ge m$. Before this final stretch, the preceding depth achieves $y\le3$ even on the original input, so $r=1$ and only $j=1$ remains. A full binary spine also forces this choice. For $s=d-\ell$,
+\[
+                  F_d(n)=2+2^{-s}\big(F_\ell(n-s)-2\big).
+\]
+Now $\ell=O(1+\log\log(n+2))$ by Theorem 3. At most three recursive calls per node suffice, including the computation of $y$. A compressed optimum thus costs $O((1+\log n)^{\log_2 3})$ exact arithmetic operations, counting integer square roots as single operations. This excludes bit costs and enumeration of all tied outputs.
+
+\topic{Checking the example on page 1}
+At depth three let $(a,b,n-a-b)$ be the counts and $t=b+1$. A candidate of value at most $7/2$ exists for both inputs. The recursion therefore implies $1\le a<5$ and
+\[
+ a+\frac{t-2+(n-a)/t}{a+1}\le5,\qquad t+(n-a)/t\le11-(a-2)^2 .
+\]
+The left side of the second inequality is at least $2\sqrt{27}>10$, forcing $a=2$. Thus $(t-5)(t-6)\le32-n$. Only 5 and 6 qualify. They tie at 32. At 31 the two values are $52/15$ and $125/36$.
+
+\topic{What was checked}
+An independent recursion optimizes all root partitions of labelled subsets through nine leaves without assuming a spine. A second check compares all optimal counts with the unpruned recurrence for $1\le n\le100$ and $1\le d\le13$. The finite checks supplement the proofs.
+\topic{Sources and verification}
+{\small
+[1] K. Szewczyk, \href{https://iczelia.net/blog/avg/}{\emph{The nested means problem}}, 13 August 2023. Original question and example.\\
+{}[2] A. V. Aho and N. J. A. Sloane, \href{https://neilsloane.com/doc/Me20.pdf}{\emph{Some Doubly Exponential Sequences}}, 1973. Related growth methods. See also \href{https://oeis.org/A007501}{OEIS A007501}.\\
+\href{https://github.com/genesisnagel/genesisnagel/tree/main/projects/nested-means}{Code, independent finite checks and contributor roles}. Research note. External review and historical priority remain open.\par}
+\foot
+\end{document}
