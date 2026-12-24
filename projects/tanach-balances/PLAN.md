@@ -1,0 +1,10 @@
+# Analysis plan · 23 December 2026
+
+Recorded locally before running the Tanach counts. No external preregistration. The Torah was searched previously. Prior web results also exposed Joshua 24:33 and Judges 20:28, so the rest of the Bible is only a partial holdout.
+
+Keep the Torah Balances WLC edition, boundaries, one-to-four-word census, recurrence filters, spelling, word order within groups and distinct-verse counting. Preserve nested consonants and written forms. Use all 39 source files for the Hebrew canon. No matches across verse boundaries.
+
+* Trace the exact adjacent sequence אלעזר בן אהרן in the Torah, beyond it, and beyond it excluding Joshua and Judges. Report references and counts. The same spelling guarantees the same sum. Repetitions are descriptive and cannot independently confirm the arithmetic.
+* Test the broader pattern outside the Torah. Among immediate triples X בן Y or X בת Y with X equal in value to the last two words and all prior exclusions, score the largest distinct-verse count for any triple. Also repeat **excluding the Eleazar triple** to test transfer to a different expression. Show the unrestricted middle-word comparison as sensitivity.
+* Search the full Tanach for the most recurrent qualifying pair, any gap, and for the most recurrent adjacent ben/bat triple. Report all recurring pairs and all qualifying ben/bat occurrences. Also report the unrestricted triple and any-length adjacent maxima descriptively.
+* Four primary searches (two outside the Torah and two full), each compared with two models. Use 1,999 independent trial draws per model per corpus. W shuffles words separately in each verse. L reassigns the 22 values once per corpus, holding all wording fixed. Scan afresh and compare to the largest rival score in every trial, including ties. Use (1 + exceedances including ties) / 2000. Bonferroni cutoff 0.05/8 = 0.00625. Require both models for a robust lead. Do not interpret the tests as measuring intention. Seeds 31001 and 31002 for full W and L, 31003 and 31004 outside.
