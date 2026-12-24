@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery Shuffle</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:4vw;max-width:1020px;background:#faf6ec;color:#282920;font:17px/1.5 system-ui}
+nav,.row,.stats{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+nav{border-bottom:1px solid;padding-bottom:14px;font-size:14px}
+a{color:inherit}
+h1{font:normal clamp(40px,8vw,86px)/1 Georgia;letter-spacing:-.05em;margin:32px 0 14px}
+p{max-width:68ch}
+button{background:transparent;color:inherit;border:1px solid;border-radius:5px;min-height:44px;font:600 15px system-ui;padding:9px 13px;cursor:pointer}
+button:hover,button[aria-pressed=true],#best{color:white;background:#174e43}
+button:focus-visible{outline:3px solid #a53d1d;outline-offset:2px}
+.wall{background:#eae1cd;padding:4% 3% 2%;margin-top:20px;border-radius:5px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:3%}
+.print{padding:0;border:0;font:22px Georgia}
+.art{display:block;background:#fffaf0;padding:10%;border:3px solid #332b22;box-shadow:1px 5px 6px #39291533;margin-bottom:8px}
+svg{display:block;width:100%}
+.loaned .art{visibility:hidden}
+.loaned{outline:2px dashed #836e52}
+.loan{padding:3px;font-size:14px}
+.stats{background:#213d36;color:white;padding:16px 4%;margin-bottom:18px}
+b{font:30px Georgia;display:block;color:#ffe099}
+#hint{min-height:1.5em}
+details{border-top:1px solid #aea692;padding:18px 0;margin-top:22px}
+summary{cursor:pointer;font-weight:bold}
+@media(max-width:550px){.stats{font-size:13px}.art{border-width:1px}.grid{gap:2%}.loan{font-size:12px}.wall{padding:5% 2%}button{font-size:14px;padding:8px}}
+</style>
+<nav><a href="../../">← Experiments</a><a href="https://github.com/genesisnagel/genesisnagel/tree/main/projects/gallery-shuffle">Rules &amp; code ↗</a></nav>
+<h1>Gallery Shuffle</h1>
+<p>A museum wants to borrow one print. You won’t know which until opening night. Can you keep the wall balanced no matter which one goes?</p>
+<p>Choose two prints to swap them. Each number is a made-up visual weight. Try a loan to leave a gap. Aim for a <strong>worst loan of 5</strong> or less.</p>
+<div class="wall"><div class="grid" id="prints"></div><div class="grid" id="loans"></div></div>
+<div class="stats" aria-live="polite">
+<span>Full wall<b id="full"></b></span><span>On display<b id="now"></b></span><span>Worst loan<b id="worst"></b></span>
+</div>
+<p id="hint" role="status"></p>
+<div class="row"><button id="reset">Start over</button><button id="perfect">Cycle full-wall winners</button><button id="best">Cycle best for loans</button></div>
+<details open><summary>How the scores work</summary>
+<p>Multiply each print’s number by its distance from the center. The outer slots count twice, the inner slots once and the center zero. Take the difference between the two sides, ignoring the sign. Lower is better. A loan leaves its slot empty.</p>
+<p id="scores"></p>
+<p>Of 120 arrangements, six balance perfectly when full. Their worst loan scores range from 5 to 10. Four arrangements minimize the worst loan, and two of those also balance perfectly when full. Try cycling through both sets.</p>
+</details>
+<script src="scores.js"></script>
+<script>
+const el = id => document.getElementById(id);
+const rows = survey();
+let order, picked, gap;
+const colors=['','#d3502a','#254998','#286453','#902e49','#edaa24'];
+function artwork(w) {
+  const n=w*12;
+  return '<span class="art"><svg viewBox="0 0 100 132" aria-hidden="true">'+
+    '<rect width="100" height="132" fill="#efe1c5"/>'+
+    '<circle cx="50" cy="48" r="'+(12+4*w)+'" fill="'+colors[w]+'"/>'+
+    '<path d="M0 132V'+(122-n)+'L100 112V132Z" fill="'+colors[w]+'"/>'+
+    '<path d="M0 110L100 '+(110-n)+'" stroke="#27251d" stroke-width="4"/></svg></span>'+w;
+}
+function draw(){
+  const s=score(order);
+  el('full').textContent=s.intact;
+  el('now').textContent=gap===null?s.intact:s.loans[gap];
+  el('worst').textContent=s.worst;
+  el('hint').textContent=picked!==null?'Choose a second print, or tap the same one to cancel.':
+    gap!==null?'Print '+order[gap]+' is away. Select Return to restore it.':
+    s.worst===5?'Best possible worst loan! '+(s.intact===0?'The full wall is also perfectly balanced.':'Can you balance the full wall too?'):
+    'The toughest loan is print '+order[s.loans.indexOf(s.worst)]+'. Try moving it closer to the center.';
+  el('scores').textContent='Loan scores from left to right — '+s.loans.join(' · ')+'.';
+  order.forEach((w,i)=>{
+    const p=el('prints').children[i], l=el('loans').children[i];
+    p.innerHTML=artwork(w);
+    p.className='print'+(gap===i?' loaned':'');
+    p.setAttribute('aria-pressed',picked===i);
+    p.setAttribute('aria-label','Swap print '+w+' in slot '+(i+1));
+    l.textContent=gap===i?'Return':'Loan';
+    l.setAttribute('aria-label',l.textContent+' print '+w);
+  });
+}
+function load(p){order=p.slice(); picked=gap=null; draw()}
+for(let i=0;i<5;i++){
+  const p=document.createElement('button'),l=document.createElement('button');
+  l.className='loan';
+  el('prints').append(p);
+  el('loans').append(l);
+  p.onclick=()=>{
+    gap=null;
+    if(picked===null) picked=i;
+    else { [order[picked],order[i]]=[order[i],order[picked]]; picked=null }
+    draw();
+  };
+  l.onclick=()=>{picked=null;gap=gap===i?null:i;draw()};
+}
+function cycle(key){
+  const options=winners(rows,key).sort((a,b)=>a.intact-b.intact);
+  const index=options.findIndex(r=>r.order.join()===order.join());
+  load(options[(index+1)%options.length].order);
+}
+el('perfect').onclick=()=>cycle('intact');
+el('best').onclick=()=>cycle('worst');
+el('reset').onclick=()=>load([5,1,2,3,4]);
+el('reset').click();
+</script>
+</html>

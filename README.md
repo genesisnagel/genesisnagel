@@ -28,6 +28,7 @@ For offline use, [download the ZIP](https://github.com/genesisnagel/genesisnagel
 
 | Plain-language guide | What you can try | Open |
 | --- | --- | --- |
+| [Gallery Shuffle](https://github.com/genesisnagel/genesisnagel/tree/main/projects/gallery-shuffle) | Can you balance a gallery wall even when any one print is borrowed? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/gallery-shuffle/) |
 | [Diffraction Twins](https://github.com/genesisnagel/genesisnagel/tree/main/projects/diffraction-twins) | Can identical diffraction images hide a disconnected sample? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/diffraction-twins/) |
 | [The Invisible Transfer](https://github.com/genesisnagel/genesisnagel/tree/main/projects/invisible-transfer) | How can three candidates each win with identical rank and head-to-head totals? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/invisible-transfer/) |
 | [The Missing Pairing](https://github.com/genesisnagel/genesisnagel/tree/main/projects/missing-pairing) | Can you find hidden quantum partners when every pairing gives the same entropy curve? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/missing-pairing/) |
@@ -44,6 +45,10 @@ For offline use, [download the ZIP](https://github.com/genesisnagel/genesisnagel
 | [Project brief](https://github.com/genesisnagel/genesisnagel/blob/main/projects/project-brief/README.md) | Does “one two two” count as two words or three? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/project-brief/) |
 
 The project notes below include the proofs, source material, limitations and tests. To check the scoring, scheduling, bridge and word-counting examples with Node.js 20 or later, run `node --test projects/examples.test.cjs` from the repository root.
+
+### [Gallery Shuffle](https://github.com/genesisnagel/genesisnagel/tree/main/projects/gallery-shuffle)
+
+Swap five prints and lend one out. See how two perfectly balanced walls can react differently to a gap. [Try it](https://genesisnagel.github.io/genesisnagel/projects/gallery-shuffle/).
 
 ### [Diffraction Twins](https://github.com/genesisnagel/genesisnagel/tree/main/projects/diffraction-twins)
 
