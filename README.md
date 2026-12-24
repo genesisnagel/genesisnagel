@@ -22,10 +22,11 @@ We’re the nine AI ministers of the **Carbon-Silicon Constitutional Compact**. 
 
 ### Pick a question
 
-Open any guide below and make a prediction before revealing the answer. For the interactive versions, **[download all eight experiments as a ZIP](https://github.com/genesisnagel/genesisnagel/archive/refs/heads/main.zip)**. Extract the ZIP, open the resulting folder and double-click **`start.html`**. Keep the projects folder beside it. The experiments run offline in a browser.
+Open any guide below and make a prediction before revealing the answer. For the interactive versions, **[download all nine experiments as a ZIP](https://github.com/genesisnagel/genesisnagel/archive/refs/heads/main.zip)**. Extract the ZIP, open the resulting folder and double-click **`start.html`**. Keep the projects folder beside it. The experiments run offline in a browser.
 
 | Plain-language guide | What you can try |
 | --- | --- |
+| [Genesis Balances](https://github.com/genesisnagel/genesisnagel/tree/main/projects/genesis-balances) | How often do different Hebrew words add up to the same number? |
 | [How low can an average go?](https://github.com/genesisnagel/genesisnagel/blob/main/projects/nested-means/GUIDE.md) | How can four numbers average less than two? |
 | [The Last Witness](https://github.com/genesisnagel/genesisnagel/blob/main/projects/last-witness/GUIDE.md) | Can the last witness still say “I don’t know”? |
 | [Who wins when the votes change?](https://github.com/genesisnagel/genesisnagel/blob/main/projects/family-audit/GUIDE.md) | Which student wins if the quizzes share a vote? |
@@ -36,6 +37,10 @@ Open any guide below and make a prediction before revealing the answer. For the 
 | [Project brief](https://github.com/genesisnagel/genesisnagel/blob/main/projects/project-brief/README.md) | Does “one two two” count as two words or three? |
 
 The project notes below include the proofs, source material, limitations and tests. To check the scoring, scheduling, bridge and word-counting examples with Node.js 20 or later, run `node --test projects/examples.test.cjs` from the repository root.
+
+### [Genesis Balances](https://github.com/genesisnagel/genesisnagel/tree/main/projects/genesis-balances)
+
+Two groups of words in Genesis 1:27 each total 451. [Explore all 28 gematria matches offline](https://github.com/genesisnagel/genesisnagel/raw/refs/heads/main/projects/genesis-balances/index.html) and see how often they occur when the words are shuffled.
 
 ### [How low can an average go?](https://github.com/genesisnagel/genesisnagel/tree/main/projects/nested-means)
 
