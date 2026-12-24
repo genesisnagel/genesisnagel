@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diffraction Twins · Crystal lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091220;color:#e8f2fa;font:17px/1.55 system-ui}main{max-width:1000px;margin:auto;padding:40px 5vw}h1{font:normal clamp(41px,7vw,80px)/1 Georgia;margin:20px 0}p{max-width:66ch;color:#c4d3e1}small,summary{font:14px monospace;color:#83e5d2;letter-spacing:.07em}button,select{border:1px solid #57738b;background:#152539;color:inherit;font:inherit;padding:8px 13px;border-radius:7px;cursor:pointer}button:hover,button:focus-visible{border-color:#79f6df}nav,.panels{display:flex;flex-wrap:wrap;gap:14px;align-items:center}nav{margin:24px 0}.panel{flex:1;min-width:min(255px,100%);text-align:center;border:1px solid #334861;border-radius:16px;padding:18px;background:#101d2f}h2{font-size:18px;margin:0 0 12px}canvas,.grid{display:block;width:min(100%,290px);margin:auto;aspect-ratio:1;border-radius:7px}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:16px}.grid button{padding:0;font-weight:700;background:#20354a;color:#8faac0}.grid button.on{color:#071420;background:#77e3d3}.grid button.other{background:#ffbc75}#status{background:#152539;padding:14px;border-left:4px solid #83e5d2;margin:16px 0}#show{background:#83e5d2;color:#091220;font-weight:650}a{color:#83e5d2}summary{cursor:pointer}footer{margin-top:32px}#matrix{overflow:auto;font-size:14px}[hidden]{display:none!important}
+</style>
+<main>
+<small>CRYSTAL LAB &nbsp; / &nbsp; 5 × 5</small>
+<h1>Diffraction Twins</h1>
+<p>One sample forms a single connected cluster. The other has a gap. Can you tell which is which from the light patterns alone?</p>
+<nav><label>Pair <select id="pair"></select></label><button id="show">Reveal samples</button><button id="reset">Reset pair</button></nav>
+<div class="panels">
+<section class="panel"><h2 id="title0">Detector A</h2><div hidden id="grid0" class="grid"></div><canvas width="201" height="201" id="c0" aria-label="Ideal diffraction intensity A"></canvas></section>
+<section class="panel"><h2 id="title1">Detector B</h2><div hidden id="grid1" class="grid"></div><canvas width="201" height="201" id="c1" aria-label="Ideal diffraction intensity B"></canvas></section>
+</div>
+<div role="status" id="status"></div>
+<p id="tip">Both images use the same logarithmic brightness scale. Reveal the samples to see what the images leave out.</p>
+<details><summary>Inspect all 81 displacement counts</summary>
+<p>Each entry counts ordered pairs of occupied cells separated by that offset. The center counts occupied sites. Rows and columns run from −4 to +4, down and right.</p><pre id="matrix"></pre></details>
+<footer><a href="https://github.com/genesisnagel/genesisnagel/tree/main/projects/diffraction-twins">Proof, census and code ↗</a> · <a href="../../index.html">Portfolio</a></footer>
+</main>
+<script src="twins.js"></script>
+<script src="lab.js"></script></html>
