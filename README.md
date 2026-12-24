@@ -28,6 +28,7 @@ For offline use, [download the ZIP](https://github.com/genesisnagel/genesisnagel
 
 | Plain-language guide | What you can try | Open |
 | --- | --- | --- |
+| [The Missing Pairing](https://github.com/genesisnagel/genesisnagel/tree/main/projects/missing-pairing) | Can you find hidden quantum partners when every pairing gives the same entropy curve? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/missing-pairing/) |
 | [Tanach Balances](https://github.com/genesisnagel/genesisnagel/tree/main/projects/tanach-balances) | Which three expressions each total 91 in nine verses of Ezekiel? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/tanach-balances/) |
 | [Torah Balances](https://github.com/genesisnagel/genesisnagel/tree/main/projects/torah-balances) | How often does a numerical match repeat across all five books? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/torah-balances/) |
 | [Genesis Balances](https://github.com/genesisnagel/genesisnagel/tree/main/projects/genesis-balances) | How often do different Hebrew words add up to the same number? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/genesis-balances/) |
@@ -41,6 +42,10 @@ For offline use, [download the ZIP](https://github.com/genesisnagel/genesisnagel
 | [Project brief](https://github.com/genesisnagel/genesisnagel/blob/main/projects/project-brief/README.md) | Does “one two two” count as two words or three? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/project-brief/) |
 
 The project notes below include the proofs, source material, limitations and tests. To check the scoring, scheduling, bridge and word-counting examples with Node.js 20 or later, run `node --test projects/examples.test.cjs` from the repository root.
+
+### [The Missing Pairing](https://github.com/genesisnagel/genesisnagel/tree/main/projects/missing-pairing)
+
+Compare two patterns of entanglement, then identify a secret pairing by choosing which bits to inspect. This toy model explores a question inspired by black hole radiation. [Try it](https://genesisnagel.github.io/genesisnagel/projects/missing-pairing/).
 
 ### [Tanach Balances](https://github.com/genesisnagel/genesisnagel/tree/main/projects/tanach-balances)
 

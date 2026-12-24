@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Missing Pairing · Quantum information lab</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<nav><a href="../../">← All projects</a><a href="https://github.com/genesisnagel/genesisnagel/tree/main/projects/missing-pairing">Proof &amp; source ↗</a></nav>
+<header>
+<div><small>Black hole information &nbsp; / &nbsp; Toy model</small>
+<h1>The Missing Pairing</h1>
+<p>Imagine collecting radiation from a black hole, one quantum bit at a time. Can a graph of entropy tell you which bits are entangled with each other?</p></div>
+<label>Pairs <select id="size"><option>2</option><option>3</option><option selected>4</option><option>5</option></select></label>
+</header>
+<section class="curve">
+<div><small>01 &nbsp; / &nbsp; The shared curve</small><h2 id="count"></h2>
+<p>Each early bit (E) has one late partner (L). Count one bit of entropy for each pair with just one end collected. Every early arrival adds one. Every late arrival subtracts one.</p></div>
+<div id="plot"></div>
+</section>
+<section>
+<small>02 &nbsp; / &nbsp; The missing measurement</small>
+<h2>Find the one window that tells them apart</h2>
+<p>A window is a consecutive stretch of the stream. Choose its first and last bits below. We’ll build two pairings that agree on every other window. Gold arcs show the partners that changed. The shaded area marks your window.</p>
+<div class="split"><div id="grid"></div><div id="diagrams" aria-live="polite"></div></div>
+<p id="result"></p>
+</section>
+<section>
+<small>03 &nbsp; / &nbsp; Play detective</small>
+<h2>Identify a secret pairing</h2>
+<p id="strategy"></p>
+<div class="split"><div id="game"></div><div aria-live="polite">
+<h3 id="remaining"></h3><p id="history"></p>
+<button id="best">Take best next reading</button> <button id="reset">New secret</button>
+</div></div>
+</section>
+<footer><strong>Where the analogy ends</strong><p>This experiment assumes perfect Bell pairs and exact entropy values. Real black hole radiation need not have this structure. The exercise shows how much a curve can hide in one model. It leaves the black hole information problem open.</p></footer>
+</main>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</html>
