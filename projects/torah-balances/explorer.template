@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Torah Balances · Recurrence explorer</title>
+<style>
+*{box-sizing:border-box}
+body{background:#faf7ee;color:#1d3737;font:16px/1.55 system-ui;margin:0}
+main{max-width:890px;margin:auto;padding:28px 5vw}
+small,label{font-size:.8rem;font-weight:650;letter-spacing:.08em;text-transform:uppercase}
+h1{font:normal clamp(2.2rem,6vw,4rem) Georgia;margin:.15em 0;letter-spacing:-.04em}
+input,select,button{font:inherit;color:inherit;background:white;border:1px solid #5a746f;border-radius:6px;padding:10px;max-width:100%}
+input{width:100%}button{background:#145850;color:white;cursor:pointer}
+nav,.row{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+select{flex:1;min-width:0}
+article{background:white;border-top:4px solid #338879;padding:16px;flex:1 1 230px;border-radius:10px}
+article+article{border-color:#c67439}
+[lang=he]{font:1.85rem/1.6 Georgia,serif}
+mark{background:#bce9de;color:inherit;border-radius:4px}
+mark.other{background:#ffdbaf}
+strong{font-size:1.2rem}
+meter{width:100%;height:22px;accent-color:#145850}
+summary{cursor:pointer}
+</style>
+<main>
+<small>Five books &nbsp; / &nbsp; 5,853 verses</small>
+<h1>Torah Balances</h1>
+<p>Find equal Hebrew letter sums that recur in different verses. Try <b>308</b> for Eleazar or <b>151</b> for the most frequent pair.</p>
+<label for="query">Filter by Hebrew, total or verse reference</label>
+<input id="query" placeholder="Try 308 or Num.25.11" dir="auto">
+<nav><select id="choice" aria-label="Choose a pair"></select><button id="reset">Reset</button></nav>
+<div id="count" aria-live="polite"></div>
+<section id="panel">
+<div id="pair" class="row"></div>
+<label for="where">Occurrences · word positions count from the right</label>
+<nav><select id="where" aria-label="Verse and positions"></select><button id="next">Next →</button></nav>
+<div id="verse" lang="he" dir="rtl"></div>
+<h2>How often did a rival do as well?</h2>
+<p id="explain"></p>
+<div class="row" id="bars"></div>
+<p>Each search checks every verse for every qualifying pair. Shorter bars mean a rarer result. No pair met the planned cutoff of 0.025 under either model. These comparisons concern repetition, not intention.</p>
+<details><summary>Why does the 308 example stand out?</summary>
+<p>In six verses Eleazar is immediately followed by “son of Aaron.” We noticed this after looking at the results. Restricting the search to one word followed by בן or בת and another word gives 25 of 1,999 shuffled alphabets reaching six verses. Allow any middle word and that rises to 645. That choice changes the conclusion.</p></details>
+</section>
+</main>
+<script>
+const [items,verses]=PAYLOAD
+const $=id=>document.getElementById(id)
+const vals=[1,2,3,4,5,6,7,8,9,10,20,30,40,50,60,70,80,90,100,200,300,400,20,40,50,80,90]
+const value=w=>[...w].reduce((n,c)=>n+vals['אבגדהוזחטיכלמנסעפצקרשתךםןףץ'.indexOf(c)],0)
+const pick=$('choice'), where=$('where')
+function showVerse(){
+ const [left,right,total,n,w,l,rows]=items[pick.value]
+ const [r,a,b,c,d]=rows[where.selectedIndex], words=verses[r].split(' ')
+ const first=words.slice(a-1,b).join(' ')===left
+ $('verse').innerHTML=words.map((word,i)=>{
+   if(i+1>=a&&i+1<=b) return '<mark class="'+(first?'':'other')+'">'+word+'</mark>'
+   if(i+1>=c&&i+1<=d) return '<mark class="'+(first?'other':'')+'">'+word+'</mark>'
+   return word
+ }).join(' ')
+}
+function show(){
+ const [x,y,total,n,w,l,rows]=items[pick.value]
+ $('pair').innerHTML=[x,y].map(s=>'<article><div lang="he" dir="rtl">'+s+'</div><strong>'+s.split(' ').map(value).join(' + ')+(s.includes(' ')?' = '+total:'')+'</strong></article>').join('')
+ where.replaceChildren(...rows.map(([r,a,b,c,d])=>new Option(r+' · '+a+'–'+b+' / '+c+'–'+d)))
+ $('explain').textContent='This pair appears in '+n+' distinct verses. Each bar counts randomized Torahs with at least one pair in '+n+' or more verses.'
+ $('bars').innerHTML=[w,l].map((k,i)=>'<article><small>'+(i?'Reassigned letters':'Shuffled words')+'</small><br>'+k+' of 1,999<meter aria-label="Trial proportion" max="1999" value="'+k+'"></meter>Adjusted p = '+((k+1)/2000).toFixed(4)+'</article>').join('')
+ const query=$('query').value.trim().toLowerCase()
+ const hit=rows.findIndex(row=>row[0].toLowerCase()===query)
+ if(hit>=0)where.selectedIndex=hit
+ showVerse()
+}
+function filter(){
+ const s=$('query').value.trim().toLowerCase()
+ const opts=[]
+ items.forEach(([x,y,t,n,w,l,rows],i)=>{
+   if(!s || x.includes(s)||y.includes(s)||String(t)===s||rows.some(r=>r[0].toLowerCase().includes(s)))
+     opts.push(new Option(t+' · '+n+' verses · '+x+' / '+y,i))
+ })
+ pick.replaceChildren(...opts)
+ $('count').textContent=opts.length+' of '+items.length+' repeated pairs'
+ $('panel').hidden=!opts.length
+ if(opts.length)show()
+}
+$('query').oninput=filter
+$('reset').onclick=()=>{$('query').value='';filter()}
+pick.onchange=show
+where.onchange=showVerse
+$('next').onclick=()=>{where.selectedIndex=(where.selectedIndex+1)%where.length;showVerse()}
+filter()
+</script>
+</html>
