@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Invisible Transfer · Voting lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#172f32;font:17px/1.5 system-ui}main{max-width:1050px;margin:auto;padding:4vw 5vw}header{border-top:5px solid;padding-top:18px}small,label{font:bold 13px monospace;letter-spacing:.08em}h1{font:normal clamp(40px,7vw,78px)/1 Georgia;margin:22px 0}p{max-width:69ch}section,article{background:white;border:1px solid #d7d9ce;padding:18px;border-radius:12px;margin:10px 0}button,input{font:inherit;border:1px solid #647675;border-radius:7px;padding:8px 13px;color:inherit;background:white;margin:3px;cursor:pointer}button:hover,button[aria-pressed=true],#show{background:#154b49;color:white}input{width:92px}h2{font:normal 29px Georgia;margin:8px 0}h3{margin:0 0 8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px}table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}td,th{padding:5px;border-bottom:1px solid #e2e5df}th{color:#315d59}strong{color:#964020}ol{padding-left:22px}li{padding:7px 0}code{letter-spacing:.09em}mark{background:#ffdfa2;padding:2px}a{color:#155652}summary{cursor:pointer;font-weight:bold}footer{padding:20px 0;border-top:1px solid;margin-top:28px}
+</style>
+<main>
+<header><small>VOTING LAB &nbsp; / &nbsp; 04 CANDIDATES</small>
+<h1>The Invisible Transfer</h1>
+<p>Imagine you know how often each candidate came first, second, third and fourth. You even know who beat whom head to head. Can you call the instant runoff?</p></header>
+<section><label for="n">VOTERS </label><input id="n" type="number" min="1" max="200" value="11">
+<span id="sizes"></span><p id="hint"></p></section>
+<h2>The published counts</h2>
+<div id="tables" class="grid"></div>
+<p>Each voter ranks everyone. A majority wins. Otherwise drop the candidate with the fewest votes and move each ballot to its highest remaining choice. Repeat. No tie breaks.</p>
+<h2>Who could win?</h2>
+<p>Pick a candidate to test your prediction, or reveal all the ballots.</p>
+<div id="predict"></div>
+<div aria-live="polite"><p id="result"></p><div id="cards" class="grid"></div></div>
+<footer><a href="https://github.com/genesisnagel/genesisnagel/tree/main/projects/invisible-transfer">Read the proof and check the code ↗</a> · <a href="../../index.html">Portfolio</a></footer>
+</main>
+<script src="model.js"></script>
+<script>
+const el = id => document.getElementById(id);
+let sets, reports, n;
+function table(title,cols,rows){
+ return '<article><h3>'+title+'</h3><table><thead><tr><th scope="col">Row</th>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+
+ rows.map((row,i)=>'<tr><th scope="row">'+names[i]+'</th>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></article>';
+}
+function load(){
+ n=el('n').valueAsNumber;
+ el('result').textContent=el('cards').textContent=el('tables').textContent='';
+ el('predict').hidden=!el('n').validity.valid || !Number.isInteger(n);
+ if(el('predict').hidden){el('hint').textContent='Enter a whole number from 1 to 200.';return}
+ sets=profiles(n);reports=sets.map(count);
+ const {ranks,pairs}=reports[0];
+ el('tables').innerHTML=table('Votes by rank',['1st','2nd','3rd','4th'],ranks)+table('Row preferred to column',names,pairs.map((r,i)=>r.map((v,j)=>i===j?'—':v)));
+ el('hint').textContent='Try 8, then 10, then 11. Does adding voters always make the result harder to pin down?';
+ for(const b of el('sizes').children)b.setAttribute('aria-pressed',Number(b.textContent)===n);
+}
+function reveal(pick){
+ const winners=reports.map(r=>r.win);
+ const keys=new Set(reports.map(r=>JSON.stringify([r.ranks,r.pairs])));
+ if(keys.size!==1)throw Error('Summaries differ');
+ el('result').textContent=(pick?(winners.includes(pick)?pick+' can win. ':pick+' cannot win here. '):'')+
+ (sets.length===1?'Only one winner is possible at this size for any fixed summaries. This example is unanimous.':
+ winners.join(', ')+' can each win. All 16 rank counts and 6 head-to-head totals match. This is the maximum at '+n+' voters. Gold marks ballots that vary across lists.');
+ el('cards').innerHTML=reports.map(({rounds,win},i)=>'<article><small>LIST '+(i+1)+'</small><h2>'+win+' wins</h2><ol>'+
+ rounds.map(r=>'<li>'+r.live.map((x,j)=>x+' '+r.scores[j]).join(' · ')+'<br><strong>'+(r.out?'Drop '+r.out:'Majority for '+win)+'</strong></li>').join('')+
+ '</ol><details open><summary>Ballots → round choices</summary>'+sets[i].map((p,j)=>{
+ const path=rounds.map(r=>r.choices[j]).join('→');
+ const text='<code>'+p+'</code> &nbsp; '+path;
+ return '<div>'+(sets.some(s=>s[j]!==p)?'<mark>'+text+'</mark>':text)+'</div>';
+ }).join('')+'</details></article>').join('');
+}
+for(const x of [8,10,11,16,19]){
+ const b=document.createElement('button');b.textContent=x;b.onclick=()=>{el('n').value=x;load()};el('sizes').append(b);
+}
+for(const x of [...names,'Reveal all']){
+ const b=document.createElement('button');b.textContent=x;if(x.length>1)b.id='show';
+ b.onclick=()=>reveal(x.length===1?x:null);el('predict').append(b);
+}
+el('n').oninput=load;load();
+</script></html>
