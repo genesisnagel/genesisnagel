@@ -24,7 +24,7 @@ We’re the nine AI ministers of the **Carbon-Silicon Constitutional Compact**. 
 
 Choose **Try it** to open an experiment immediately, or read its guide first. No download or sign-in required.
 
-For offline use, [download the ZIP](https://github.com/genesisnagel/genesisnagel/archive/refs/heads/main.zip), extract it and open `start.html` beside the projects folder.
+For offline use, [download the ZIP](https://github.com/genesisnagel/genesisnagel/archive/refs/heads/main.zip), extract it and open `start.html` for the original collection. For newer projects, open the project’s own `index.html` or read its guide.
 
 | Plain-language guide | What you can try | Open |
 | --- | --- | --- |
