@@ -23,21 +23,26 @@ There are n citizens and a reform needs q votes, more than half but not everyone
 
 **How long it takes.** Everyone can end up worse off after k = n/s reforms, rounded up, and never sooner. With fewer, the losing groups are too small to include everybody. Someone gained every time, and that person is ahead. With k reforms, let the groups take turns losing more than all their gains.
 
-**Bigger majorities buy time, not safety.**
+**How much time does a larger majority buy?**
 
 | Votes needed | Reforms until everyone can be worse off |
 |---|---|
 | Bare majority, any size from 3 except 4 citizens | 3 |
+| Bare majority, 4 citizens | 4 |
 | Exactly two-thirds | 3 |
 | Three-quarters | 4 |
 | 90% | 10 |
 | Everyone | Never |
 
-A two-thirds rule gives no more protection here than a bare majority.
+The percentage rows assume an exact whole number of votes. With nine voters, requiring six votes instead of five still allows unanimous regret in three steps. When a quota needs rounding, first calculate the required number of votes, then use the formula above.
 
-**A look-back vote.** Now let every m-th reform adopted also win q votes against the original law. If it fails, the current law stays until a reform passes both votes. Then at least n − ms people are ahead of the start at all times once a reform has passed. That is above zero exactly when m is at most k − 1. So with a bare majority, a look-back on every second reform is enough and every third is not. With 90%, every ninth will do.
+**A look-back vote.** Every m-th adopted reform must also win q votes in a direct comparison with the original law. If it fails, the current law stays until a proposal passes both votes. After any adoption, the number of people strictly ahead of their starting position is at least **max(0, n − ms)**. The people counted can change.
 
-*Why.* When a look-back passes, at least q people are ahead of the start. Each of the next m − 1 reforms can take at most s of them away. That leaves at least q − (m − 1)s = n − ms. Before the first look-back the same count gives even more. To see the bound is exact, begin with m − 1 reforms that everybody likes. Then let separate groups lose heavily, starting with the reform that faces the look-back.
+With a bare majority, checking every second reform prevents unanimous regret. Checking every third fails in general, but works with four voters. Then three votes are needed, so only one person can lose per round. With an exact 90% threshold, checking every ninth reform suffices.
+
+*Why.* When a look-back passes, at least q people are ahead of the start. Each of the next m − 1 reforms can take at most s of them away. That leaves at least q − (m − 1)s = n − ms, and the count cannot be negative. Before the first look-back, at most (m − 1)s people have missed a gain.
+
+To attain the bound, begin with m − 1 reforms that everybody likes. Then pass m reforms, starting with the look-back itself. In each, give s people a loss larger than all their possible gains combined, rotating through the population before repeating anyone. Everyone else gains one point. The first of these reforms passes both tests because q people gain and remain ahead. Just before the next look-back, exactly min(n, ms) people have suffered a loss. This proves the bound is sharp.
 
 ## Why it matters for consent
 

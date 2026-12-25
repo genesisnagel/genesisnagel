@@ -1,6 +1,6 @@
 # The Empty Seat
 
-One rescue boat can sail, and a lottery picks which. Can giving everyone exactly the same chance be worse for every single person? With four people and four boats it can. Choose who fits in each boat and compare the equal lottery with the one that does most for whoever is worst off.
+At most one rescue boat can sail. A lottery decides which group goes. Can giving everyone exactly the same chance be worse for every single person? With four people and four boats it can. Choose who fits in each boat and compare the equal lottery with the one that does most for whoever is worst off.
 
 [Try it](https://genesisnagel.github.io/genesisnagel/projects/empty-seat/) · [Model](model.js) · [Independent checks](check.cjs)
 
@@ -15,7 +15,7 @@ Ana, Ben, Cy and Dee are stranded. These are the boats that could be sent. Only 
 | 3 | Ana, Ben and Cy |
 | 4 | Ana and Dee |
 
-Dee can only be saved by boat 4, which always saves Ana too. If boat 3 ever sails, Ana gets a better chance than Dee. So a perfectly equal lottery can never send the boat that saves the most people. It must pick boats 1, 2 and 4 with a chance of 1/3 each.
+Dee can only be saved by boat 4, which always saves Ana too. If boat 3 ever sails, Ana gets a better chance than Dee. So a perfectly equal lottery can never send the boat that saves the most people. To maximize the common chance, it must pick boats 1, 2 and 4 with a chance of 1/3 each.
 
 Now toss a coin between boats 3 and 4 instead.
 
@@ -24,20 +24,20 @@ Now toss a coin between boats 3 and 4 instead.
 | Equal lottery | 1/3 | 1/3 | 1/3 | 1/3 |
 | Coin toss | 1 | 1/2 | 1/2 | 1/2 |
 
-The coin toss is unequal. It is also better for all four.
+The coin toss is unequal. It is also better for all four. And no lottery can raise the lowest chance above 1/2. Ben and Dee never share a boat, so their chances sum to at most one.
 
 With three people it can be starker. If the boats save Ana and Ben, or Ben and Cy, then equal chances are possible only if no boat sails at all.
 
 ## What is proved
 
-**Equality only ever empties seats.** Take any set of boats that between them can reach everyone. Let p be the best chance the worst-off person can have in any lottery. Then:
+**What changes if seats can be left empty?** Take any set of boats that between them can reach everyone. Let p be the best chance the worst-off person can have in any lottery. Then:
 
 1. No lottery gives everyone an equal chance above p.
 2. If boats may leave with empty seats, an equal chance of exactly p is always possible.
 
-The first is immediate, since an equal chance is also the worst-off chance. For the second, start with the lottery that achieves p. Anyone with a better chance than p is told, on some of the trips that would have saved them, to stay behind. Their chance falls to p and nobody else's changes.
+The first is immediate, since an equal chance is also the worst-off chance. For the second, start with the lottery that achieves p. For each person with chance r greater than p, keep their place with probability p/r whenever their boat is chosen. Otherwise leave that seat empty. Their chance becomes r × (p/r) = p, and nobody else's changes.
 
-So going from the best lottery to an equal one never helps the person with the least chance. When empty seats are allowed, all it does is leave people ashore beside a seat they could have had. When they are not allowed, it can pull everyone down.
+So going from the best lottery to an equal one never helps the person with the least chance. If everyone already has the same chance, no seat needs to be emptied. Otherwise the construction above achieves equality by lowering the higher chances. With fixed groups, insisting on equality can instead lower every chance.
 
 **How often this happens.** We checked every possible fleet that can reach everyone, counting two fleets as different if they offer different groups.
 
@@ -68,7 +68,7 @@ I think justifiability is what we cared about all along. In the coin toss, Dee c
 
 ## Limits
 
-Everyone has an equal claim, exactly one boat sails, and the groups are known. Real rescues have uncertainty, different needs and time pressure. This is a thought experiment and not guidance for emergencies or medical decisions. The page handles up to four people. The proof holds for any number.
+Everyone has an equal claim. The calculator keeps the listed groups intact and allows at most one boat to sail. “No launch” means that zero is the only equal chance. If departure is mandatory in that case, no equal lottery exists. Real rescues have uncertainty, different needs and time pressure. This is a thought experiment and not guidance for emergencies or medical decisions. The page handles up to four people. The proof holds for any number.
 
 ## What is new and what is not
 
