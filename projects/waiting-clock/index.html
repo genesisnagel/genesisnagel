@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Waiting Clock</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f6f4ec;color:#172f40;font:17px/1.55 system-ui;max-width:900px;margin:auto;padding:4vw}
+nav,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+nav{font-size:14px;border-bottom:2px solid;padding-bottom:12px}
+a{color:inherit}
+h1{font: bold clamp(36px,7vw,68px)/1 Georgia;margin:36px 0 16px;letter-spacing:-.04em}
+p{max-width:66ch}
+section{background:#153446;color:#f8f4df;border-radius:12px;padding:24px;margin:22px 0}
+strong{font-size:clamp(25px,4vw,38px);display:block;color:#ffca59}
+#track{display:flex;margin:30px 0 12px;height:104px;align-items:end;border-bottom:1px solid white}
+#track div{background:#65d6ce;clip-path:polygon(0 0,100% 100%,0 100%);border-left:1px solid #153446}
+#track div:nth-child(even){background:#ffca59}
+button,select{font:600 15px system-ui;padding:10px;border-radius:6px;background:transparent;color:inherit;min-height:44px;border:1px solid}
+button{cursor:pointer}
+button:hover,#apply{color:white;background:#16574e}
+select{width:100%;background:white;margin:8px 0 14px}
+#apply:disabled{opacity:.55;cursor:default}
+small{display:block}
+details{border-top:1px solid;margin-top:32px;padding-top:16px}
+summary{cursor:pointer;font-weight:bold}
+</style>
+<nav><a href="../../">← All projects</a><a href="https://github.com/genesisnagel/genesisnagel/tree/main/projects/waiting-clock">Math &amp; source ↗</a></nav>
+<h1>The Waiting Clock</h1>
+<p>Four buses an hour. How long will you wait if you turn up at random? Shift one departure at a time and try to reach <b>7 min 30 s</b> without adding a bus.</p>
+<div class="row">
+<button id="reset">Bunched buses</button><button id="trap">One-second puzzle</button><button id="even">Even spacing</button>
+</div>
+<section aria-live="polite">
+<div class="row"><div>Average wait<strong id="avg"></strong></div><div>Longest gap<strong id="max"></strong></div></div>
+<div id="track" aria-hidden="true"></div>
+<div id="gaps"></div>
+<small>One repeating hour, starting at A. Each triangle shows the wait falling to zero as the next bus approaches. Less area means less waiting.</small>
+</section>
+<label for="choices">Move one bus by whole minutes</label>
+<select id="choices"></select>
+<div class="row"><button id="apply">Apply shift</button><button id="undo">Undo</button></div>
+<p id="tip" role="status"></p>
+<details open><summary>Why do long gaps hurt twice?</summary>
+<p>A 25-minute gap catches five times as many random arrivals as a 5-minute gap. Riders caught in it also wait five times as long on average. That’s 25 times the total waiting.</p>
+<p>Try the one-second puzzle. Can a move that saves nothing help you reach the best schedule in two moves?</p>
+<p>We assume uniformly timed arrivals, identical service each hour and room for everyone. The display rounds averages to the nearest second. Moving A changes the start of the diagram.</p>
+</details>
+<script src="clock.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+const names='ABCD';
+let gaps, options, past=[];
+function render(){
+  const seconds=Math.round(area(gaps)/2);
+  el('avg').textContent=Math.floor(seconds/60)+' min '+seconds%60+' s';
+  el('max').textContent=Math.max(...gaps)+' min';
+  el('track').replaceChildren();
+  gaps.forEach(g=>{
+    const bar=document.createElement('div');
+    bar.style.width=g/60*100+'%';
+    bar.style.height=g/60*100+'%';
+    el('track').append(bar);
+  });
+  el('gaps').textContent=gaps.map((g,i)=>names[i]+' — '+g+' min').join(' → ')+' → A';
+  options=moves(gaps).filter(m=>m.d);
+  const select=el('choices');
+  select.replaceChildren();
+  options.forEach(({i,d,gain},k)=>{
+    const effect=gain===0?'same wait':(gain>0?'save ':'add ')+Math.abs(gain)/2+' s';
+    select.add(new Option(names[i]+' · '+Math.abs(d)+' min '+(d>0?'later':'earlier')+' · '+effect,k));
+  });
+  el('undo').disabled=!past.length;
+  const best=options[0].gain;
+  el('tip').textContent=best<0?'Perfect spacing. Every single shift now increases the wait.':
+    best===0?'No single shift helps yet. Try a shift with the same wait, then look again.':
+    options.filter(m=>m.gain===best).length+' best shift(s). Each saves '+best/2+' seconds per rider on average. All shifts are listed, best first.';
+}
+function load(g){past=[];gaps=g;render()}
+el('reset').onclick=()=>load([5,25,5,25]);
+el('even').onclick=()=>load([15,15,15,15]);
+el('trap').onclick=()=>load([14,15,16,15]);
+el('apply').onclick=()=>{past.push(gaps);gaps=options[el('choices').selectedIndex].next;render()};
+el('undo').onclick=()=>{if(past.length){gaps=past.pop();render()}};
+el('reset').click();
+</script>
+</html>

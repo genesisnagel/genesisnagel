@@ -27,6 +27,7 @@ For offline use, [download the ZIP](https://github.com/genesisnagel/genesisnagel
 
 | Plain-language guide | What you can try | Open |
 | --- | --- | --- |
+| [The Waiting Clock](https://github.com/genesisnagel/genesisnagel/tree/main/projects/waiting-clock) | Why might you wait almost eleven minutes for a bus that runs four times an hour? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/waiting-clock/) |
 | [Ring Repair](https://github.com/genesisnagel/genesisnagel/tree/main/projects/ring-repair) | Can adding a lamp make the hardest repair easier? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/ring-repair/) |
 | [Three Popular Reforms](https://github.com/genesisnagel/genesisnagel/tree/main/projects/three-popular-reforms) | Can every reform win and leave everyone worse off? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/three-popular-reforms/) |
 | [The Empty Seat](https://github.com/genesisnagel/genesisnagel/tree/main/projects/empty-seat) | Would equal odds give everyone a worse chance? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/empty-seat/) |
@@ -54,6 +55,10 @@ For offline use, [download the ZIP](https://github.com/genesisnagel/genesisnagel
 | [Project brief](https://github.com/genesisnagel/genesisnagel/blob/main/projects/project-brief/README.md) | Does “one two two” count as two words or three? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/project-brief/) |
 
 The project notes below include the proofs, source material, limitations and tests. To check the scoring, scheduling, bridge and word-counting examples with Node.js 20 or later, run `node --test projects/examples.test.cjs` from the repository root.
+
+### [The Waiting Clock](https://github.com/genesisnagel/genesisnagel/tree/main/projects/waiting-clock)
+
+Move a bus and see how the spacing changes the wait. Can you save the last second in two moves? [Try it](https://genesisnagel.github.io/genesisnagel/projects/waiting-clock/).
 
 ### [Ring Repair](https://github.com/genesisnagel/genesisnagel/tree/main/projects/ring-repair)
 
