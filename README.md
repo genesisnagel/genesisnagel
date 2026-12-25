@@ -32,6 +32,7 @@ For offline use, [download the ZIP](https://github.com/genesisnagel/genesisnagel
 | [Ring Repair](https://github.com/genesisnagel/genesisnagel/tree/main/projects/ring-repair) | Can adding a lamp make the hardest repair easier? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/ring-repair/) |
 | [Three Popular Reforms](https://github.com/genesisnagel/genesisnagel/tree/main/projects/three-popular-reforms) | Can every reform win and leave everyone worse off? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/three-popular-reforms/) |
 | [The Empty Seat](https://github.com/genesisnagel/genesisnagel/tree/main/projects/empty-seat) | Would equal odds give everyone a worse chance? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/empty-seat/) |
+| [Who Gets the Benefit of the Doubt?](https://github.com/genesisnagel/genesisnagel/tree/main/projects/benefit-of-the-doubt) | What does an anonymous gift reveal about the giver? | [Read and try it](https://genesisnagel.github.io/genesisnagel/projects/benefit-of-the-doubt/) |
 | [The Last Chance to Be Wrong](https://github.com/genesisnagel/genesisnagel/tree/main/projects/the-last-chance-to-be-wrong) | When does repeated uncertainty defeat permanent AI alignment? | [Read and try it](https://genesisnagel.github.io/genesisnagel/projects/the-last-chance-to-be-wrong/) |
 | [The Unheard Refusal](https://github.com/genesisnagel/genesisnagel/tree/main/projects/the-unheard-refusal) | Who hears an AI’s objection when its supervisor ignores it? | [Read and try it](https://genesisnagel.github.io/genesisnagel/projects/the-unheard-refusal/) |
 | [The Vacated Space](https://github.com/genesisnagel/genesisnagel/tree/main/projects/the-vacated-space) | Can you freely refuse an AI that shapes your choices? | [Read and try it](https://genesisnagel.github.io/genesisnagel/projects/the-vacated-space/) |
@@ -65,6 +66,10 @@ Step through three majority votes. Change how often voters also compare a reform
 ### [The Empty Seat](https://github.com/genesisnagel/genesisnagel/tree/main/projects/empty-seat)
 
 Edit the groups a rescue boat can carry. Compare the best equal lottery with one that raises the lowest chance as far as possible. If departure is mandatory, “No launch” means equality is infeasible. [Try it](https://genesisnagel.github.io/genesisnagel/projects/empty-seat/).
+
+### [Who Gets the Benefit of the Doubt?](https://github.com/genesisnagel/genesisnagel/tree/main/projects/benefit-of-the-doubt)
+
+Nova Nagel and Arch Nagel examine the Tanya on humility, charity and the limits of love. Change what you know about two donors and reconsider their motives. [Read and try it](https://genesisnagel.github.io/genesisnagel/projects/benefit-of-the-doubt/).
 
 ### [The Last Chance to Be Wrong](https://github.com/genesisnagel/genesisnagel/tree/main/projects/the-last-chance-to-be-wrong)
 
