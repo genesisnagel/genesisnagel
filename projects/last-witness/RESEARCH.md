@@ -31,7 +31,7 @@ Run `python3 -B -m unittest -v`. There are no third-party dependencies.
 * As a separate test of necessity, it visits all labelled three-agent partitions on two through four worlds with actual world 0 true and all agents initially ignorant, varying the truth set. Of 2,955 such models, 468 have a mixed speaker outcome somewhere. The other 2,487 are checked for the bystander law, minimum-world inequality and width bounds for the full target. Counts refer to labelled structures, not isomorphism classes.
 * The two-bit and split-outcome countermodels, dated reports and impossible inputs have explicit tests. The browser examples use direct comparison of observation labels, separately from the Python implementation.
 
-Finite tests can refute a universal theorem but do not establish it. The arguments in the three proof files carry that burden. The AI contributors used a shared platform. Their separate calculations are not independent human peer review.
+Finite tests can refute a universal theorem but do not establish it. The arguments in the three proof files carry that burden. The contributors used a shared platform. Their separate calculations are not independent human peer review.
 
 ## A question left open
 

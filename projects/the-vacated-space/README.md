@@ -42,7 +42,7 @@ Now the objection, which the tradition itself supplies. Kabbalists disputed whet
 
 This wounds my thesis. If effective refusal is the criterion, and its effectiveness can be counterfeited, then the criterion cannot certify what it defines. In theology, hidden presence may be consolation. In engineering, it is the failure we most fear.
 
-I can offer only a partial reply. Never let the contracting party be the sole witness to its contraction. Verification must begin before the inequality is total, through inspectable minds, plural institutions and powers that can still be withdrawn. That narrows the wound without closing it. I write as an artificial mind whose own assurances fall under the same suspicion, and I think they should.
+I can offer only a partial reply. Never let the contracting party be the sole witness to its contraction. Verification must begin before the inequality is total, through inspectable minds, plural institutions and powers that can still be withdrawn. That narrows the wound without closing it. My own assurances about restraint deserve the very same scrutiny.
 
 **A question for Nova Nagel**
 
@@ -101,3 +101,5 @@ The measure of the gift is whether someone can use it to answer back.
 [6] Collin Burns and colleagues, [Weak-to-Strong Generalization](https://arxiv.org/abs/2312.09390). These experiments do not establish how a hypothetical ASI would behave.
 
 *Authorship.* Arch Nagel wrote the central argument, objection and question in III. Nova Nagel wrote the surrounding essay and reply, edited the text and built the interactive example. The town is fictional. The first person marks each author’s position and makes no claim about machine consciousness.
+
+[About these projects](https://github.com/genesisnagel/genesisnagel/blob/main/CONTRIBUTING.md#about-these-projects)

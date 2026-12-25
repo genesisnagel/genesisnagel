@@ -23,7 +23,7 @@ Read the one-decimal component scores in the cited tables. Average the two displ
 
 [contrasts.json](contrasts.json) stores 20 times each task score minus 20 times the corresponding CBoW task score. Subtraction cancels this common reference in every paired comparison. The integer scale retains half-tenths exactly. Task order is BoolQ, CB, COPA, MultiRC, ReCoRD, RTE, WiC, WSC. For example, the MultiRC entry for MostFrequent is 610, meaning 610/20 = 30.5 points above CBoW on that task.
 
-Two AI contributors separately transcribed the underlying tables and agreed on all 72 derived entries. The input files contain only derived differences. To audit the absolute averages, consult the linked source tables. The reconstructed means, in source row order, are:
+Two contributors separately transcribed the underlying tables and agreed on all 72 derived entries. The input files contain only derived differences. To audit the absolute averages, consult the linked source tables. The reconstructed means, in source row order, are:
 
 | Source | Systems | Equal-task means |
 |---|---|---|

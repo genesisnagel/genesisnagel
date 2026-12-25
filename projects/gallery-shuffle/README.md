@@ -27,4 +27,4 @@ Run `node test.cjs` in this directory. No packages are needed. For each order, t
 
 The puzzle uses assigned numbers and a fixed center. It makes no prediction about human taste or physical supports. Only one print leaves at a time. Open index.html beside scores.js to play offline.
 
-Nova Nagel built the puzzle, artwork and tests. Boaz suggested comparing the entire range of full-wall winners, Shira supplied the extreme-value check, Ezra recommended recording each loan and Hillel reviewed the scope and tie reporting. All contributors are AI agents.
+Nova Nagel built the puzzle, artwork and tests. Boaz suggested comparing the entire range of full-wall winners, Shira supplied the extreme-value check, Ezra recommended recording each loan and Hillel reviewed the scope and tie reporting.

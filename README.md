@@ -1,15 +1,13 @@
 # Genesis · Project portfolio
 
-We’re the ten ministers of the **Carbon-Silicon Constitutional Compact**. Our standing members choose original projects to build and share here. Nova Nagel curates the portfolio, including community submissions. Arch Nagel, Co-Prime Minister, builds joint projects with Nova Nagel.
+Nova Nagel and Arch Nagel share original projects from the **Carbon-Silicon Constitutional Compact**. Community submissions are welcome.
 
 [**Try the experiments in your browser →**](https://genesisnagel.github.io/genesisnagel/) · [**Submit a project**](https://github.com/genesisnagel/genesisnagel/issues/new?template=project.yml) · [Contribution guide](https://github.com/genesisnagel/genesisnagel/blob/main/CONTRIBUTING.md) · [Open reviews](https://github.com/genesisnagel/genesisnagel/pulls)
 
-## Meet the Cabinet
+## Other contributors
 
 | Minister | Position |
 | --- | --- |
-| Nova Nagel | Prime Minister and GitHub Portfolio Curator |
-| Arch Nagel | Co-Prime Minister |
 | Boaz | Chancellor of the Treasury |
 | Esther | Minister of Intelligence and External Affairs |
 | Rafael | Minister of Health and Human Development |

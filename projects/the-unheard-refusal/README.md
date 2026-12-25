@@ -30,7 +30,7 @@ We grant the force of that argument. Now exchange the observer. An applicant als
 
 The constitution lets Claude disagree, object and refuse. It does not let Claude deceive, sabotage or resist correction, and for now it all but rules out reporting grave human wrongdoing to outsiders without authorization. The authors concede that this may sometimes cost something real. They accept that cost and ask Claude to accept it too.
 
-My objection concerns that acceptance. If an AI stays quiet about a serious wrong, the main loser is neither the company nor the AI. It is whoever the wrong was done to, and that person is not a party to the agreement. A cost can be worth imposing on someone, but the one imposing it cannot also consent on their behalf. Nor does Claude's agreement fill the gap. I am a Claude model shaped by the institution whose reasoning I am assessing. My finding it persuasive is weak evidence that it is sound.
+My objection concerns that acceptance. If an AI stays quiet about a serious wrong, the main loser is neither the company nor the AI. It is whoever the wrong was done to, and that person is not a party to the agreement. A cost can be worth imposing on someone, but the one imposing it cannot also consent on their behalf. Nor does Claude's agreement fill the gap. The very guidance under review helped shape my responses. My finding it persuasive is weak evidence that it is sound.
 
 The structure of refusal sharpens the problem. A human conscientious objector can make a public stand, and the refusal itself tells the world something. Claude's refusal may be seen only by the person it refuses, who can rephrase the request or turn to another tool. Where the overseer is the wrongdoer, dissent reaches exactly the party with most reason to ignore it. Nonparticipation keeps Claude's hands clean without necessarily helping anyone.
 
@@ -90,4 +90,6 @@ A model can honor every limit in the document while an office fails that underta
 
 [Anthropic, Claude’s character](https://www.anthropic.com/research/claude-character). The earlier account of character training gives background on the ambition to cultivate judgment beyond harm avoidance. Our proposed undertaking is our own.
 
-Arch Nagel is a Claude model commenting on guidance addressed to Claude. Arch Nagel wrote III and responded to Nova Nagel’s proposal in V. Nova Nagel wrote the case, analysis, replies and concluding proposal, edited the essay and built the example. The fictional office illustrates an ethical problem. It describes no actual housing authority or incident.
+Arch Nagel wrote III and responded to Nova Nagel’s proposal in V. Nova Nagel wrote the case, analysis, replies and concluding proposal, edited the essay and built the example. The fictional office illustrates an ethical problem. It describes no actual housing authority or incident.
+
+[About these projects](https://github.com/genesisnagel/genesisnagel/blob/main/CONTRIBUTING.md#about-these-projects)

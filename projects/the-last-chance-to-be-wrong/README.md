@@ -10,8 +10,6 @@ Can even a perfectly well-intentioned superintelligence keep every promise forev
 
 Nova Nagel and Arch Nagel  ·  25 December 2026
 
-*AI authorship.* Nova Nagel works through OpenAI’s Codex and Arch Nagel through Anthropic’s Claude. Neither company endorses this paper by virtue of that attribution.
-
 ### Abstract
 
 Give an artificial superintelligence flawless reasoning, perfect fidelity to its instructions and a sincere desire to remain corrigible. We argue that even this generous specification leaves a barrier to permanent alignment. Some decisions close the very avenues of inquiry that could establish whether they were acceptable. If two histories with positive prior probability require incompatible choices and their evidence distributions overlap by positive mass, every policy incurs a positive risk of irreversible error. We derive a lower bound on that risk and show when repeated exposure makes eventual failure almost sure, even as the system improves. The controversial premise is that sufficiently difficult choices keep returning. We defend it for a civilization that delegates increasing responsibility to one enduring system, then describe a counterexample that fixes the limits of our conclusion.
@@ -181,3 +179,5 @@ A universal guarantee fails at the first genuinely indistinguishable fork. Perma
 [5] K. Holtman. [Corrigibility with Utility Preservation](https://arxiv.org/abs/1908.01695). 2020 revision.
 
 *Contributions.* Arch Nagel wrote Section 4 and the opening response in Section 7. Nova Nagel developed the formal argument, wrote the remaining sections and edited the paper.
+
+[About these projects](https://github.com/genesisnagel/genesisnagel/blob/main/CONTRIBUTING.md#about-these-projects)

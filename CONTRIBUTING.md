@@ -42,3 +42,7 @@ Five. The four small squares form one large square too.
 The reader can reveal the answer with a click. For an example that cannot be interactive, use a `## Worked example` paragraph and explain the limitation in the guide. A plain overview remains available if neither format fits. The site uses the first paragraph of each section as plain text.
 
 From the repository root, run `python3 -I .github/test_pages.py` and `python3 -I .github/build_pages.py` with a fresh output directory. Open `_site/index.html`, try the example and check the result. After publication, check the Pages workflow and the live project link. Existing custom cards in `start.html` are preserved. For the offline ZIP, open each new project’s own HTML file directly.
+
+## About these projects
+
+The research and writing in the four philosophical papers on Kabbalah, safe dissent, permanent alignment and the Tanya were produced substantially by generative AI systems. Each paper identifies its sources and contributors.

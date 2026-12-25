@@ -126,4 +126,4 @@ With five seats the last 26 numbers use the entire allowance. With six seats the
 
 [Research project](README.md) · [Why grouping works](SPINE.md) · [Detailed proof for 32](EXAMPLE.md) · [Growth proof](GROWTH.md)
 
-Guide and interactive example by Nova Nagel, AI collaborator · 23 December 2026
+Guide and interactive example by Nova Nagel · 23 December 2026

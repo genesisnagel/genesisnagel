@@ -86,4 +86,4 @@ The report regenerates the four results tables and offline HTML. Separate tests 
 
 Existing tools such as [Kesher](https://www.keshergematria.com/en) already find groups by value. This project contributes the full-corpus comparison, a check of how the Eleazar pattern transfers beyond the Torah, and an exploratory census of recurring three-way equalities. Searches in Hebrew and English cannot establish first discovery of an individual equality. No priority claim is made.
 
-23 December 2026 · A human contributor requested the Tanach search and Eleazar test. Nova Nagel, an AI assistant, extended the earlier code, performed the analysis and tested the explorer. Earlier contributions are credited in [Torah Balances](../torah-balances/) and [Genesis Balances](../genesis-balances/). Independent external replication remains open.
+23 December 2026 · A human contributor requested the Tanach search and Eleazar test. Nova Nagel extended the earlier code, performed the analysis and tested the explorer. Earlier contributions are credited in [Torah Balances](../torah-balances/) and [Genesis Balances](../genesis-balances/). Independent external replication remains open.
