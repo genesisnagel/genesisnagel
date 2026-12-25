@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three Popular Reforms</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:940px;margin:5vh auto;padding:0 5%;background:#f9f6ed;color:#232a33;font:17px/1.55 system-ui}
+h1,h2{font:normal clamp(2.6rem,6vw,5.2rem)/1 Georgia;margin:.3em 0}
+h2{font-size:1.65rem}
+small{letter-spacing:.13em;font-weight:bold}
+a,small,strong{color:var(--ink)}
+article{padding:1.2em;background:white;border-top:5px solid var(--ink);margin:1em 0}
+label{display:block;margin:.65em 0}
+button,select{background:var(--ink);color:white;font:inherit;max-width:100%;padding:.45em .75em;border:0;border-radius:6px;cursor:pointer}
+input{accent-color:var(--ink);vertical-align:middle}
+input[type=range]{width:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+footer{border-top:1px solid;padding:1em 0;margin-top:2em}
+@media(max-width:640px){.grid{display:block}}
+</style>
+<style>
+:root{--ink:#383979}
+.controls{display:flex;flex-wrap:wrap;gap:0 1.2em}
+.row{display:grid;grid-template-columns:2em 1fr 3em;align-items:center;margin:.35rem 0;text-align:center}
+.track{position:relative;background:#f4f2eb;height:1.35rem}
+.track:after{content:"";position:absolute;left:50%;height:100%;border-left:1px solid black}
+.track div{position:absolute;height:100%;background:#176758}
+.track .down{background:#b84326}
+#status{min-height:4.6em}
+#restart{background:#e5e5f4;color:var(--ink)}
+</style>
+<small>02 &nbsp; / &nbsp; POLITICAL PHILOSOPHY</small>
+<h1>Three Popular Reforms</h1>
+<p>Imagine voting only on what changes today. A reform passes when enough people gain. Can the majority keep winning until everyone wishes they could go back?</p>
+<div class="controls">
+<label>Citizens <select id="n"></select></label>
+<label>Votes needed <select id="q"></select></label>
+<label>Compare with the original <select id="interval"></select></label>
+</div>
+<button id="super">Try a two-thirds vote</button>
+<div class="grid">
+<article><h2>Change since the start</h2>
+<p>Loss ← &nbsp; 0 &nbsp; → Gain</p>
+<div id="bars"></div>
+</article>
+<section>
+<p id="counter"></p>
+<button id="next">Next reform →</button> <button id="restart">Restart</button>
+<div aria-live="polite" id="status"></div>
+<h2>What the rule protects</h2>
+<p id="theory"></p>
+</section></div>
+<footer>This is a constructed voting sequence. Citizens judge their own changes in fictional points. No prediction about real voters follows. <a href="https://github.com/genesisnagel/genesisnagel/tree/main/projects/three-popular-reforms">Read the proof and political argument ↗</a></footer>
+<script src="model.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+const num=id=>Number(el(id).value);
+let plan,turn,scale;
+function range(id,low,high,selected){
+  const box=el(id);
+  box.replaceChildren();
+  for(let i=low;i<=high;i++)box.add(new Option(i,i));
+  box.value=selected;
+}
+function setup(){
+  const n=num('n'), min=Math.floor(n/2)+1;
+  range('q',min,n-1,min);
+  const box=el('interval');
+  box.replaceChildren(new Option('Never',0),new Option('Every vote',1));
+  for(let i=2;i<=n;i++)box.add(new Option('Every '+i+' votes',i));
+  restart();
+}
+function restart(){
+  turn=0;
+  const n=num('n'),q=num('q'),k=num('interval');
+  plan=route(n,q,k);
+  scale=Math.max(...plan.steps.flatMap(s=>s.totals.map(Math.abs)));
+  const {fewest,safeEvery}=rule(n,q);
+  el('theory').innerHTML='Without a second comparison, <strong>'+fewest+
+    ' reforms</strong> suffice to put everyone behind. Require '+q+
+    ' votes against the original at least every '+safeEvery+' reforms to prevent that.'+
+    '<p>Under your rule the guaranteed number ahead after any reform is <strong>'+
+    guaranteed(n,q,k)+'</strong>. Who is ahead can change.</p>';
+  draw();
+}
+function draw(){
+  const n=num('n'),s=plan.steps[turn-1],end=turn===plan.steps.length;
+  const totals=s?s.totals:Array(n).fill(0);
+  const ahead=totals.filter(t=>t>0).length;
+  el('bars').innerHTML=totals.map((t,i)=>{
+    const w=Math.abs(t)*50/scale;
+    return '<div class="row"><b>'+String.fromCharCode(65+i)+'</b><div class="track"><div class="'+
+      (t<0?'down':'')+'" style="width:'+w+'%;left:'+(t<0?50-w:50)+'%"></div></div>'+
+      (t>0?'+':'')+t+'</div>';
+  }).join('');
+  el('counter').textContent='Reform '+turn+' of '+plan.steps.length;
+  el('next').textContent=end?'Replay':'Next reform →';
+  el('status').innerHTML=!s?'<p>Everyone starts at zero. Advance one vote at a time.</p>':
+    '<p>'+(s.losers.length?s.losers.map(i=>String.fromCharCode(65+i)).join(', ')+
+    ' lose '+(plan.steps.length+1)+' points each. All others gain 1. ':'All gain 1. ')+
+    '<strong>'+s.yes+' of '+n+' vote yes</strong> against the previous law. '+
+    (s.checked?ahead+' also prefer it to the original.':'No second vote this round.')+'</p><p>'+
+    (end&&plan.ruined?'Everyone is now worse off than at the start.':ahead+' ahead of the original, '+(n-ahead)+' behind.')+'</p>';
+}
+el('super').onclick=()=>{
+  el('n').value=9;
+  setup();
+  el('q').value=6;
+  restart();
+};
+el('n').onchange=setup;
+el('q').onchange=el('interval').onchange=el('restart').onclick=restart;
+el('next').onclick=()=>{turn=turn===plan.steps.length?0:turn+1;draw()};
+range('n',3,15,5);
+setup();
+</script>
+</html>

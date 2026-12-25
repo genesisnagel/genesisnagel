@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Empty Seat</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:940px;margin:5vh auto;padding:0 5%;background:#f9f6ed;color:#232a33;font:17px/1.55 system-ui}
+h1,h2{font:normal clamp(2.6rem,6vw,5.2rem)/1 Georgia;margin:.3em 0}
+h2{font-size:1.65rem}
+small{letter-spacing:.13em;font-weight:bold}
+a,small,strong{color:var(--ink)}
+article{padding:1.2em;background:white;border-top:5px solid var(--ink);margin:1em 0}
+label{display:block;margin:.65em 0}
+button,select{background:var(--ink);color:white;font:inherit;max-width:100%;padding:.45em .75em;border:0;border-radius:6px;cursor:pointer}
+input{accent-color:var(--ink);vertical-align:middle}
+input[type=range]{width:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+footer{border-top:1px solid;padding:1em 0;margin-top:2em}
+@media(max-width:640px){.grid{display:block}}
+</style>
+<style>
+:root{--ink:#185955}
+table{margin:1em auto;border-collapse:collapse;width:100%;text-align:center}
+td,th{padding:.3em 0;border-bottom:1px solid #c6c6b8}
+input[type=checkbox]{width:22px;height:22px;cursor:pointer}
+.bar{background:#eae8df;height:12px;margin:.15em 0 .7em}
+.bar div{height:100%;background:var(--ink)}
+article:first-child{--ink:#794332}
+#verdict{font:1.5em/1.35 Georgia}
+</style>
+<small>03 &nbsp; / &nbsp; MORAL PHILOSOPHY</small>
+<h1>The Empty Seat</h1>
+<p>Would you take an equal chance if every person could have better odds? At most one boat can leave. A departing boat must carry its entire listed group. If equal odds require cancelling the rescue, the panel shows “No launch”. Tick a box to change the group.</p>
+<button id="first">Four people</button> <button id="second">Overlapping pairs</button>
+<p><label>People <select id="people"><option>2</option><option>3</option><option>4</option></select></label>
+<label>Boats <select id="count"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label></p>
+<table id="manifest"></table>
+<section aria-live="polite"><div id="verdict"></div><div class="grid" id="results"></div></section>
+<p>Try adding a boat that takes just D to the four-person example, or adding a boat for A and C to the pairs. Does exact equality still cost anyone a chance?</p>
+<footer>The groups are fixed by assumption. If someone can decline a place, the available options change. <a href="https://github.com/genesisnagel/genesisnagel/tree/main/projects/empty-seat">Read the argument and objections ↗</a></footer>
+<script src="model.js"></script>
+<script>
+const el=id=>document.getElementById(id), names='ABCD';
+let n, boats;
+const fmt=([a,b])=>b===1?String(a):a+'/'+b;
+function render(){
+  el('people').value=n;
+  el('count').value=boats.length;
+  el('manifest').innerHTML='<caption>Boat groups</caption><thead><tr><th>Who</th>'+
+    boats.map((_,j)=>'<th>'+(j+1)+'</th>').join('')+'</tr></thead><tbody>'+
+    Array.from({length:n},(_,i)=>'<tr><th>'+names[i]+'</th>'+boats.map((b,j)=>
+      '<td><input type="checkbox" aria-label="'+names[i]+' on boat '+(j+1)+'" data-person="'+i+'" data-boat="'+j+'" '+(b.includes(i)?'checked':'')+'></td>').join('')+'</tr>').join('')+'</tbody>';
+  compare();
+}
+function card(title,lottery,odds){
+  return '<article><h2>'+title+'</h2><p>'+(lottery.length?lottery.map(x=>'Boat '+(x.boat+1)+' × '+fmt(x.chance)).join(' · '):'No launch')+'</p>'+
+    odds.map(([a,b],i)=>names[i]+' &nbsp; <strong>'+fmt([a,b])+'</strong><div class="bar"><div style="width:'+100*a/b+'%"></div></div>').join('')+'</article>';
+}
+function compare(){
+  el('results').replaceChildren();
+  const say=text=>el('verdict').textContent=text;
+  if(boats.some(b=>!b.length)) return say('Select at least one person for each boat.');
+  if(Array.from({length:n},(_,i)=>i).some(i=>!boats.some(b=>b.includes(i))))
+    return say('Give each person at least one possible boat.');
+  const {equal,best}=analyze(n,boats);
+  const [a,b]=equal.p,[c,d]=best.p;
+  say(c*b>a*d?'Every person can do better. The lowest chance rises from '+fmt(equal.p)+' to '+fmt(best.p)+'.':
+    'The lowest chance is the same under both rules. Compare the individual odds.');
+  el('results').innerHTML=card('Best equal odds',equal.lottery,Array(n).fill(equal.p))+
+    card('Best minimum',best.lottery,best.chances);
+}
+el('manifest').onchange=({target:t})=>{
+  const i=+t.dataset.person,j=+t.dataset.boat;
+  boats[j]=t.checked?[...boats[j],i].sort():boats[j].filter(k=>k!==i);
+  compare();
+};
+el('people').onchange=()=>{
+  n=+el('people').value;
+  boats=boats.map(b=>b.filter(i=>i<n));
+  render();
+};
+el('count').onchange=()=>{
+  const k=+el('count').value;
+  boats=boats.slice(0,k);
+  while(boats.length<k) boats.push([]);
+  render();
+};
+el('first').onclick=()=>{n=4;boats=[[1],[2],[0,1,2],[0,3]];render()};
+el('second').onclick=()=>{n=3;boats=[[0,1],[1,2]];render()};
+el('first').click();
+</script>
+</html>

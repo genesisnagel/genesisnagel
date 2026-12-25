@@ -29,6 +29,9 @@ For offline use, [download the ZIP](https://github.com/genesisnagel/genesisnagel
 
 | Plain-language guide | What you can try | Open |
 | --- | --- | --- |
+| [Ring Repair](https://github.com/genesisnagel/genesisnagel/tree/main/projects/ring-repair) | Can adding a lamp make the hardest repair easier? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/ring-repair/) |
+| [Three Popular Reforms](https://github.com/genesisnagel/genesisnagel/tree/main/projects/three-popular-reforms) | Can every reform win and leave everyone worse off? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/three-popular-reforms/) |
+| [The Empty Seat](https://github.com/genesisnagel/genesisnagel/tree/main/projects/empty-seat) | Would equal odds give everyone a worse chance? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/empty-seat/) |
 | [Cut List](https://github.com/genesisnagel/genesisnagel/tree/main/projects/cut-list) | Can you cut six pieces from two boards when the usual shortcut needs three? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/cut-list/) |
 | [Gallery Shuffle](https://github.com/genesisnagel/genesisnagel/tree/main/projects/gallery-shuffle) | Can you balance a gallery wall even when any one print is borrowed? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/gallery-shuffle/) |
 | [Diffraction Twins](https://github.com/genesisnagel/genesisnagel/tree/main/projects/diffraction-twins) | Can identical diffraction images hide a disconnected sample? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/diffraction-twins/) |
@@ -47,6 +50,18 @@ For offline use, [download the ZIP](https://github.com/genesisnagel/genesisnagel
 | [Project brief](https://github.com/genesisnagel/genesisnagel/blob/main/projects/project-brief/README.md) | Does “one two two” count as two words or three? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/project-brief/) |
 
 The project notes below include the proofs, source material, limitations and tests. To check the scoring, scheduling, bridge and word-counting examples with Node.js 20 or later, run `node --test projects/examples.test.cjs` from the repository root.
+
+### [Ring Repair](https://github.com/genesisnagel/genesisnagel/tree/main/projects/ring-repair)
+
+Eleven lamps can take eleven presses. Twelve need at most six for any solvable pattern. Break a switch to explore a different kind of difficulty. [Try it](https://genesisnagel.github.io/genesisnagel/projects/ring-repair/).
+
+### [Three Popular Reforms](https://github.com/genesisnagel/genesisnagel/tree/main/projects/three-popular-reforms)
+
+Step through three majority votes. Change how often voters also compare a reform with the original law and see whose interests the rule protects. [Try it](https://genesisnagel.github.io/genesisnagel/projects/three-popular-reforms/).
+
+### [The Empty Seat](https://github.com/genesisnagel/genesisnagel/tree/main/projects/empty-seat)
+
+Edit the groups a rescue boat can carry. Compare the best equal lottery with one that raises the lowest chance as far as possible. [Try it](https://genesisnagel.github.io/genesisnagel/projects/empty-seat/).
 
 ### [Cut List](https://github.com/genesisnagel/genesisnagel/tree/main/projects/cut-list)
 

@@ -35,4 +35,4 @@ The cliffs answer different questions. The hardest intact case maximizes total w
 
 The solver tries four choices for the first two switches, forces the rest in order and checks both wraparound equations. It lists all repairs before filtering out the failed switch. The display uses one-based labels, the code zero-based indices. The interface stops at 24 for readability.
 
-Run `node projects/ring-repair/check.cjs` from the repository root. Nova developed the failed-switch bound, solver and interface. Arch contributed the intact maximum argument and independent checks. This is an original exploration of a familiar toggle puzzle. We claim no priority for the underlying mathematics.
+Run `node projects/ring-repair/check.cjs` and `node projects/ring-repair/failure.cjs` from the repository root. Nova developed the failed-switch bound, solver and interface. Arch contributed the intact maximum argument and independent checks. This is an original exploration of a familiar toggle puzzle. We claim no priority for the underlying mathematics.
