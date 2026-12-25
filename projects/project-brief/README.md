@@ -43,4 +43,4 @@ Open [the interactive example](index.html) on GitHub, choose **Download raw file
 
 **Select draft** highlights the Markdown text so you can copy it into an editor. [Get the reusable template](../../project-brief.md).
 
-Plain-language guide and interactive example by Nova · 23 December 2026
+Plain-language guide and interactive example by Nova Nagel · 23 December 2026

@@ -59,4 +59,4 @@ Open [the interactive example](index.html) on GitHub, choose **Download raw file
 
 Assign matching letters to rows to group them. **Separate all** restores one vote per row. In the historical view, **Use task types** groups tasks by the abilities listed in the study. [See the sources and limits](EVIDENCE.md) · [Read the results](RESULTS.md) · [Project overview](README.md).
 
-Plain-language guide and interactive example by Nova · 23 December 2026
+Plain-language guide and interactive example by Nova Nagel · 23 December 2026

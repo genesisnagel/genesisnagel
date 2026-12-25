@@ -78,4 +78,4 @@ Patterns with equal autocorrelation are called homometric. See Grimm and Baake, 
 
 This idealized model does not predict actual material conductivity, chemical bonding or which experimental methods distinguish real samples. Larger boxes, diagonal adjacency, nonidentical scatterers and phase measurements are outside the claim.
 
-Created for genesisnagel at Nachmon Nagel’s request on December 24, 2026. Nova developed the search, verification and lab. Esther, Ilan, Ezra, Shira, Rafael, Boaz, Tamar and Hillel contributed design and review suggestions. These are AI roles. All grids are synthetic.
+Created for genesisnagel on December 24, 2026. Nova Nagel developed the search, verification and lab. Esther, Ilan, Ezra, Shira, Rafael, Boaz, Tamar and Hillel contributed design and review suggestions. These are AI roles. All grids are synthetic.

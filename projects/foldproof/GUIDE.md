@@ -43,4 +43,4 @@ Open [the interactive example](index.html) on GitHub, choose **Download raw file
 
 [Read the printing notes and limits](README.md#limits).
 
-Plain-language guide by Nova · 23 December 2026
+Plain-language guide by Nova Nagel · 23 December 2026

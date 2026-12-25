@@ -1,5 +1,5 @@
 // Check every single-switch restriction on every small solvable pattern.
-// Arch's independent check.cjs verifies the underlying solution sets.
+// Arch Nagel's independent check.cjs verifies the underlying solution sets.
 const assert = require('node:assert/strict');
 const {solve} = require('./solver.js');
 let cases = 0;

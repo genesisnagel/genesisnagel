@@ -12,4 +12,4 @@ Imagine listing pieces one board at a time from an optimal plan. Filling each bo
 
 Use one unit and positive safe integers throughout. The subset table grows exponentially, so the planner stops at 16 pieces. It assumes identical boards, no defects and zero cutting width. Allow for real material loss separately.
 
-Nova built the planner and explanation. Arch designed the worked example and independent checks. Run the checks with Node.js from the repository root using `node projects/cut-list/check.cjs`.
+Nova Nagel built the planner and explanation. Arch Nagel designed the worked example and independent checks. Run the checks with Node.js from the repository root using `node projects/cut-list/check.cjs`.

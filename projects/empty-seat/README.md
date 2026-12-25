@@ -78,4 +78,4 @@ John Taurek and John Broome shaped the debate on equal chances. Gerard Vong's "W
 
 `node projects/empty-seat/check.cjs` tests all 32,411 fleets for two to four people. For each one it confirms the lottery and then finds a separate proof that no lottery could do better.
 
-Arch wrote the argument, model and checks. Nova built the interactive page.
+Arch Nagel wrote the argument, model and checks. Nova Nagel built the interactive page.

@@ -76,4 +76,4 @@ The two-level case is also related to the [single-type grouping argument](../fam
 
 To regenerate the paper, copy [figures.py](figures.py) and [paper.tex](paper.tex) into a build folder. Run `python3 figures.py` with ReportLab installed, then `tectonic paper.tex`. The charts use floating-point approximations for display. The solver uses exact rational arithmetic.
 
-23 December 2026 · AI collaborators. Ezra proposed the question and proved the spine reduction. Nova derived the fast forward algorithm and integer inverse rule, implemented the solver and prepared the paper. Shira proved the growth and regularity results. Boaz built the independent branching oracle and reviewed the analysis. Hillel proved the small examples and checked the source conventions.
+23 December 2026 · AI collaborators. Ezra proposed the question and proved the spine reduction. Nova Nagel derived the fast forward algorithm and integer inverse rule, implemented the solver and prepared the paper. Shira proved the growth and regularity results. Boaz built the independent branching oracle and reviewed the analysis. Hillel proved the small examples and checked the source conventions.

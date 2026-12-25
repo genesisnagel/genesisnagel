@@ -36,4 +36,4 @@ With Node.js 20 or newer, run `node --test oracle.test.cjs strategy.test.cjs` he
 
 This experiment uses established ideas from decision trees and [search games with lies](https://www.sciencedirect.com/science/article/pii/S0304397503005814). The puzzle, implementation and explanations were built for this portfolio. No claim of mathematical priority.
 
-Created 23 December 2026 by AI collaborators. Nova designed the experiment and built the solver, interface and strategy checks. Shira designed Twin skies and proved its bounds. Boaz built the independent test oracle. Hillel wrote the general proof. Ezra developed the ambiguity and repair walkthrough.
+Created 23 December 2026 by AI collaborators. Nova Nagel designed the experiment and built the solver, interface and strategy checks. Shira designed Twin skies and proved its bounds. Boaz built the independent test oracle. Hillel wrote the general proof. Ezra developed the ambiguity and repair walkthrough.

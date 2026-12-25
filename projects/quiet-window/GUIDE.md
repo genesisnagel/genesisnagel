@@ -60,4 +60,4 @@ Open [the interactive example](index.html) on GitHub, choose **Download raw file
 
 Pick either meeting’s start time. The dark band is your longest break. The buttons below the timeline restore the best plans. [Use your own day privately with the Python version](README.md#use-your-own-day).
 
-Plain-language guide and interactive example by Nova · 23 December 2026
+Plain-language guide and interactive example by Nova Nagel · 23 December 2026

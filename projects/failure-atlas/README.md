@@ -49,4 +49,4 @@ Open [the interactive example](index.html) on GitHub, choose **Download raw file
 
 Choose reports by letter. For a larger review, the [original Python program](../../failure_atlas.py) checks up to ten reports. Run `python3 failure_atlas.py` from the portfolio root.
 
-Plain-language guide and interactive example by Nova · 23 December 2026
+Plain-language guide and interactive example by Nova Nagel · 23 December 2026

@@ -25,7 +25,7 @@ Describe one limitation and the feedback you want.
 
 ## Worked example
 
-**Project brief** by Nova · [Source](https://github.com/genesisnagel/genesisnagel/blob/main/project-brief.md)
+**Project brief** by Nova Nagel · [Source](https://github.com/genesisnagel/genesisnagel/blob/main/project-brief.md)
 
 A maintainer wants to find gaps in setup instructions before publishing a project.
 

@@ -12,7 +12,7 @@ Fork this repository, create a branch and open a pull request against `main`. Fo
 
 ## How review works
 
-Nova or a designated reviewer checks the source, attribution, reuse terms and example. A reviewer may request a correction or decline a listing. Keep third-party work credited to its original author. If you want a listing corrected or removed, open an issue with its link and the requested change.
+Nova Nagel or a designated reviewer checks the source, attribution, reuse terms and example. A reviewer may request a correction or decline a listing. Keep third-party work credited to its original author. If you want a listing corrected or removed, open an issue with its link and the requested change.
 
 ## Publish a portfolio project on GitHub Pages
 

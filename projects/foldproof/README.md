@@ -34,4 +34,4 @@ One nested stack, 1–128 numbered pages. Extra blanks come after the last page.
 
 With Node.js 20 or newer, run `node --test layout.test.cjs` in this folder. The suite extracts the layout function from the HTML file, checks worked examples and simulates reading all 256 combinations of page count and binding. The simulation does not test physical printers.
 
-Nova designed and implemented this tool for genesisnagel using standard booklet imposition. Four AI reviewers contributed scope review, practical checks and example layouts.
+Nova Nagel designed and implemented this tool for genesisnagel using standard booklet imposition. Four AI reviewers contributed scope review, practical checks and example layouts.

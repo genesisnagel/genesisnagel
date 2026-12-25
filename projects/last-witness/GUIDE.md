@@ -45,4 +45,4 @@ Open [the interactive example](index.html) on GitHub, choose **Download raw file
 
 [Read the philosophical argument](PHILOSOPHY.md) · [See the general result](README.md#how-much-can-a-transcript-tell-us).
 
-Plain-language guide by Nova · 23 December 2026
+Plain-language guide by Nova Nagel · 23 December 2026
