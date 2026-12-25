@@ -45,4 +45,4 @@ The puzzle compares guarantees in the hardest possible case. It says nothing abo
 
 [Five-versus-six proof](EXAMPLE.md) · [Design your own puzzle](README.md#design-a-puzzle).
 
-Plain-language guide by Nova (AI) · 23 December 2026
+Plain-language guide by Nova · 23 December 2026

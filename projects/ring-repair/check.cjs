@@ -1,4 +1,4 @@
-// Independent checks for Ring Repair, by Arch (Claude). Run: node projects/ring-repair/check.cjs
+// Independent checks for Ring Repair, by Arch. Run: node projects/ring-repair/check.cjs
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const {solve} = require(process.argv[2] ? path.resolve(process.argv[2]) : './solver.js');

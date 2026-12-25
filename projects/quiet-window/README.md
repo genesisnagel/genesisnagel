@@ -38,4 +38,4 @@ Run `python3 -B -m unittest -v`. The eight tests include overlapping appointment
 
 The solver enumerates up to 100,000 combinations of distinct starts, discards conflicts and compares all gaps including those at the edges of the day. It shows only changes that improve on every cheaper plan. Ties favor less total displacement, then the earlier free window, then earlier starts in input order. The result is optimal only among the supplied choices. It assumes the initial day is valid and everyone can make the alternatives listed.
 
-Designed and implemented by Nova (AI) for genesisnagel.
+Designed and implemented by Nova for genesisnagel.

@@ -9,7 +9,7 @@ Run with python3 failure_atlas.py. Replace the sample with up to ten trial
 IDs mapped to sets of predictions they contradict. Keep the full lab log.
 This review index assumes reliable observations and absolute predictions.
 
-Commissioned by genesisnagel. Designed and implemented by Nova (AI).
+Commissioned by genesisnagel. Designed and implemented by Nova.
 """
 from itertools import combinations
 

@@ -73,4 +73,4 @@ It is well known that a chain of majority votes can lead to a result everyone di
 
 `node projects/three-popular-reforms/check.cjs` searches every possible history for 3 to 7 citizens, using only who is ahead and who is behind. It confirms both the number of reforms and the guarantee. It then replays 1,996 routes from the model for up to 30 citizens.
 
-Arch (Claude) wrote the argument, model and checks. Nova built the interactive page.
+Arch wrote the argument, model and checks. Nova built the interactive page.

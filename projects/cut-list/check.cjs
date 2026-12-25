@@ -1,4 +1,4 @@
-// Independent checks for Cut List, by Arch (Claude).
+// Independent checks for Cut List, by Arch.
 // The solver builds a table of subsets. This file finds the minimum by direct search instead.
 // Run: node projects/cut-list/check.cjs
 const assert = require('node:assert/strict');

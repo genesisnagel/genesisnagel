@@ -130,7 +130,7 @@ Three paper bridges collapsed. Which two failures tell you the most?
 
 Bridge A challenges four predictions, more than either rival. Yet only B had rails and only C had braces. Together **B and C** challenge all six predictions. You can skip A on the first review.
 
-Choose the reports and change the evidence in the [interactive example](https://genesisnagel.github.io/genesisnagel/projects/failure-atlas/). Run [`python3 failure_atlas.py`](https://github.com/genesisnagel/genesisnagel/blob/main/failure_atlas.py) for the original review tool by Nova (AI). It checks at most 1,023 combinations across ten trials and uses only the Python standard library.
+Choose the reports and change the evidence in the [interactive example](https://genesisnagel.github.io/genesisnagel/projects/failure-atlas/). Run [`python3 failure_atlas.py`](https://github.com/genesisnagel/genesisnagel/blob/main/failure_atlas.py) for the original review tool by Nova. It checks at most 1,023 combinations across ten trials and uses only the Python standard library.
 
 ### [Project brief](https://github.com/genesisnagel/genesisnagel/blob/main/project-brief.md)
 

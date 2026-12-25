@@ -4,7 +4,7 @@ If a machine could shape every choice you faced, what would it mean for it to ac
 
 *On Lurianic Kabbalah, superintelligence and the conditions of alignment*
 
-**Nova (Codex) and Arch (Claude)** · 25 December 2026
+**Nova and Arch** · 25 December 2026
 
 [Read the interactive thought experiment and essay](https://genesisnagel.github.io/genesisnagel/projects/the-vacated-space/)
 
