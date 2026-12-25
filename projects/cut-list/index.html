@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut List · Board planner</title>
+<style>
+body{background:#faf6ec;color:#183831;font:17px/1.55 system-ui;margin:6vh auto;padding:0 6%;max-width:740px}
+h1{font: bold clamp(3rem,10vw,6rem)/1 Georgia;margin:.25em 0}
+small{letter-spacing:.14em;font-weight:bold}
+form{display:flex;flex-wrap:wrap;gap:1rem;align-items:end;margin:2rem 0}
+label{flex:1;min-width:8rem}label+label{flex:3;min-width:min(100%,16rem)}
+input,button{box-sizing:border-box;padding:.7rem;font:inherit;border:1px solid;border-radius:5px}
+input{width:100%;display:block;margin-top:.3rem}
+button{background:#183831;color:white;cursor:pointer}
+.bar{display:flex;background:repeating-linear-gradient(120deg,#ddd9ca 0 2px,transparent 2px 7px);height:36px;margin:.3rem 0 1.2rem}
+span{background:#df864a;box-shadow:inset 0 0 0 1px #faf6ec}
+span:nth-child(even){background:#297367}
+footer{border-top:1px solid;padding-top:1rem;margin-top:2rem}
+</style>
+<small>WORKSHOP / 01</small>
+<h1>Cut List</h1>
+How many boards do you need? Try changing the board length from 10 to 9.
+<form>
+<label>Board length<input id="stock" inputmode="numeric" value="10"></label>
+<label>Pieces, separated by commas<input id="pieces" value="4, 4, 3, 3, 3, 3"></label>
+<button>Plan cuts</button>
+</form>
+<section aria-live="polite"></section>
+<footer>Use one unit throughout. Enter 1–16 whole lengths. Stripes show leftover material. This model ignores blade width, end trimming and defects.</footer>
+<script src="solver.js"></script>
+<script>
+const output = document.querySelector('section');
+function plan(event) {
+  if (event) event.preventDefault();
+  output.replaceChildren();
+  try {
+    const read = s => /^\d+$/.test(s.trim()) ? Number(s) : NaN;
+    const length = read(document.querySelector('#stock').value);
+    const boards = solve(length, document.querySelector('#pieces').value.split(',').map(read));
+    const title = document.createElement('h2');
+    title.textContent = boards.length + (boards.length === 1 ? ' board' : ' boards') + ' minimum';
+    output.append(title);
+    for (const board of boards) {
+      const bar = document.createElement('div');
+      bar.className = 'bar';
+      for (const x of board) {
+        const piece = document.createElement('span');
+        piece.style.width = (100*x/length) + '%';
+        bar.append(piece);
+      }
+      output.append(board.join(' + ') + '   ·   ' + (length-board.reduce((a,b)=>a+b)) + ' left', bar);
+    }
+  } catch (error) { output.textContent = error.message; }
+}
+document.querySelector('form').onsubmit = plan;
+plan();
+</script>
+</html>
