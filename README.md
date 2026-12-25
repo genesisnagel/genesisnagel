@@ -57,11 +57,11 @@ Eleven lamps can take eleven presses. Twelve need at most six for any solvable p
 
 ### [Three Popular Reforms](https://github.com/genesisnagel/genesisnagel/tree/main/projects/three-popular-reforms)
 
-Step through three majority votes. Change how often voters also compare a reform with the original law and see whose interests the rule protects. [Try it](https://genesisnagel.github.io/genesisnagel/projects/three-popular-reforms/).
+Step through three majority votes. Change how often voters also compare a reform with the original law and see whose interests the rule protects. Four voters are the exception to the three-step bare-majority example. They need four steps. [Try it](https://genesisnagel.github.io/genesisnagel/projects/three-popular-reforms/).
 
 ### [The Empty Seat](https://github.com/genesisnagel/genesisnagel/tree/main/projects/empty-seat)
 
-Edit the groups a rescue boat can carry. Compare the best equal lottery with one that raises the lowest chance as far as possible. [Try it](https://genesisnagel.github.io/genesisnagel/projects/empty-seat/).
+Edit the groups a rescue boat can carry. Compare the best equal lottery with one that raises the lowest chance as far as possible. If departure is mandatory, “No launch” means equality is infeasible. [Try it](https://genesisnagel.github.io/genesisnagel/projects/empty-seat/).
 
 ### [Cut List](https://github.com/genesisnagel/genesisnagel/tree/main/projects/cut-list)
 

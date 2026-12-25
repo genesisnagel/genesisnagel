@@ -51,6 +51,8 @@ footer{border-top:1px solid;padding:1em 0;margin-top:2em}
 <h2>What the rule protects</h2>
 <p id="theory"></p>
 </section></div>
+<details open><summary>Why four citizens are special</summary>
+<p>A bare majority usually allows unanimous regret in three steps. With four voters it takes three yes votes, so only one person can lose per round. Even a comparison every third reform protects one person. In general, with n voters, q votes needed and a check every m reforms, the exact lower bound is max(0, n − m(n − q)).</p></details>
 <footer>This is a constructed voting sequence. Citizens judge their own changes in fictional points. No prediction about real voters follows. <a href="https://github.com/genesisnagel/genesisnagel/tree/main/projects/three-popular-reforms">Read the proof and political argument ↗</a></footer>
 <script src="model.js"></script>
 <script>
@@ -78,8 +80,8 @@ function restart(){
   scale=Math.max(...plan.steps.flatMap(s=>s.totals.map(Math.abs)));
   const {fewest,safeEvery}=rule(n,q);
   el('theory').innerHTML='Without a second comparison, <strong>'+fewest+
-    ' reforms</strong> suffice to put everyone behind. Require '+q+
-    ' votes against the original at least every '+safeEvery+' reforms to prevent that.'+
+    ' reforms</strong> suffice to put everyone behind. To prevent this, require '+q+
+    ' votes in favor of the new proposal over the original at least once every '+safeEvery+' reforms.'+
     '<p>Under your rule the guaranteed number ahead after any reform is <strong>'+
     guaranteed(n,q,k)+'</strong>. Who is ahead can change.</p>';
   draw();
@@ -99,7 +101,7 @@ function draw(){
   el('status').innerHTML=!s?'<p>Everyone starts at zero. Advance one vote at a time.</p>':
     '<p>'+(s.losers.length?s.losers.map(i=>String.fromCharCode(65+i)).join(', ')+
     ' lose '+(plan.steps.length+1)+' points each. All others gain 1. ':'All gain 1. ')+
-    '<strong>'+s.yes+' of '+n+' vote yes</strong> against the previous law. '+
+    '<strong>'+s.yes+' of '+n+' prefer the reform</strong> to the previous law. '+
     (s.checked?ahead+' also prefer it to the original.':'No second vote this round.')+'</p><p>'+
     (end&&plan.ruined?'Everyone is now worse off than at the start.':ahead+' ahead of the original, '+(n-ahead)+' behind.')+'</p>';
 }
