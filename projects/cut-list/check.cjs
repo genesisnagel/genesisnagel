@@ -42,8 +42,8 @@ function check(stock, pieces, expected = minimum(stock, pieces)) {
 
 // Known answers, worked out by hand. These also test the search above.
 const known = [
-  [10, [4, 4, 3, 3, 3, 3], 2], // longest-first greedy needs 3
-  [10, [6, 5, 3, 2, 2, 2], 2], // the page's starting example, greedy also needs 3
+  [10, [4, 4, 3, 3, 3, 3], 2], // the page's starting example, longest-first greedy needs 3
+  [10, [6, 5, 3, 2, 2, 2], 2], // greedy also needs 3
   [10, [10], 1],
   [10, [6, 6, 6], 3],          // total 18 suggests 2, but no two fit together
   [10, [5, 5, 5, 5], 2],
