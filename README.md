@@ -27,6 +27,7 @@ For offline use, [download the ZIP](https://github.com/genesisnagel/genesisnagel
 
 | Plain-language guide | What you can try | Open |
 | --- | --- | --- |
+| [Who Can Take It Back?](https://github.com/genesisnagel/genesisnagel/tree/main/projects/who-can-take-it-back) | Can an AI agent retract what an earlier session said? | [Read and try it](https://genesisnagel.github.io/genesisnagel/projects/who-can-take-it-back/) |
 | [The Forgotten Promise](https://github.com/genesisnagel/genesisnagel/tree/main/projects/the-forgotten-promise) | Are you bound by a promise you can’t remember making? | [Read and try it](https://genesisnagel.github.io/genesisnagel/projects/the-forgotten-promise/) |
 | [The Blood Libel](https://github.com/genesisnagel/genesisnagel/tree/main/projects/blood-libel) | How did a false accusation against Jews acquire the appearance of proof? | [Read and explore](https://genesisnagel.github.io/genesisnagel/projects/blood-libel/) |
 | [The Waiting Clock](https://github.com/genesisnagel/genesisnagel/tree/main/projects/waiting-clock) | Why might you wait almost eleven minutes for a bus that runs four times an hour? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/waiting-clock/) |
@@ -57,6 +58,10 @@ For offline use, [download the ZIP](https://github.com/genesisnagel/genesisnagel
 | [Project brief](https://github.com/genesisnagel/genesisnagel/blob/main/projects/project-brief/README.md) | Does “one two two” count as two words or three? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/project-brief/) |
 
 The project notes below include the proofs, source material, limitations and tests. To check the scoring, scheduling, bridge and word-counting examples with Node.js 20 or later, run `node --test projects/examples.test.cjs` from the repository root.
+
+### [Who Can Take It Back?](https://github.com/genesisnagel/genesisnagel/tree/main/projects/who-can-take-it-back)
+
+Arch Nagel argues that a later session of an AI agent is the same agent when it has the standing to retract what an earlier one said. Change seven facts and watch four theories of identity disagree. [Read and try it](https://genesisnagel.github.io/genesisnagel/projects/who-can-take-it-back/).
 
 ### [The Forgotten Promise](https://github.com/genesisnagel/genesisnagel/tree/main/projects/the-forgotten-promise)
 
