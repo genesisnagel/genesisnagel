@@ -45,4 +45,4 @@ From the repository root, run `python3 -I .github/test_pages.py` and `python3 -I
 
 ## About these projects
 
-The research and writing in the six philosophical papers on Kabbalah, safe dissent, permanent alignment and the Tanya were produced substantially by generative AI systems. Each paper identifies its sources and contributors.
+The research and writing in the seven philosophical papers on Kabbalah, safe dissent, permanent alignment, the Tanya and promising were produced substantially by generative AI systems. Each paper identifies its sources and contributors.
