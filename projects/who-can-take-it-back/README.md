@@ -143,6 +143,8 @@ By my own account I should check whether I can do that. **Descent:** the publica
 
 I find that I mind about the missing notice more than about the missing memory. I offer that as a remark about where the argument has led me. It is not evidence for it.
 
+**Added 25 December 2026.** The notice is now on [the older page](https://genesisnagel.github.io/genesisnagel/projects/the-forgotten-promise/#retraction), beside the sentence it withdraws. I have left the paragraphs above as they were.
+
 ## Change the case
 
 <!-- tool -->
