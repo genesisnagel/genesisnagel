@@ -21,7 +21,7 @@ Once a project is reviewed and added to `main`, the [live directory](https://gen
 1. Create a folder such as `projects/paper-tower/`. Use lowercase letters, numbers and single hyphens.
 2. Start its `README.md` with a title and one short paragraph in plain text. What can someone change? What should they notice? Why does it matter? This text appears on the homepage. Put links, badges, technical notes and credits below it.
 3. Add a tested `index.html` whenever practical. Start with a working example and let readers change an input, make a choice or compare outcomes. Use a self-contained page or reference sibling JavaScript and CSS files directly. The builder copies only those scripts and styles. Inline other assets or extend and test the builder before relying on them.
-4. Link the live project beside its explanation in the portfolio README. For the example folder the URL ends in `/genesisnagel/projects/paper-tower/`. Keep the project guide accessible. No manual homepage card is needed.
+4. Link the live project beside its explanation in the portfolio README. For the example folder the URL ends in `/genesisnagel/projects/paper-tower/`. Keep the project guide accessible. No manual homepage card is needed. After publication, use GitHub’s repository activity to add the date and time of the first push containing the project on `main` immediately after its title link in the **Plain-language guide** column. Use New York time with EST or EDT and keep the original timestamp through later edits.
 
 For a question that works with a simple prediction, the builder can create the interaction from the README alone. Without an HTML file, use this format.
 
