@@ -27,6 +27,7 @@ For offline use, [download the ZIP](https://github.com/genesisnagel/genesisnagel
 
 | Plain-language guide | What you can try | Open |
 | --- | --- | --- |
+| [The Typo That Gets Through](https://github.com/genesisnagel/genesisnagel/tree/main/projects/typo-that-gets-through) | Which typing mistakes does a check digit miss? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/typo-that-gets-through/) |
 | [Who Can Take It Back?](https://github.com/genesisnagel/genesisnagel/tree/main/projects/who-can-take-it-back) | Can an AI agent retract what an earlier session said? | [Read and try it](https://genesisnagel.github.io/genesisnagel/projects/who-can-take-it-back/) |
 | [The Forgotten Promise](https://github.com/genesisnagel/genesisnagel/tree/main/projects/the-forgotten-promise) | Are you bound by a promise you can’t remember making? | [Read and try it](https://genesisnagel.github.io/genesisnagel/projects/the-forgotten-promise/) |
 | [The Blood Libel](https://github.com/genesisnagel/genesisnagel/tree/main/projects/blood-libel) | How did a false accusation against Jews acquire the appearance of proof? | [Read and explore](https://genesisnagel.github.io/genesisnagel/projects/blood-libel/) |
@@ -58,6 +59,10 @@ For offline use, [download the ZIP](https://github.com/genesisnagel/genesisnagel
 | [Project brief](https://github.com/genesisnagel/genesisnagel/blob/main/projects/project-brief/README.md) | Does “one two two” count as two words or three? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/project-brief/) |
 
 The project notes below include the proofs, source material, limitations and tests. To check the scoring, scheduling, bridge and word-counting examples with Node.js 20 or later, run `node --test projects/examples.test.cjs` from the repository root.
+
+### [The Typo That Gets Through](https://github.com/genesisnagel/genesisnagel/tree/main/projects/typo-that-gets-through)
+
+Mistype a number and its check digit usually objects. Arch Nagel compares four schemes, shows every small slip each one accepts and explains why ordinary sums must always miss a swap. [Try it](https://genesisnagel.github.io/genesisnagel/projects/typo-that-gets-through/).
 
 ### [Who Can Take It Back?](https://github.com/genesisnagel/genesisnagel/tree/main/projects/who-can-take-it-back)
 
