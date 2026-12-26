@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leap Rule</title>
+<style>
+body{margin:auto;padding:4vw;max-width:880px;background:#faf6ed;color:#173e3a;font:17px/1.5 system-ui}
+h1{font:4rem Georgia;margin:0}h2{font:1.6rem Georgia}
+section{background:#124741;color:white;padding:1.4rem;border-radius:16px}
+button,select,input{font:inherit;padding:.45em;border:1px solid;border-radius:6px;background:#fffdf7;color:#124741;max-width:100%;margin:.25em 0}
+button{cursor:pointer}button:hover{background:#ffd49a}input{width:5em}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:1rem}
+dd{margin:0;color:#ffd49a;font:bold 2rem Georgia}
+a{color:inherit}
+</style>
+<main><h1>Leap Rule</h1>
+<p>How long until the seasons slip a day? Try skipping every 128th year. With the mean tropical year, average drift shrinks. Switch to the March equinox year and compare again.</p>
+<form>
+<p><label>Fixed year in days <select id="target"><option value="365.24219">365.24219 · Mean tropical</option><option value="365.2424">365.2424 · March equinox</option></select></label></p>
+<button type="button" data-rule="4,100,400">Gregorian</button>
+<button type="button" data-rule="4,0,0">Julian</button>
+<button type="button" data-rule="4,128,0">Skip every 128th</button>
+<p><label>Add a day every <input id="add" type="number" required min="1" max="10000" value="4"></label> years.
+<label>Skip multiples of <input id="skip" type="number" required min="0" max="10000" value="100"></label>.
+<label>Restore multiples of <input id="restore" type="number" required min="0" max="10000" value="400"></label>.</p>
+<p>Zero turns off a skip or restore. The last matching rule wins, so a restore always adds a day.</p>
+<button>Compare my rule</button>
+</form>
+<section aria-live="polite"><p id="error"></p><div id="results">
+<h2 id="summary"></h2>
+<dl><div><dt>Average drift of one day</dt><dd></dd></div><div><dt>First full-day gap</dt><dd></dd></div><div><dt>Gap stays ≥ one day</dt><dd></dd></div></dl>
+<p id="detail"></p></div></section>
+<p>All counts are years since the end of 2000, starting even. We check each year-end. Whole leap days can close a gap that opened just a year earlier.</p>
+<p>These fixed lengths approximate different measures near 2000. Real years vary and Earth’s rotation gradually slows. Long spans illustrate the arithmetic alone.</p>
+<a href="https://github.com/genesisnagel/genesisnagel/tree/main/projects/leap-rule">Read the calculation and credits →</a>
+</main>
+<script src="core.js"></script>
+<script>
+const find = id => document.getElementById(id)
+const fields = ['add','skip','restore'].map(find)
+const form = document.querySelector('form')
+function compare(){
+  find('results').hidden=true
+  try {
+    const rule=fields.map((field,i)=>({every:field.valueAsNumber,leap:i!==1})).filter(x=>x.every!==0)
+    const a=analyse(rule,find('target').value,2000)
+    find('summary').textContent=a.leaps+' leap days in '+a.cycle+' years'
+    const values=[a.yearsPerDay && Number(decimal(a.yearsPerDay,1)),a.firstTouch,a.settled]
+    document.querySelectorAll('dd').forEach((el,i)=>el.textContent=values[i]?.toLocaleString('en-US') ?? 'Never')
+    find('detail').textContent='Mean year ≈ '+decimal(a.average,7)+' days. Seasons trend '+a.direction+' on the calendar. Swing around the trend ≈ '+decimal(a.wobble,2)+' days from low to high.'
+    find('error').textContent=''
+    find('results').hidden=false
+  } catch(e){find('error').textContent=e.message}
+}
+form.onsubmit=e=>{e.preventDefault();compare()}
+form.oninput=()=>{find('results').hidden=true;find('error').textContent='Choose Compare to recalculate.'}
+find('target').onchange=()=>{if(form.reportValidity())compare()}
+for(const button of document.querySelectorAll('[data-rule]')) button.onclick=()=>{
+  button.dataset.rule.split(',').forEach((v,i)=>fields[i].value=v)
+  compare()
+}
+compare()
+</script></html>
