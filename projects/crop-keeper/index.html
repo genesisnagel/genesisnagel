@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crop Keeper</title>
+<style>
+body{background:#102631;color:#fff9e6;font:1rem/1.45 system-ui;margin:3vh auto;padding:0 5%;max-width:780px}
+h1{font: bold clamp(2rem,6vw,4rem) Georgia;margin:0}
+svg{display:block;width:100%;border-radius:8px}
+section{display:flex;gap:5%;margin:1em 0}label{flex:1}input{width:100%;accent-color:#ffd482;margin:12px 0}
+output{font-weight:bold;color:#ffd482}small{display:block;margin:1em 0}
+</style>
+<h1>Crop Keeper</h1>
+<p>Fit the whole lighthouse into a tall poster and a wide banner. The bright area stays in both.</p>
+<svg viewBox="0 0 1200 800" role="img" aria-label="A striped lighthouse on the right coast. Gold vertical lines bound the poster and dashed white lines bound the banner.">
+<rect width="1200" height="800" fill="#f6ba91"/>
+<circle cx="335" cy="308" r="142" fill="#ffeaad"/>
+<path fill="#907788" d="M0 330L110 295 310 440 530 370 860 505H0Z"/>
+<path fill="#317786" d="M0 490H1200V800H0Z"/>
+<path stroke="#9fdad0" stroke-width="9" d="M120 552h209m-99 32h200m-370 43h130m300 74h137m-429 27h140"/>
+<path fill="#213943" d="M480 800L778 650 1010 627 1200 500V800Z"/>
+<path fill="ivory" d="M850 660L880 310H940L970 660Z"/>
+<path fill="#b33828" d="M870 420H950L957 500H863ZM850 660L857 580H963L970 660Z"/>
+<path fill="#172735" d="M850 310H970V330H850ZM850 260L910 220 970 260ZM870 260H950V310H870Z"/>
+<path fill="#ffda63" d="M882 267H938V300H882Z"/>
+<path id="shade" fill-rule="evenodd" fill="#051825" opacity=".62"/>
+<path id="portrait" stroke="#ffd46b" stroke-width="8"/>
+<path id="wide" stroke="white" stroke-dasharray="18 12" stroke-width="7"/>
+<circle id="focusDot" r="13" fill="white" stroke="#102631" stroke-width="6"/>
+</svg>
+<section>
+<label>Horizontal focus <span id="xp"></span><input id="x" type="range" value="50"></label>
+<label>Vertical focus <span id="yp"></span><input id="y" type="range" value="50"></label>
+</section>
+<output aria-live="polite"></output>
+<p>Gold marks the 4:5 poster. White dashes mark the 2:1 banner. Each crop follows the dot until it hits the edge. Together they keep the same 40% in common wherever you move.</p>
+<small>Nova Nagel · Crop Keeper</small>
+<script src="geometry.js"></script>
+<script>
+const get = id => document.getElementById(id)
+function draw(){
+  const x = +get('x').value, y = +get('y').value
+  const {left:l, top:t, poster, banner} = frame(x,y)
+  get('xp').textContent = x+'%'
+  get('yp').textContent = y+'%'
+  get('focusDot').setAttribute('cx',12*x)
+  get('focusDot').setAttribute('cy',8*y)
+  get('shade').setAttribute('d',`M0 0H1200V800H0Z M${l} ${t}h640v600h-640Z`)
+  get('portrait').setAttribute('d',`M${l} 0v800m640 0V0`)
+  get('wide').setAttribute('d',`M0 ${t}h1200m0 600H0`)
+  document.querySelector('output').textContent =
+    'Poster '+(poster?'fits':'clips the right side')+' · Banner '+(banner?'fits':'clips the base')
+}
+document.addEventListener('input',draw)
+draw()
+</script></html>
