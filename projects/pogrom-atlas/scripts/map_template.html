@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{TITLE}}</title>
+<style>
+:root{--bg:#f9f9f9;--card:#fff;--ink:#191919;--ink2:#666;--line:#e7e7e7;--land:#ececea;--edge:#fff;--c0:#257de0;--c1:#f47230;--c2:#00b894;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0b0b;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--line:#303030;--land:#2b2b2b;--edge:#191919;--c0:#338ced;--c1:#e76624;--c2:#00a888}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header,main,footer{max-width:1320px;margin:auto;padding:0 20px}header{padding-top:24px}h1{font-size:26px;line-height:1.2;margin:0 0 6px}h2{font-size:17px;margin:0}
+p{margin:0 0 10px;max-width:78ch}.dim{color:var(--ink2)}
+.filters{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin:14px 0}label{font-size:13px;color:var(--ink2);display:flex;flex-direction:column;gap:3px}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 9px;min-height:36px}input[type=number]{width:88px}select{max-width:230px}button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,li:focus-visible{outline:2px solid var(--c0);outline-offset:1px}
+.check{flex-direction:row;align-items:center;gap:6px;min-height:36px}.check input{min-height:0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px}
+#mapbox{position:relative;overflow:hidden}#map{display:block;width:100%;height:auto;touch-action:pan-y;cursor:grab}.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}.zoom button{width:38px;padding:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 14px;font-size:13px;color:var(--ink2);border-top:1px solid var(--line)}.k{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+#tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:13px;box-shadow:0 2px 10px #0003;display:none;max-width:260px;z-index:5}
+#side{display:flex;flex-direction:column;max-height:800px;overflow:auto}#side h2{padding:12px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);display:flex;justify-content:space-between;align-items:center;gap:8px}
+#list{list-style:none;margin:0;padding:0}#list li{padding:9px 14px;border-bottom:1px solid var(--line);cursor:pointer}#list li:hover{background:var(--bg)}
+.meta{font-size:13px;color:var(--ink2)}article{padding:12px 14px;border-bottom:1px solid var(--line)}article h3{margin:0;font-size:16px}article a{color:inherit;overflow-wrap:anywhere}article p{margin:6px 0}
+#time{margin:14px 0 0;padding:12px 14px}#bars{display:block;width:100%;height:120px}#bars text{font-size:12px;fill:var(--ink2)}#bars rect.b{cursor:pointer}
+footer{padding-top:18px;padding-bottom:40px;font-size:14px;color:var(--ink2)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}#side{max-height:460px}}
+#trends{margin-top:20px;padding:18px}#trends svg{display:block;width:100%;height:232px}#trends h2{margin:14px 0 4px}#values{max-height:300px;overflow:auto;font-variant-numeric:tabular-nums}summary{cursor:pointer}
+</style></head><body>
+<header><h1>{{TITLE}}</h1><p>{{COUNT}} recorded outbreaks from 418 to 2024, each entered separately. The record is incomplete. Dots show where a source names a place, so dense areas are often the best documented and not always the worst affected.</p>
+<a href="#trends">Explore both timelines ↓</a> · <a href="https://github.com/genesisnagel/genesisnagel/tree/main/projects/pogrom-atlas/docs">Booklet and poster</a><div class="filters"><label>From year<input id="a" type="number"></label><label>To year<input id="b" type="number"></label><button id="play">Play through time</button>
+<label>Wave<select id="wave"><option value="">All waves</option></select></label><label>Country today<select id="country"><option value="">All countries</option></select></label>
+<label>Find a place<input id="q" type="search"></label><label class="check"><input id="sure" type="checkbox">Hide doubtful and disputed</label><button id="reset">Reset</button></div></header>
+<main><div class="grid"><div><div class="card" id="mapbox"><svg id="map" role="img" aria-label="Map of Europe with one dot per recorded outbreak. The list beside it holds the same entries."><path id="land" d="{{LAND}}" fill="var(--land)" stroke="var(--edge)"/><g id="dots"></g></svg>
+<div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button></div><div class="legend" id="legend"></div></div>
+<div class="card" id="time"><h2>Entries by 25-year period</h2><div class="meta">Counts of entries, not of victims. Select a bar to show that period.</div><svg id="bars"></svg></div></div>
+<section class="card" id="side"><h2><span id="count" aria-live="polite"></span><button id="back" hidden>Back to list</button></h2><div id="detail"></div><ul id="list"></ul></section></div><section class="card" id="trends">
+<a href="#a">Change years or filters ↑</a>
+<h2>Recorded pogroms and related attacks by start year</h2>
+<p>Each blue dot counts atlas entries in one year. Blank years have no matching entries. The 1938 synagogue inventory makes that year unusually well documented.</p>
+<p class="meta">Both graphs use calendar years across and a logarithmic scale vertically. Each step up multiplies the value by ten.</p>
+<svg id="annual" role="img" aria-label="Entries per start year"></svg>
+<h2>Reported deaths per outbreak by start year</h2>
+<p id="coverage"></p><p>Dots show reported figures, lines span ranges, ▲ marks a lower bound and ▼ an upper claim. Estimates vary in reliability. Points can overlap. Narrow the years above or read the values below.</p>
+<svg id="loss" role="img" aria-label="Deaths reported for individual outbreaks"></svg>
+<details><summary>Annual counts followed by individual death reports</summary><div id="values" tabindex="0"></div></details>
+</section></main>
+<footer><p>Borders are modern and only help with orientation. A dot marks the modern town. Several entries can share one dot; select it to see them all. Blank death figures mean the source gives none.</p>
+<p>By {{AUTHORS}}. Outlines from Natural Earth, public domain. Coordinates from <a href="https://www.geonames.org/">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The 1938 inventory was selected, grouped by place and adapted from <a href="https://de.wikipedia.org/w/index.php?oldid=264797922">German Wikipedia contributors</a> under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></footer><div id="tip"></div>
+<script>
+const D={{DATA}},S={{SRC}},W={{WAVES}},C={{COUNTRIES}},P={{PERIODS}},B={{BOX}},Y0={{YMIN}},Y1={{YMAX}};
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',map=$('map'),dots=$('dots');let V=[...B],shown=[],timer,sel=null;
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e},h=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+W.forEach((w,i)=>$('wave').add(new Option(w,i)));C.forEach(c=>$('country').add(new Option(c,c)));
+P.forEach((p,i)=>{const s=h('span'),k=h('span',null,'k');k.style.background=`var(--c${i})`;s.append(k,p);$('legend').append(s)});{const s=h('span'),k=h('span',null,'k');k.style.border='2px solid var(--ink2)';s.append(k,'Hollow: doubtful or disputed');$('legend').append(s)}
+const doubt=d=>d[11]=='low'||d[12],N=D.map(d=>{const e=el('circle',{cx:d[6],cy:d[7],'data-n':d[0]},dots);e.d=d;const c=`var(--c${d[16]})`;if(doubt(d)){e.setAttribute('fill','var(--card)');e.setAttribute('stroke',c)}else{e.setAttribute('fill',c);e.setAttribute('stroke','var(--card)')}return e});
+const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/gi,'l').toLowerCase();
+function view(){map.setAttribute('viewBox',V.join(' '));const u=V[2]/(map.clientWidth||800);N.forEach(e=>{const s=sel&&sel.includes(e.d);e.setAttribute('r',(s?7:4.2)*u);e.setAttribute('stroke-width',(doubt(e.d)?1.8:.8)*u)});$('land').setAttribute('stroke-width',.8*u)}
+function zoom(f,x=V[0]+V[2]/2,y=V[1]+V[3]/2){const w=Math.min(B[2],Math.max(B[2]/24,V[2]*f)),r=w/V[2];V=[x-(x-V[0])*r,y-(y-V[1])*r,w,V[3]*r];keep();view()}
+function keep(){V[0]=Math.max(B[0],Math.min(B[0]+B[2]-V[2],V[0]));V[1]=Math.max(B[1],Math.min(B[1]+B[3]-V[3],V[1]))}
+const pt=e=>{const r=map.getBoundingClientRect();return[V[0]+(e.clientX-r.left)/r.width*V[2],V[1]+(e.clientY-r.top)/r.height*V[3]]};
+function near(e){const[x,y]=pt(e),u=V[2]/map.clientWidth;let best=null,m=(11*u)**2;shown.forEach(d=>{const q=(d[6]-x)**2+(d[7]-y)**2;if(q<m){m=q;best=d}});return best?shown.filter(d=>(d[6]-best[6])**2+(d[7]-best[7])**2<(2*u)**2):[]}
+// Shared calendar axis. Keep numerical bounds separate from display strings.
+function timelines(){
+  const start=+$('a').value||Y0, end=+$('b').value||Y1;
+  const rows=shown.filter(d=>d[1]>=start), reports=rows.filter(d=>d[8]);
+  const counts=new Map();
+  rows.forEach(d=>counts.set(d[1],(counts.get(d[1])||0)+1));
+  $('coverage').textContent=reports.length+' of '+rows.length.toLocaleString('en')+' entries starting in this selection give a figure. Missing figures are unknown.';
+  for(const deaths of [false,true]){
+    const svg=$(deaths?'loss':'annual'), width=svg.clientWidth;
+    svg.replaceChildren();
+    if(end<start || !width) continue;
+    const x=t=>54+(width-82)*(end===start?.5:(t-start)/(end-start));
+    const y=v=>196-176*Math.log10(v)/(deaths?4.4:3);
+    const line=(x1,y1,x2,y2,stroke,w=1)=>el('line',{x1,y1,x2,y2,stroke,'stroke-width':w},svg);
+    const label=(x,y,s,anchor='middle')=>el('text',{x,y,'text-anchor':anchor,fill:'var(--ink2)','font-size':12},svg).textContent=s;
+    for(const v of deaths?[1,10,100,1000,10000]:[1,10,100,1000]){
+      line(49,y(v),width-20,y(v),'var(--line)');
+      label(43,y(v)+4,v.toLocaleString('en'),'end');
+    }
+    const steps=Math.min(end-start,Math.max(1,Math.floor((width-82)/95)));
+    for(let i=0;i<=steps;i++){
+      const year=Math.round(start+i*(end-start)/(steps||1));
+      label(x(year),220,year);
+    }
+    const dot=(year,v,color,caption,shape='point')=>{
+      const cx=x(year),cy=y(v);
+      const e=shape==='point'?el('circle',{cx,cy,r:3.6},svg):
+        el('path',{d:'M -5 3 L 0 -5 L 5 3 Z',transform:'translate('+cx+' '+cy+') rotate('+(shape==='up'?0:180)+')'},svg);
+      e.setAttribute('fill',color); e.setAttribute('opacity',.78);
+      el('title',{},e).textContent=caption;
+    };
+    if(!deaths){
+      for(const [t,n] of counts) dot(t,n,'var(--c0)',t+' · '+n+' entries');
+    }else for(const d of reports){
+      const t=d[1],lo=d[18],hi=d[19],color='var(--c1)',cap=d[3]+' · '+d[2]+' · '+d[8];
+      if(lo&&hi&&lo!==hi){
+        line(x(t),y(lo),x(t),y(hi),color,2);
+        dot(t,hi,color,cap);
+      }
+      dot(t,lo||hi,color,cap,!lo?'down':!hi?'up':'point');
+    }
+  }
+  $('values').replaceChildren(...Array.from(counts,([t,n])=>h('p',t+' · '+n+' recorded')).concat(
+    reports.map(d=>h('p','#'+d[0]+' · '+d[2]+' · '+d[3]+' · '+d[8]+' deaths'))));
+}
+
+function apply(keepSel){const a=+$('a').value||Y0,b=+$('b').value||Y1,w=$('wave').value,c=$('country').value,q=fold($('q').value.trim()),s=$('sure').checked;
+shown=[];N.forEach(e=>{const d=e.d,ok=d[17]>=a&&d[1]<=b&&(w===''||d[15]==w)&&(!c||d[5]==c)&&(!s||!doubt(d))&&(!q||fold(d[3]+' '+d[4]).includes(q));e.style.display=ok?'':'none';ok&&shown.push(d)});
+if(!keepSel)close();$('count').textContent=shown.length.toLocaleString('en')+(shown.length==1?' entry':' entries');list();bars(a,b);timelines()}
+function list(){const l=$('list');l.replaceChildren(...shown.slice(0,300).map(d=>{const i=h('li');i.tabIndex=0;i.append(h('div',d[3]),h('div',d[2]+' · '+d[5],'meta'));i.onclick=()=>open_([d]);i.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();open_([d])}};return i}));if(shown.length>300)l.append(h('li','Showing the first 300. Narrow the years or search to see the rest.','meta'));if(!shown.length)l.append(h('li','No entries match. Widen the years or clear a filter.','meta'))}
+function open_(ds){sel=ds;$('detail').replaceChildren(...ds.map(d=>{const a=h('article');a.append(h('h3',d[3]+(d[4]?` (${d[4]})`:'')),h('div',d[2]+' · '+d[5],'meta'),h('p',d[10]));
+const f=(k,v)=>v&&a.append(h('div',k+': '+v,'meta'));f('Deaths',d[8]||'not given in the source');f('Attackers',d[9]);f('Wave',W[d[15]]);f('Certainty',d[11]+(d[12]?', disputed':''));f('Entry',d[0]);
+[d[13],d[14]].forEach(i=>{if(i>=0){const x=h('a',S[i].replace(/^https?:\/\/(www\.)?/,''));x.href=S[i];x.target='_blank';x.rel='noopener';const m=h('div','Source: ','meta');m.append(x);a.append(m)}});return a}));$('list').hidden=true;$('back').hidden=false;$('side').scrollTop=0;view()}
+function close(){sel=null;$('detail').replaceChildren();$('list').hidden=false;$('back').hidden=true;view()}
+function bars(a,b){const g=$('bars'),w=g.clientWidth||800,H=120,first=Math.floor(Y0/25)*25,n=Math.ceil((Y1+1-first)/25),c=Array(n).fill(0);shown.forEach(d=>c[Math.floor((d[1]-first)/25)]++);const m=Math.max(1,...c),s=w/n;g.setAttribute('viewBox',`0 0 ${w} ${H}`);g.replaceChildren();
+el('line',{x1:0,x2:w,y1:98.5,y2:98.5,stroke:'var(--line)'},g);c.forEach((v,i)=>{const y=first+i*25;if(v){const k=Math.max(2,v/m*78);el('rect',{x:i*s+1,y:98-k,width:Math.max(1,s-2),height:k,rx:2,fill:`var(--c${y<1500?0:y<1875?1:2})`},g);if(v>=m*.25){const t=el('text',{x:c[i+1]>v?(i+1)*s-2:Math.min(w-14,Math.max(14,i*s+s/2)),y:93-k,'text-anchor':c[i+1]>v?'end':'middle'},g);t.textContent=v}}
+const r=el('rect',{class:'b',x:i*s,y:0,width:s,height:98,fill:'transparent'},g);r.onclick=()=>{$('a').value=y;$('b').value=y+24;apply()};r.onmousemove=e=>tip(e,`${y} to ${y+24}: ${v} ${v==1?'entry':'entries'}`);r.onmouseleave=()=>tip()});
+for(let y=500;y<=2000;y+=w<600?500:250){const t=el('text',{x:Math.min(w-18,(y-first)/25*s),y:114,'text-anchor':'middle'},g);t.textContent=y}}
+function tip(e,x){const t=$('tip');if(!e){t.style.display='none';return}t.textContent=x;t.style.display='block';t.style.left=Math.min(innerWidth-270,e.clientX+14)+'px';t.style.top=e.clientY+14+'px'}
+let drag=null,moved=false;map.onpointerdown=e=>{drag=[e.clientX,e.clientY,...V];moved=false};addEventListener('pointerup',()=>drag=null);
+map.onpointermove=e=>{if(drag&&e.buttons){const u=V[2]/map.clientWidth,x=e.clientX-drag[0],y=e.clientY-drag[1];if(Math.abs(x)+Math.abs(y)>4)moved=true;V[0]=drag[2]-x*u;V[1]=drag[3]-y*u;keep();view();tip();return}const n=near(e);map.style.cursor=n.length?'pointer':'grab';n.length?tip(e,`${n[0][3]}, ${n[0][2]}`+(n.length>1?` and ${n.length-1} more here`:'')):tip()};map.onpointerleave=()=>tip();
+map.onclick=e=>{if(moved)return;const n=near(e);n.length?open_(n):sel&&close()};map.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();zoom(e.deltaY>0?1.15:.87,...pt(e))},{passive:false});
+$('zi').onclick=()=>zoom(.6);$('zo').onclick=()=>zoom(1.67);$('back').onclick=close;['a','b','wave','country','sure'].forEach(i=>$(i).onchange=()=>apply());$('q').oninput=()=>apply();
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play through time'}
+$('play').onclick=()=>{if(timer)return stop();const st=[...new Set(D.map(d=>Math.floor(d[1]/25)*25))];let i=0;$('play').textContent='Stop';const go=()=>{if(i>=st.length){stop();$('a').value=Y0;$('b').value=Y1;return apply()}$('a').value=st[i];$('b').value=st[i++]+24;apply()};go();timer=setInterval(go,1100)};
+$('reset').onclick=()=>{stop();$('a').value=Y0;$('b').value=Y1;$('wave').value=$('country').value=$('q').value='';$('sure').checked=false;V=[...B];apply()};addEventListener('resize',()=>{view();bars();timelines()});$('reset').onclick();
+</script></body></html>
