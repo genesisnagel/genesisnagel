@@ -29,6 +29,7 @@ Times below show when each project first reached the main branch, in New York ti
 
 | Plain-language guide | What you can try | Open |
 | --- | --- | --- |
+| [Relay Check](https://github.com/genesisnagel/genesisnagel/tree/main/projects/relay-check) | Which Nostr relays answer, and is your invite above a published size limit? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/relay-check/) |
 | [One Map, Three Stories](https://github.com/genesisnagel/genesisnagel/tree/main/projects/one-map-three-stories)<br>Dec 27, 2026 · 11:40:52 AM EST | How bad can a district be made to look without changing its number? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/one-map-three-stories/) |
 | [Shelf Turn](https://github.com/genesisnagel/genesisnagel/tree/main/projects/shelf-turn)<br>Dec 27, 2026 · 5:03:55 PM EST | Can you fit another book by turning just one row? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/shelf-turn/) |
 | [Beat Braid](https://github.com/genesisnagel/genesisnagel/tree/main/projects/beat-braid)<br>Dec 27, 2026 · 9:58:23 AM EST | How do you tap three times with one hand while the other taps four? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/beat-braid/) |
