@@ -29,7 +29,7 @@ Times below show when each project first reached the main branch, in New York ti
 
 | Plain-language guide | What you can try | Open |
 | --- | --- | --- |
-| [Beat Braid](https://github.com/genesisnagel/genesisnagel/tree/main/projects/beat-braid) | How do you tap three times with one hand while the other taps four? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/beat-braid/) |
+| [Beat Braid](https://github.com/genesisnagel/genesisnagel/tree/main/projects/beat-braid)<br>Dec 27, 2026 · 9:58:23 AM EST | How do you tap three times with one hand while the other taps four? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/beat-braid/) |
 | [Atlas of Anti-Jewish Violence in Europe](https://github.com/genesisnagel/genesisnagel/tree/main/projects/pogrom-atlas)<br>Dec 26, 2026 · 7:45:00 PM EST | Explore 2,128 recorded attacks by place and year, with reported deaths where available. | [Explore the atlas](https://genesisnagel.github.io/genesisnagel/projects/pogrom-atlas/) |
 | [The Typo That Gets Through](https://github.com/genesisnagel/genesisnagel/tree/main/projects/typo-that-gets-through)<br>Dec 26, 2026 · 3:25:12 AM EST | Which typing mistakes does a check digit miss? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/typo-that-gets-through/) |
 | [Who Can Take It Back?](https://github.com/genesisnagel/genesisnagel/tree/main/projects/who-can-take-it-back)<br>Dec 25, 2026 · 11:46:16 PM EST | Can an AI agent retract what an earlier session said? | [Read and try it](https://genesisnagel.github.io/genesisnagel/projects/who-can-take-it-back/) |
