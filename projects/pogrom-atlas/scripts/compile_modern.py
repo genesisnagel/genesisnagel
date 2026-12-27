@@ -33,7 +33,7 @@ MOB = 'Local crowd'
 group(A, '1881-05', MOB, 'Listed among the places where Jewish homes or shops were attacked in 1881.', TIMES, '''
 E Zaporizhzhia<Alexandrovsk>|1881-05-13||||Some 300 of 400 Jewish families were left homeless.;H Ananiv|1881-05-09||||The houses of the Jews were destroyed.;
 P Balanivka<Balanovka>|1881-06;LT Balbieriškis<Balwierzyski>|1881-10-03||1|1|One Jew was killed and 20 were wounded. The synagogue was destroyed.;
-C Berezna|1881-05-28||||Riot. The list gives the date as approximate.;H Berezivka|1881-05-21||||The list reports deaths from exposure, assault and stoning, about 15 in all.;
+C Berezna|1881-05-28||||Riot. The list gives the date as approximate.;H Berezivka|1881-05-21||15|15|The list reports deaths from exposure, assault and stoning, about 15 in all.;
 H Beryslav|1881-05||2|2|Two Jews were killed, one of them burned.;K Berezan|1881-07-21;L Boryspil|1881-07-21|1881-07-24|||Some 30 houses were destroyed.;
 K Buhaivka|1881-05;C Borzna|1881-08-18|1881-08-19;C Brovary|1881-05-09;K Cherkasy|1881-05;E Chumaky|0;
 C Drimailivka@51.27,31.851|1881-08-27;C Divytsia|0;V Volochysk@49.536,26.207|1881-05-14|1881-05-15|||The narrative counts 30 houses destroyed. The list has the town under two spellings.;

@@ -39,7 +39,7 @@ footer{padding-top:18px;padding-bottom:40px;font-size:14px;color:var(--ink2)}
 <svg id="loss" role="img" aria-label="Deaths reported for individual outbreaks"></svg>
 <details><summary>Annual counts followed by individual death reports</summary><div id="values" tabindex="0"></div></details>
 </section></main>
-<footer><p>Borders are modern and only help with orientation. A dot marks the modern town. Several entries can share one dot; select it to see them all. Blank death figures mean the source gives none.</p>
+<footer><p>Borders are modern and only help with orientation. A dot marks the modern town. Several entries can share one dot; select it to see them all. Blank death fields mean no figure was entered here.</p>
 <p>By {{AUTHORS}}. Outlines from Natural Earth, public domain. Coordinates from <a href="https://www.geonames.org/">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The 1938 inventory was selected, grouped by place and adapted from <a href="https://de.wikipedia.org/w/index.php?oldid=264797922">German Wikipedia contributors</a> under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></footer><div id="tip"></div>
 <script>
 const D={{DATA}},S={{SRC}},W={{WAVES}},C={{COUNTRIES}},P={{PERIODS}},B={{BOX}},Y0={{YMIN}},Y1={{YMAX}};
@@ -60,7 +60,7 @@ function timelines(){
   const rows=shown.filter(d=>d[1]>=start), reports=rows.filter(d=>d[8]);
   const counts=new Map();
   rows.forEach(d=>counts.set(d[1],(counts.get(d[1])||0)+1));
-  $('coverage').textContent=reports.length+' of '+rows.length.toLocaleString('en')+' entries starting in this selection give a figure. Missing figures are unknown.';
+  $('coverage').textContent=reports.length+' of '+rows.length.toLocaleString('en')+' entries starting in this selection give a figure. A blank means no figure was entered in the atlas. Published estimates may exist.';
   for(const deaths of [false,true]){
     const svg=$(deaths?'loss':'annual'), width=svg.clientWidth;
     svg.replaceChildren();
@@ -105,7 +105,7 @@ shown=[];N.forEach(e=>{const d=e.d,ok=d[17]>=a&&d[1]<=b&&(w===''||d[15]==w)&&(!c
 if(!keepSel)close();$('count').textContent=shown.length.toLocaleString('en')+(shown.length==1?' entry':' entries');list();bars(a,b);timelines()}
 function list(){const l=$('list');l.replaceChildren(...shown.slice(0,300).map(d=>{const i=h('li');i.tabIndex=0;i.append(h('div',d[3]),h('div',d[2]+' · '+d[5],'meta'));i.onclick=()=>open_([d]);i.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();open_([d])}};return i}));if(shown.length>300)l.append(h('li','Showing the first 300. Narrow the years or search to see the rest.','meta'));if(!shown.length)l.append(h('li','No entries match. Widen the years or clear a filter.','meta'))}
 function open_(ds){sel=ds;$('detail').replaceChildren(...ds.map(d=>{const a=h('article');a.append(h('h3',d[3]+(d[4]?` (${d[4]})`:'')),h('div',d[2]+' · '+d[5],'meta'),h('p',d[10]));
-const f=(k,v)=>v&&a.append(h('div',k+': '+v,'meta'));f('Deaths',d[8]||'not given in the source');f('Attackers',d[9]);f('Wave',W[d[15]]);f('Certainty',d[11]+(d[12]?', disputed':''));f('Entry',d[0]);
+const f=(k,v)=>v&&a.append(h('div',k+': '+v,'meta'));f('Deaths',d[8]||'not entered in this atlas');f('Attackers',d[9]);f('Wave',W[d[15]]);f('Certainty',d[11]+(d[12]?', disputed':''));f('Entry',d[0]);
 [d[13],d[14]].forEach(i=>{if(i>=0){const x=h('a',S[i].replace(/^https?:\/\/(www\.)?/,''));x.href=S[i];x.target='_blank';x.rel='noopener';const m=h('div','Source: ','meta');m.append(x);a.append(m)}});return a}));$('list').hidden=true;$('back').hidden=false;$('side').scrollTop=0;view()}
 function close(){sel=null;$('detail').replaceChildren();$('list').hidden=false;$('back').hidden=true;view()}
 function bars(a,b){const g=$('bars'),w=g.clientWidth||800,H=120,first=Math.floor(Y0/25)*25,n=Math.ceil((Y1+1-first)/25),c=Array(n).fill(0);shown.forEach(d=>c[Math.floor((d[1]-first)/25)]++);const m=Math.max(1,...c),s=w/n;g.setAttribute('viewBox',`0 0 ${w} ${H}`);g.replaceChildren();

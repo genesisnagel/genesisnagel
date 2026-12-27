@@ -156,7 +156,7 @@ Speyer|1349-01-22||||Attacked on 22 January. Some burned themselves in their hou
 Überlingen|1349-02-11||||Dated to 11 February 1349.|high;Strasbourg:FR|1349-02-14|||2000|After the city council was overthrown, Jews were burned in their cemetery. The figure of 2,000 is traditional and probably too high.|high;
 Sulgen:CH|1349-02-19||||Dated to 19 February 1349.;Schaffhausen:CH|1349-02-22||||Dated to 22 February 1349.|high;Zürich:CH|1349-02||||Usually placed in February 1349. An old chronicle gives 21 September 1348.|medium;
 Meissen|1349-02||||Dated to February 1349.|high;Arnstadt|1349-02||||Dated to February or Lent 1349.;Ilmenau|1349-02||||Dated to February or Lent 1349.;Eisenach|1349-02||||Dated to February or Lent 1349.;Gotha|1349-02||||Dated to February or Lent 1349.;
-Worms|1349-03-01||||Many burned themselves in their houses. One account counts 400 dead.|high;Konstanz|1349-03-03||330|330|About 330 Jews were burned. A further killing is dated to September.|high;
+Worms|1349-03-01||400|400|Many burned themselves in their houses. One account puts the death toll at about 400.|high;Konstanz|1349-03-03||330|330|About 330 Jews were burned. A further killing is dated to September.|high;
 Baden:CH@47.473,8.308|1349-03-18||||Dated to 18 March 1349.;Rheinfelden:CH@47.554,7.794|1349-03-18||||Dated to 18 March 1349.;
 Nordhausen|1349-03||||Dated to March 1349.|high;Erfurt|1349-03-21||100|3000|Townspeople attacked the quarter. A chronicle says over 100 were killed. A later claim is 3,000.|high;Mühlhausen@51.209,10.457|1349-03-21||||Dated to 21 March 1349.|high;
 Würzburg|1349-04-20||||The community burned itself in its houses.|high;Radolfzell|1349-04-30||||Dated to 30 April 1349.;Wrocław<Breslau>:PL|1349-05-28||||Dated to 28 May 1349.|high;
@@ -293,7 +293,7 @@ def main(folder, out):
         seen.add(key)
         rid = 'A' + hashlib.sha1(f'{cc}|{name}|{start}|{g["wave"]}'.encode()).hexdigest()[:10]
         rows.append([rid, g['wave'], start, end, prec, name, hist, CC[cc], round(xy[0], 4), round(xy[1], 4), 'locality',
-                     f[3], f[4], g['who'], note, f[6] or g['cert'], f[7] or 'no', g['src'], g['src2']])
+                     f[3], f[4], g['who'], note, f[6] or g['cert'], f[7] or 'no', g['src'], 'https://www.bpb.de/themen/zeit-kulturgeschichte/juedischesleben/juedisches-leben-videos/342585/juedische-gemeinden-in-speyer-worms-mainz-und-frankfurt-a-m/' if rid == 'Aad58c45d69' else g['src2']])
     rows.sort(key=lambda r: (r[2], r[5]))
     with open(out, 'w', encoding='utf-8', newline='') as fh:
         w = csv.writer(fh); w.writerow(FIELDS); w.writerows(rows)

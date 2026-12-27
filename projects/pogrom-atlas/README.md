@@ -16,7 +16,7 @@ It matters because lists of pogroms usually name only the famous ones. Here Roth
 
 Select 1938 as both years. The first chart shows 893 entries, largely because a synagogue inventory records individual localities. Reset to see all years. A gap means this edition has no matching records.
 
-Only 129 of 2,128 entries supply death figures. The second chart preserves each report and its bounds. The two charts use start years and logarithmic vertical scales. A tenfold increase occupies one step. Expand the values below the graphs to read overlapping reports.
+The atlas records death figures for 136 of 2,128 entries. A blank means no figure was entered here. Published figures may exist. See the [review of missing figures](notes/death_figures.md). The second chart preserves each report and its bounds. The two charts use start years and logarithmic vertical scales. A tenfold increase occupies one step. Expand the values below the graphs to read overlapping reports.
 
 ## What is here
 

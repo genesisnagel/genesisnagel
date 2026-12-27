@@ -210,7 +210,7 @@ def booklet(path):
                     'More than a hundred places named in the sources could not be located safely. The notes at the back list them.', B),
           Paragraph('How to read an entry', H2),
           Paragraph('The number matches the interactive map. The date is given only as exactly as the source allows. A range such as “1348 to 1350” means the year within it is unknown. '
-                    'Deaths appear when the source gives a figure for that place. “Up to … claimed” marks a figure from a chronicle or later tradition. Do not add these figures together. '
+                    'A blank means no death figure was entered here. Other estimates may exist. “Up to … claimed” marks a figure from a chronicle or later tradition. Do not add these figures together. '
                     'Certainty is high, medium or low, and “disputed” means writers disagree about the event or about whether it belongs here. Numbers in square brackets point to the source list at the back.', B),
           Paragraph('Entries by 25-year period', H2), Draw(cw, 58 * mm, lambda c, w, h: timeline(c, 0, 14, w, h - 14, 6.4)), Spacer(1, 6),
           Paragraph('These are counts of entries, not of victims. The tallest bars stand where a source names towns one by one: the Black Death lists and the 1938 synagogue inventory.', B), PageBreak(),

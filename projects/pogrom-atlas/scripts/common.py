@@ -53,6 +53,8 @@ def deaths(r):
     f = lambda v: f'{int(v):,}'
     if not lo and not hi:
         return ''
+    if r['id'] in ('Aad58c45d69', 'S5c780dd743') and lo == hi:
+        return f'about {f(lo)}'
     if lo and hi:
         return f(lo) if lo == hi else f'{f(lo)} to {f(hi)}'
     return f'at least {f(lo)}' if lo else f'up to {f(hi)} claimed'
