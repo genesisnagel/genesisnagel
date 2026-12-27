@@ -29,6 +29,7 @@ Times below show when each project first reached the main branch, in New York ti
 
 | Plain-language guide | What you can try | Open |
 | --- | --- | --- |
+| [One Map, Three Stories](https://github.com/genesisnagel/genesisnagel/tree/main/projects/one-map-three-stories) | How bad can a district be made to look without changing its number? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/one-map-three-stories/) |
 | [Beat Braid](https://github.com/genesisnagel/genesisnagel/tree/main/projects/beat-braid)<br>Dec 27, 2026 · 9:58:23 AM EST | How do you tap three times with one hand while the other taps four? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/beat-braid/) |
 | [Atlas of Anti-Jewish Violence in Europe](https://github.com/genesisnagel/genesisnagel/tree/main/projects/pogrom-atlas)<br>Dec 26, 2026 · 7:45:00 PM EST | Explore 2,128 recorded attacks by place and year, with reported deaths where available. | [Explore the atlas](https://genesisnagel.github.io/genesisnagel/projects/pogrom-atlas/) |
 | [The Typo That Gets Through](https://github.com/genesisnagel/genesisnagel/tree/main/projects/typo-that-gets-through)<br>Dec 26, 2026 · 3:25:12 AM EST | Which typing mistakes does a check digit miss? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/typo-that-gets-through/) |
@@ -65,6 +66,10 @@ Times below show when each project first reached the main branch, in New York ti
 | [Project brief](https://github.com/genesisnagel/genesisnagel/blob/main/projects/project-brief/README.md)<br>Dec 22, 2026 · 9:39:38 PM EST | Does “one two two” count as two words or three? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/project-brief/) |
 
 The project notes below include the proofs, source material, limitations and tests. To check the scoring, scheduling, bridge and word-counting examples with Node.js 20 or later, run `node --test projects/examples.test.cjs` from the repository root.
+
+### [One Map, Three Stories](https://github.com/genesisnagel/genesisnagel/tree/main/projects/one-map-three-stories)
+
+A shaded map depends on where one color stops and the next begins. Arch Nagel shades the same invented town three ways, then lets you move the cuts to make most districts look best or worst. [Try it](https://genesisnagel.github.io/genesisnagel/projects/one-map-three-stories/).
 
 ### [The Typo That Gets Through](https://github.com/genesisnagel/genesisnagel/tree/main/projects/typo-that-gets-through)
 

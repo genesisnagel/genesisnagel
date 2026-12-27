@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Map, Three Stories</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f7f7f2;color:#17282d;font:17px/1.55 system-ui;max-width:980px;margin:auto;padding:4vw}
+nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;border-bottom:2px solid;padding-bottom:12px}
+a{color:inherit}
+h1{font:bold clamp(34px,7vw,62px)/1.04 Georgia,serif;margin:34px 0 14px;letter-spacing:-.03em}
+h2{font:bold 25px/1.2 Georgia,serif;margin:40px 0 8px}
+h3{font-size:17px;margin:0 0 2px}
+p{max-width:66ch}
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:26px;margin-top:18px}
+.how{font-size:14px;margin:0 0 10px}
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:#17282d;border:2px solid #17282d}
+.tile{border:0;border-radius:0;aspect-ratio:1;padding:5px 7px;font:600 18px/1.1 system-ui;text-align:left;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.tile small{font-size:12px;font-weight:500}
+button.tile{cursor:pointer}
+button.tile[aria-pressed=true]{outline:4px solid #d9480f;outline-offset:-4px}
+button.tile:focus-visible{outline:4px dashed #d9480f;outline-offset:-6px}
+.key{list-style:none;padding:0;margin:10px 0 0;font-size:14px}
+.key li{display:flex;gap:8px;align-items:center;padding:1px 0}
+.key i{width:20px;height:14px;border:1px solid #17282d;flex:none}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px;align-items:start}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.row button,select,input{font:inherit;color:inherit;background:white;border:2px solid #17282d;border-radius:6px;padding:9px 13px}
+.row button{cursor:pointer;font-weight:600}
+.row button[aria-pressed=true]{background:#17282d;color:white}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;align-items:end}
+label{font-weight:600}
+select,input{display:block;width:100%;margin-top:5px;font-weight:400}
+:is(.row button,select,input):focus-visible{outline:3px solid #d9480f;outline-offset:2px}
+#problem{color:#a3300a;font-weight:600;min-height:27px;margin:8px 0}
+#says{min-height:84px}
+</style>
+<nav><a href="../../">← All projects</a><a href="https://github.com/genesisnagel/genesisnagel/tree/main/projects/one-map-three-stories">Guide &amp; source ↗</a></nav>
+<h1>One Map, Three Stories</h1>
+<p>Here is a made-up town of sixteen districts, with the number of broken streetlights in each. All three maps use the same numbers. Only the cut points between shades differ.</p>
+<div id="maps" class="maps"></div>
+
+<h2>Now you draw the line</h2>
+<p>Pick a district and decide how it should look. You can’t change its number. You can only move the cut points, and every shade must be used.</p>
+<div class="pair">
+<div><div id="mine" class="map"></div><ul id="minekey" class="key"></ul></div>
+<div>
+<p id="picked" style="margin-top:0"></p>
+<div class="row"><button id="dark" type="button">Make it darkest</button><button id="light" type="button">Make it lightest</button></div>
+<p id="says" role="status"></p>
+</div>
+</div>
+
+<h2>Change the town</h2>
+<div class="controls">
+<label>Pattern<select id="preset"></select></label>
+<label>Shades<select id="shades"><option>3<option selected>4<option>5</select></label>
+</div>
+<p><label>Sixteen whole numbers from 0 to 999, in order from A to P<input id="numbers" autocomplete="off" spellcheck="false" aria-describedby="problem"></label></p>
+<p id="problem" role="status"></p>
+
+<h2>What to ask of a shaded map</h2>
+<p>Read the key before the colors. Ask why the cuts fall where they do, and whether a district sits just beside one. A darker shade does mean a higher number, but it doesn’t tell you how much higher.</p>
+<script src="shade.js"></script>
+<script>
+const el = id => document.getElementById(id);
+const make = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
+const names = 'ABCDEFGHIJKLMNOP';
+const ramp = ['#e6efe9', '#b5d3cf', '#78adb3', '#2c6f80', '#0c3646'];
+const pick = { 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 2, 3, 4] };
+const presets = {
+  'A few high numbers': [12, 38, 9, 21, 5, 61, 14, 30, 18, 94, 3, 24, 8, 15, 6, 11],
+  'Evenly spread': [35, 70, 10, 55, 25, 80, 45, 15, 60, 5, 75, 30, 50, 20, 65, 40],
+  'Two separate clusters': [12, 71, 9, 74, 11, 78, 14, 70, 8, 75, 13, 80, 10, 73, 15, 77]
+};
+const ways = [
+  ['Equal steps', 'Each shade covers the same range of numbers.', equalSteps],
+  ['Equal counts', 'Each shade gets the same number of districts, as far as ties allow.', equalCounts],
+  ['Natural groups', 'Each shade gathers numbers close to one another.', naturalGroups]
+];
+let values = presets['A few high numbers'], chosen = 0, end = 'dark';
+const shades = () => +el('shades').value;
+const paint = (tile, group) => { const c = pick[shades()][group]; tile.style.background = ramp[c]; tile.style.color = c > 2 ? 'white' : '#17282d'; };
+function fill(map, breaks, tag) {
+  map.replaceChildren(...values.map((v, i) => {
+    const g = groupOf(v, breaks), t = make(tag, undefined, 'tile');
+    t.append(make('small', names[i]), make('span', v)); paint(t, g);
+    if (tag === 'button') {
+      t.type = 'button'; t.setAttribute('aria-pressed', i === chosen);
+      t.setAttribute('aria-label', `District ${names[i]}, ${v}, shade ${g + 1} of ${shades()}`);
+      t.onclick = () => { chosen = i; draw(); el('mine').children[i].focus(); };
+    }
+    return t;
+  }));
+}
+function key(list, breaks) {
+  const low = Math.min(...values), high = Math.max(...values);
+  list.replaceChildren(...Array.from({ length: shades() }, (_, g) => {
+    const from = g ? breaks[g - 1] : low, to = g < breaks.length ? breaks[g] - 1 : high, n = values.filter(v => groupOf(v, breaks) === g).length;
+    const li = make('li'), box = make('i'); box.style.background = ramp[pick[shades()][g]];
+    li.append(box, `${from > to ? 'nothing' : from === to ? from : from + ' to ' + to} · ${n} ${n === 1 ? 'district' : 'districts'}`);
+    return li;
+  }));
+}
+function draw() {
+  const k = shades(), v = values[chosen], name = 'District ' + names[chosen];
+  el('maps').replaceChildren(...ways.map(([title, how, cut]) => {
+    const box = make('section'), map = make('div', undefined, 'map'), list = make('ul', undefined, 'key'), b = cut(values, k);
+    fill(map, b, 'div'); key(list, b); box.append(make('h3', title), make('p', how, 'how'), map, list); return box;
+  }));
+  const breaks = force(values, k, v, end), shown = breaks || naturalGroups(values, k);
+  fill(el('mine'), shown, 'button'); key(el('minekey'), shown);
+  el('picked').textContent = `You picked ${name}, with ${v} broken streetlights.`;
+  for (const id of ['dark', 'light']) el(id).setAttribute('aria-pressed', id === end);
+  const word = end === 'dark' ? 'darkest' : 'lightest', other = force(values, k, v, end === 'dark' ? 'light' : 'dark');
+  const beyond = distinct(values).filter(x => end === 'dark' ? x < v : x > v).length;
+  el('says').textContent = breaks
+    ? `Done. ${name} is now in the ${word} group, and every number is what it was. ` + (other ? `You could make it ${end === 'dark' ? 'lightest' : 'darkest'} just as honestly.` : `It can’t go to the other end, though. Try it.`)
+    : `That can’t be done. The other ${k - 1} shades each need a ${end === 'dark' ? 'lower' : 'higher'} number, and ${beyond ? 'only ' + beyond + (beyond === 1 ? ' is' : ' are') : 'none is'} available. The map shows natural groups instead.`;
+}
+function read() {
+  const parts = el('numbers').value.trim().split(/[\s,]+/), k = shades();
+  const problem = parts.length !== 16 || !parts.every(p => /^\d{1,3}$/.test(p)) ? 'Enter sixteen whole numbers from 0 to 999. The maps still show the last town that worked.'
+    : distinct(parts.map(Number)).length < k ? `Use at least ${k} different numbers, one for each shade. The maps still show the last town that worked.` : '';
+  el('problem').textContent = problem;
+  if (!problem) values = parts.map(Number);
+  return !problem;
+}
+function load(list) { el('numbers').value = list.join(', '); if (read()) draw(); }
+for (const name in presets) el('preset').append(make('option', name));
+el('preset').onchange = () => load(presets[el('preset').value]);
+let lastShades = 4;
+el('shades').onchange = () => { if (!read() && distinct(values).length < shades()) { el('shades').value = lastShades; } lastShades = shades(); draw(); };
+el('numbers').oninput = () => { if (read()) draw(); };
+el('dark').onclick = () => { end = 'dark'; draw(); };
+el('light').onclick = () => { end = 'light'; draw(); };
+load(values);
+</script>
+</html>
