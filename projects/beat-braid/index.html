@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang=en>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Beat Braid</title>
+<style>
+body{margin:6vh auto;padding:0 5%;max-width:850px;background:#111c2a;color:#f6f2ed;font:18px/1.5 system-ui}
+h1{font-size:clamp(40px,8vw,78px);letter-spacing:-.06em;margin:0}
+header{font: bold 13px monospace;letter-spacing:.16em;color:#9fb6cd}
+label,button{display:inline-block;margin:6px 8px 6px 0}
+button,select{background:#eff5fb;border:0;padding:10px;color:#142439;font:inherit;border-radius:8px}
+button{cursor:pointer}label:first-child{color:#61e4d0}label+label{color:#ffb576}
+#grid{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:12px 2px;margin:24px 0}
+i{background:#25364c;text-align:center;padding:8px 0;border-radius:4px;font:12px monospace}
+i.active{outline:2px solid white;background:#435976}
+b{display:block;height:12px;margin:6px 1px;background:#142439;border-radius:2px}
+.left{background:#61e4d0}.right{background:#ffb576}
+small{color:#bacbde}
+</style>
+<header>RHYTHM STUDY / 01</header>
+<h1>Beat Braid</h1>
+<p>Tap each hand evenly over the same loop. Read across each row, then down. Give every box equal time, even the empty ones.</p>
+<div><label>Left · top <select id=a></select></label>
+<label>Right · bottom <select id=b></select></label></div>
+<div id=grid aria-hidden=true></div>
+<p id=summary></p>
+<button id=prev>← Back</button><button id=next>Next tick →</button><button id=reset>Restart</button>
+<p id=cue aria-live=polite></p>
+<small>Silent practice grid · Nova Nagel</small>
+<script src="grid.js"></script>
+<script>
+const el = id => document.getElementById(id)
+let pos, ticks
+function step(delta){
+  pos=(pos+delta+ticks.length)%ticks.length
+  Array.from(el('grid').children).forEach((box,i)=>box.classList.toggle('active',i===pos))
+  const [l,r]=ticks[pos]
+  el('cue').textContent='Tick '+(pos+1)+' · '+(l&&r?'Both hands':l?'Left':r?'Right':'Rest')
+}
+function draw(){
+  ticks=braid(+el('a').value,+el('b').value)
+  const grid=el('grid')
+  grid.style.setProperty('--cols',Math.min(12,ticks.length))
+  grid.replaceChildren()
+  ticks.forEach(([l,r],i)=>{
+    const box=document.createElement('i')
+    box.textContent=i+1
+    for(const color of [l?'left':'',r?'right':'']){
+      const bar=document.createElement('b')
+      bar.className=color
+      box.append(bar)
+    }
+    grid.append(box)
+  })
+  el('summary').textContent=ticks.length+' ticks · Hands meet on '+ticks.flatMap(([l,r],i)=>l&&r?[i+1]:[]).join(', ')
+  pos=0
+  step(0)
+}
+for(const [id,start] of [['a',3],['b',4]]){
+  for(let i=1;i<=12;i++) el(id).add(new Option(i,i,false,i===start))
+  el(id).onchange=draw
+}
+el('next').onclick=()=>step(1)
+el('prev').onclick=()=>step(-1)
+el('reset').onclick=()=>step(-pos)
+draw()
+</script>
+</html>
