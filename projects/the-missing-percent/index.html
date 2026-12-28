@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Missing Percent</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f7f7f2;color:#17282d;font:17px/1.55 system-ui;max-width:980px;margin:auto;padding:4vw}
+nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;border-bottom:2px solid;padding-bottom:12px}
+a{color:inherit}
+h1{font:bold clamp(34px,7vw,62px)/1.04 Georgia,serif;margin:34px 0 14px;letter-spacing:-.03em}
+h2{font:bold 25px/1.2 Georgia,serif;margin:40px 0 8px}
+p{max-width:66ch}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;align-items:start;margin-top:18px}
+label{font-weight:600;display:block}
+select,textarea{display:block;width:100%;margin-top:5px;font:inherit;font-weight:400;color:inherit;background:white;border:2px solid #17282d;border-radius:6px;padding:9px 13px}
+textarea{min-height:190px;resize:vertical;font-variant-numeric:tabular-nums}
+:is(select,textarea):focus-visible{outline:3px solid #d9480f;outline-offset:2px}
+.hint{font-size:14px;font-weight:400;margin:4px 0 0}
+#problem{color:#a3300a;font-weight:600;min-height:27px;margin:8px 0}
+.wide{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid #b9c2bd;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{font-size:14px;border-bottom:2px solid #17282d;vertical-align:bottom;white-space:normal}
+tfoot td{font-weight:700;border-top:2px solid #17282d;border-bottom:0}
+td.moved{background:#ffe3d3;font-weight:700}
+td.wrong{color:#a3300a}
+#says p{margin:10px 0}
+.note{font-size:14px}
+</style>
+<nav><a href="../../">← All projects</a><a href="https://github.com/genesisnagel/genesisnagel/tree/main/projects/the-missing-percent">Guide &amp; source ↗</a></nav>
+<h1>The Missing Percent</h1>
+<p>Round each row of a table to a whole percentage and the column often adds up to 99 or 101. Nothing was miscounted. Type your own counts to see how far off the total gets, the smallest change that brings it back to 100, and whether rows with equal counts can still show equal figures.</p>
+
+<div class="controls">
+  <label>Your table
+    <textarea id="rows" spellcheck="false" aria-describedby="hint problem"></textarea>
+    <p class="hint" id="hint">One row per line: a name, then a whole number. Up to 40 rows.</p>
+  </label>
+  <div>
+    <label>Start from an example<select id="preset"></select></label>
+    <label style="margin-top:16px">Decimal places shown<select id="places"><option value="0">None, such as 33%</option><option value="1">One, such as 33.3%</option><option value="2">Two, such as 33.33%</option></select></label>
+  </div>
+</div>
+<p id="problem" role="status"></p>
+
+<h2 id="headline" aria-live="polite"></h2>
+<div class="wide"><table>
+  <thead><tr id="head"></tr></thead>
+  <tbody id="body"></tbody>
+  <tfoot><tr id="foot"></tr></tfoot>
+</table></div>
+<div id="says" aria-live="polite"></div>
+<p class="note">Shaded figures differ from ordinary rounding. Whatever you publish, say that the figures were adjusted to add up, or print the unadjusted ones with a line saying they may not total 100 because of rounding.</p>
+
+<script src="percent.js"></script>
+<script>
+const el = id => document.getElementById(id);
+const make = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
+const presets = {
+  'A survey of 300': 'Yes 137\nNo 98\nNot sure 65',
+  'Five answers from 200 people': 'Strongly agree 13\nAgree 39\nNeutral 61\nDisagree 67\nStrongly disagree 20',
+  'Three equal thirds': 'Red 1\nGreen 1\nBlue 1',
+  'Six equal sixths': 'Mon 5\nTue 5\nWed 5\nThu 5\nFri 5\nSat 5',
+  'Two small equal rows': 'Walk 1\nCycle 1\nBus 30\nCar 38',
+  'Already adds up': 'North 212\nSouth 187\nEast 96\nWest 58\nCentre 47'
+};
+let names = [], counts = [];
+function read() {
+  const lines = el('rows').value.split('\n').map(l => l.trim()).filter(Boolean), n = [], c = [];
+  let problem = '';
+  if (!lines.length) problem = 'Add at least one row.';
+  else if (lines.length > 40) problem = 'Use 40 rows or fewer.';
+  else for (const [i, line] of lines.entries()) {
+    const m = line.match(/^(.*?)[\s,;:]*(\d[\d,]*)$/);
+    const value = m ? Number(m[2].replace(/,/g, '')) : NaN;
+    if (!m || !Number.isSafeInteger(value) || value > 1e9) { problem = `Row ${i + 1} needs to end in a whole number, a billion at most.`; break; }
+    n.push(m[1] || 'Row ' + (i + 1)); c.push(value);
+  }
+  if (!problem && !c.some(Boolean)) problem = 'At least one count must be above zero.';
+  el('problem').textContent = problem ? problem + ' The table still shows the last one that worked.' : '';
+  if (!problem) { names = n; counts = c; }
+  return !problem;
+}
+const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
+function draw() {
+  const places = +el('places').value, pct = v => show(v, places) + '%', pts = v => show(v, places) + (v === 10 ** places ? ' point' : ' points'), step = pts(1);
+  const plain = rounded(counts, places), fix = repair(counts, places), even = fix.split.length ? evenRepair(counts, places) : null;
+  const total = counts.reduce((a, b) => a + b, 0), third = fix.split.length && even;
+  el('head').replaceChildren(...['Row', 'Count', 'Exact share', 'Rounded one by one', 'Closest table that adds up'].concat(third ? ['Equal rows kept equal'] : []).map(t => { const th = make('th', t); th.scope = 'col'; return th; }));
+  el('body').replaceChildren(...counts.map((c, i) => {
+    const tr = make('tr'), name = make('th', names[i]); name.scope = 'row';
+    tr.append(name, make('td', c.toLocaleString('en')), make('td', (c * 100 / total).toFixed(places + 2) + '%'), make('td', pct(plain.values[i])),
+      make('td', pct(fix.values[i]), fix.values[i] !== plain.values[i] ? 'moved' : ''));
+    if (third) tr.append(make('td', pct(even.values[i]), even.values[i] !== plain.values[i] ? 'moved' : ''));
+    return tr;
+  }));
+  const label = make('th', 'Total'); label.scope = 'row';
+  el('foot').replaceChildren(label, make('td', total.toLocaleString('en')), make('td', '100%'), make('td', pct(plain.sum), plain.off ? 'wrong' : ''), make('td', pct(fix.sum)), ...(third ? [make('td', pct(even.sum))] : []));
+  el('headline').textContent = plain.off ? `Rounded one by one, these add up to ${pct(plain.sum)}` : 'Rounded one by one, these add up to exactly 100%';
+  const says = [], w = worst(counts.length);
+  if (plain.off) {
+    says.push(`Every figure is correctly rounded, and the total is still ${pts(Math.abs(plain.off))} ${plain.off > 0 ? 'too high' : 'too low'}. With ${plural(counts.length, 'row')} it can be up to ${pts(w.over)} too high` + (w.under ? ` or ${pts(w.under)} too low.` : ' and never too low.'));
+    says.push(`To get back to 100%, ${plural(fix.changed.length, 'figure')} had to move by ${step}: ${fix.changed.map(i => names[i]).join(', ')}. No table that adds up is closer to the exact shares.`);
+  } else says.push(`Nothing to repair. With ${plural(counts.length, 'row')} the total could have been up to ${pts(w.over)} too high` + (w.under ? ` or ${pts(w.under)} too low` : '') + ', so this table was lucky. Try another example.');
+  if (fix.split.length) {
+    const [a, b] = fix.split[0];
+    says.push(`The repair shows ${names[a]} and ${names[b]} differently, although their counts are equal. ` + (even
+      ? 'That can be avoided. The last column keeps equal rows equal and still adds up, by moving a different row. It is ' + (even.error > fix.error + 1e-9 ? 'slightly further from the exact shares overall' : 'just as close to the exact shares overall') + ', and every figure is still within ' + step + ' of the truth.'
+      : `That can’t be avoided. No table adds up to 100%, shows equal rows equally and keeps every figure within ${step} of the truth. Here you have to choose between a total that looks wrong and rows that look unequal.`));
+  }
+  el('says').replaceChildren(...says.map(t => make('p', t)));
+}
+for (const name in presets) el('preset').append(make('option', name));
+const load = () => { el('rows').value = presets[el('preset').value]; if (read()) draw(); };
+el('preset').onchange = load;
+el('places').onchange = () => { read(); draw(); };
+el('rows').oninput = () => { if (read()) draw(); };
+load();
+</script>
+</html>
