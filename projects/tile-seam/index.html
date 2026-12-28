@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tile Seam</title>
+<style>
+body{max-width:42rem;margin:5vh auto;padding:0 5%;background:#fff9ed;color:#193c40;font:17px/1.5 system-ui}
+h1{font: bold 3rem Georgia;margin:0}
+label{display:inline-block;margin:0 1rem 1rem 0}
+input{display:block;width:6rem;padding:.4rem;font:inherit}
+section{background:white;padding:1rem;margin-bottom:1rem;border:1px solid #ccc}
+.row{height:54px;display:flex;margin:.6rem 0;background:#207375}
+i{min-width:0;box-shadow:inset -1px 0 #fff9ed}
+.cut{background:#bc512e}
+strong{display:block}
+</style>
+<main><h1>Tile Seam</h1>
+<p>How wide can you make the narrowest end? Enter whole widths in the same units. Rust marks cut pieces.</p>
+<label>Wall (1–500)<input type="number" id="wall" min="1" max="500" value="250"></label>
+<label>Tile (1–100)<input type="number" id="tile" min="1" max="100" value="60"></label>
+<div id="result" aria-live="polite"></div>
+<small>One straight row without grout. Each shortened piece counts as one cut. Joints, uneven walls and patterns can change the layout.</small></main>
+<script src="seam.js"></script>
+<script>
+const get=id=>document.getElementById(id)
+function panel(title,l){
+ const box=document.createElement('section'), row=document.createElement('div')
+ row.className='row'
+ for(const p of l.pieces){
+  const block=document.createElement('i')
+  block.style.flex=p.w+' 1 0px'
+  if(p.cut)block.className='cut'
+  row.append(block)
+ }
+ const heading=document.createElement('strong')
+ heading.textContent=title
+ box.append(heading,row,l.tiles===1?'One piece · width '+l.left:'Ends '+l.left+' and '+l.right+' · Tiles '+l.tiles+' · Cuts '+l.cuts)
+ return box
+}
+function render(){
+ const w=get('wall').valueAsNumber,t=get('tile').valueAsNumber,out=get('result')
+ if(!Number.isInteger(w)||!Number.isInteger(t)||w<1||w>500||t<1||t>100){
+  out.textContent='Enter whole widths within the ranges above.'
+  return
+ }
+ const {flush,best,gain}=TileSeam.compare(w,t)
+ const note=document.createElement('p')
+ note.textContent=gain?'Narrowest end gains '+gain+' units with the same number of tiles and one extra cut.':'Starting flush is already optimal.'
+ out.replaceChildren(panel('Start flush',flush),note)
+ if(gain)out.append(panel('Trim '+best.offset+' from the first tile',best))
+}
+document.addEventListener('input',render)
+render()
+</script></html>
