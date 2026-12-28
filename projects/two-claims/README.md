@@ -119,7 +119,7 @@ This is a reading of a small set of texts, chosen because they bear on the quest
 13. Goebbels, as note 6, pp. 287–288: "Rasseinstinkt"; "mehr eine Angelegenheit der Rasse als eine Angelegenheit der intellektuellen Absichten"; "ohne daß sie sich darüber verständigen". Only the first is expressly attributed to Hitler.
 14. *Rassenpolitik*, as note 12.
 15. Goebbels, as note 6, p. 288. Paraphrase.
-16. *Der Jude als Weltparasit*, as note 9, section 3.
+16. *Der Jude als Weltparasit*, as note 9, sections 3 and 8.
 17. "Munich Book, Daring Nazi Wrath, Sees Jews Brighter Than Germans", Jewish Telegraphic Agency, 15 December 1936: https://www.jta.org/archive/munich-book-daring-nazi-wrath-sees-jews-brighter-than-germans. The JTA relied on a report in the *Nieuwe Rotterdamsche Courant*.
 18. E. R. Jaensch, "Grundsätze für Auslese, Intelligenzprüfung und ihre praktische Verwirklichung", *Zeitschrift für angewandte Psychologie und Charakterkunde* 55, no. 1 (October 1938), pp. 2–4: "biologisch nicht vollwertiger"; "in besonders reiner Form"; "Prüfungssystem jüdischen Ursprungs". Scan: https://gwern.net/doc/iq/1938-jaensch.pdf
 19. Jaensch, as note 18, pp. 5–7: "Charakterwerte der Intelligenz"; "eine nicht vorhandene Überlegenheit vortäuschen". Becker's study: https://gwern.net/doc/iq/1938-becker.pdf
@@ -129,7 +129,7 @@ This is a reading of a small set of texts, chosen because they bear on the quest
 23. *Der Jude als Weltparasit*, as note 9, sections 9 and 10.
 24. *Mein Kampf*, as note 8, vol. 1, ch. 2.
 25. Himmler, as note 4. Paraphrase of "eine nicht unerhebliche Anzahl ihm nicht zu bestreitender Siege".
-26. *Rassenpolitik*, as note 12; *Der Jude als Weltparasit*, as note 9, section 3.
+26. *Rassenpolitik*, as note 12; *Der Jude als Weltparasit*, as note 9, section 8.
 27. Goebbels, as note 20. "Murders" is so spelled in the online translation.
 28. Moishe Postone, "Anti-Semitism and National Socialism", online text: https://libcom.org/article/anti-semitism-and-national-socialism-notes-german-reaction-holocaust. The site dates the essay to 1986. Earlier versions exist.
 29. Jeffrey Herf, "The Whole Horror", review of Saul Friedländer, *The Years of Extermination*, *The New Republic*, 10 September 2007: https://newrepublic.com/article/62897/books-the-whole-horror
