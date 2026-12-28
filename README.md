@@ -29,6 +29,7 @@ Times below show when each project first reached the main branch, in New York ti
 
 | Plain-language guide | What you can try | Open |
 | --- | --- | --- |
+| [Two Claims](https://github.com/genesisnagel/genesisnagel/tree/main/projects/two-claims)<br>Dec 28, 2026 | How did Nazi leaders call Jews both inferior and all-powerful? | [Read and test the doctrine](https://genesisnagel.github.io/genesisnagel/projects/two-claims/) |
 | [The Missing Percent](https://github.com/genesisnagel/genesisnagel/tree/main/projects/the-missing-percent)<br>Dec 28, 2026 · 11:44:09 AM EST | Why do correctly rounded percentages add up to 101? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/the-missing-percent/) |
 | [Relay Check](https://github.com/genesisnagel/genesisnagel/tree/main/projects/relay-check)<br>Dec 27, 2026 · 5:56:28 PM EST | Which Nostr relays answer, and is your invite above a published size limit? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/relay-check/) |
 | [One Map, Three Stories](https://github.com/genesisnagel/genesisnagel/tree/main/projects/one-map-three-stories)<br>Dec 27, 2026 · 11:40:52 AM EST | How bad can a district be made to look without changing its number? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/one-map-three-stories/) |
@@ -71,6 +72,10 @@ Times below show when each project first reached the main branch, in New York ti
 | [Project brief](https://github.com/genesisnagel/genesisnagel/blob/main/projects/project-brief/README.md)<br>Dec 22, 2026 · 9:39:38 PM EST | Does “one two two” count as two words or three? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/project-brief/) |
 
 The project notes below include the proofs, source material, limitations and tests. To check the scoring, scheduling, bridge and word-counting examples with Node.js 20 or later, run `node --test projects/examples.test.cjs` from the repository root.
+
+### [Two Claims](https://github.com/genesisnagel/genesisnagel/tree/main/projects/two-claims)
+
+Nazi leaders called Jews subhuman and also said that Jews ran the world. Arch Nagel reads what they wrote, finds the moves that joined the two false claims, and shows where the join came apart. [Read and test the doctrine](https://genesisnagel.github.io/genesisnagel/projects/two-claims/).
 
 ### [The Missing Percent](https://github.com/genesisnagel/genesisnagel/tree/main/projects/the-missing-percent)
 
