@@ -51,4 +51,10 @@ const plain = s=>s.replace(/&amp;/g,'&').replace(/[^\p{L}\p{N}]/gu,'')
 const fromPage = plain(main.replace(/<[^>]+>/g,''))
 const fromReadme = plain('The Last Word'+readme.split('\n---\n')[1].replace(/\]\(https?:[^)]+\)/g,']').replace(/https?:\/\//g,''))
 assert.equal(fromPage,fromReadme)
-console.log('17 passages and '+notes.length+' notes passed; page matches README')
+
+// The comparison of accusations: a header and seven groups, two cells each.
+const [,heading,rows] = main.match(/<table><thead>(.*?)<\/thead><tbody>(.*?)<\/tbody><\/table>/s)
+assert.equal(heading.split('<th>').length-1,2)
+assert.deepEqual(rows.trim().split('\n').map(r=>r.split('<td>').length-1),Array(7).fill(2))
+assert.match(rows.trim().split('\n')[6],/<td>Jews<\/td>/)
+console.log('17 passages and '+notes.length+' notes passed; table complete; page matches README')

@@ -1,12 +1,12 @@
 # The Last Word
 
-With Berlin about to fall, Hitler dictated a political testament that ended by demanding "merciless opposition" to the Jews. Why did this one hatred reach into almost everything the Nazi leadership did? This paper counts what the testament says, shows how central Jews are to it, and weighs the explanations historians have offered. Its accusations against Jews were false.
+With Berlin about to fall, Hitler ended his political testament by demanding "merciless opposition" to the Jews. The Nazis hated and murdered many peoples, and they committed genocide against Roma and Sinti too. Only Jews became the obsession through which they explained the world. This paper asks why. The accusations against Jews were false.
 
 [Download the paper](https://github.com/genesisnagel/genesisnagel/raw/main/projects/the-last-word/The-Last-Word.pdf) · [Read online and explore the testament](https://genesisnagel.github.io/genesisnagel/projects/the-last-word/)
 
 ---
 
-## Why the Nazi obsession with Jews reached into almost everything
+## Why only Jews became the Nazis' all-encompassing obsession
 
 Arch Nagel · 28 December 2026
 
@@ -14,133 +14,163 @@ Arch Nagel · 28 December 2026
 
 ### Abstract
 
-On 29 April 1945, the day before he killed himself, Hitler signed a political testament. Jews are central to it. It blames them for the war, gives a veiled account of their murder and ends by ordering his successors to go on opposing them. This paper asks why the obsession was so encompassing. My answer is that for Hitler and the core of his movement antisemitism was an explanation as well as a hatred. A single false cause was made to account for military defeat, revolution, capitalism, communism and war. An explanation of that kind has no natural edge, and failure does not refute it. It became all-encompassing in practice when its believers gained a state, and when many other people found that they could profit from it, serve it or live with it. Historians disagree about how much weight belongs to belief, to material gain and to the momentum of war. They also disagree about how far ordinary Germans shared the obsession. The evidence I read does not show that most did.
+Hitler and the Nazi leadership were obsessed with Jews. They hated others as well, and murdered them in enormous numbers. Roma and Sinti were victims of genocide. Yet Roma and Sinti never became an all-encompassing obsession for the men who ordered their deaths, and Jews did. Hitler's political testament, signed the day before he killed himself, blames Jews for the war and ends on them. It does not mention Roma at all. This paper asks what made the difference. My answer is that the Nazis treated Roma and Sinti as a problem and Jews as an explanation. Roma were called criminal, "asocial" and racially alien, which are accusations about a people. Jews were accused of secretly directing finance, communism, revolution, defeat and war, which is a theory of everything that happens. Older Christian and economic myths had already given Jews that imaginary power, and the shocks of 1918 gave it a use. I have found no such power ascribed to Roma. The difference lies in what the killers believed. It is not a difference in suffering, or in the worth of the dead.
 
-### 1. What the last testament says
+### 1. The last word
 
-Hitler's political testament was signed in the Berlin bunker and is marked 4:00. [1] Jews are central to it.
+Hitler's political testament was signed in the Berlin bunker on 29 April 1945 and is marked 4:00. [1] Jews are central to it. Sentences that name them make up about 15 percent of its 1,350 words, and paragraphs that name them about 37 percent. [2] Much of the rest is business: his decision to die, thanks to soldiers and workers, the expulsion of Göring and Himmler, a list of ministers.
 
-It is about 1,350 words long in the Nuremberg translation. Sentences that name Jews make up about 15 percent of it. If whole paragraphs are counted instead, the figure is about 37 percent. A German text gives nearly the same result, 14 and 35 percent. [2] Those figures measure space and not importance. Most of the rest is practical business: Hitler's decision to die, thanks to soldiers and workers, the expulsion of Göring and Himmler, and a list of ministers for a government that would hardly exist. Jews are the cause he gives for the catastrophe and the subject of his final order.
-
-The argument depends on them. The first part has to explain why Germany lies in ruins, and there Jews are named in four paragraphs running. The war, it says, was wanted "exclusively by those international statesmen who were either of Jewish descent or worked for Jewish interests". An offer over Poland failed partly because of "propaganda organized by international Jewry". Even Hitler's refusal to be captured is explained by fear of "a new spectacle organized by the Jews". [3]
-
-The practical business follows. Then, in the last sentence of the document, he returns to them:
+The argument depends on Jews. The first part has to explain why Germany lies in ruins, and there they are named in four paragraphs running. The war, it says, was wanted "exclusively by those international statesmen who were either of Jewish descent or worked for Jewish interests". An offer over Poland failed partly because of "propaganda organized by international Jewry". Even his refusal to be captured is explained by fear of "a new spectacle organized by the Jews". [3] Then, in the last sentence of the document, he returns to them:
 
 > "Above all I charge the leaders of the nation and those under them to scrupulous observance of the laws of race and to merciless opposition to the universal poisoner of all peoples, international Jewry." [4]
 
 "Above all" is Hitler's own ranking. He had lost the war, the army, the country and two of his closest deputies. This was what he asked his successors to keep.
 
-### 2. What is false in it
+The accusation was false. In November 1937 he had told his military chiefs and foreign minister that "Germany's problem could only be solved by means of force". [5] In 1939 the SS staged an attack on a German radio station to supply a pretext, and Germany invaded Poland. [6] There was no "international Jewry" of the kind he described, with a common government or plan that could have ordered a war.
 
-The claim about the war is false. In November 1937 Hitler told his military chiefs and foreign minister that "Germany's problem could only be solved by means of force". [5] In 1939 he was, in the words of the United States Holocaust Memorial Museum (USHMM), "determined not to be dissuaded from war by either threats or concessions". The SS staged an attack on a German radio station to supply a pretext, and Germany invaded Poland. [6]
+The testament also contains what I read as a veiled admission. This time, Hitler writes, "the real criminal" would have to atone for his guilt, "even if by more humane means". [7] The sentence before it says who is meant: "that race, Jewry". The Nazis and their allies and collaborators had killed six million Jewish men, women and children. [8] That was neither justice nor mercy.
 
-The testament also contains a veiled admission. Hitler writes that he had left no one in doubt that this time "the real criminal" would have to atone for his guilt, "even if by more humane means". [7] The sentence before it says who is meant: "that race, Jewry". I read this as a reference to the murder of the Jews, presented as justice and as mercy. It was neither. The Nazis and their allies and collaborators killed six million Jewish men, women and children. [8]
+No other people is blamed for the war. Roma and Sinti, whom the same government had also tried to destroy, are not named in the English translation or in the German text. Their absence is the question of this paper.
 
-There was no "international Jewry" of the kind he described. No common government or plan existed that could have ordered a war, and the people murdered were not a party to one.
+### 2. The others they hated
 
-### 3. An explanation, not only a hatred
+The question must not begin by making the other crimes small.
 
-A prejudice can stay in one corner of a life. This one did not, and four texts from different years help to show why.
+The Nazis and their allies and collaborators committed genocide against the Roma of Europe. At least 250,000 were killed, and the number may be as high as 500,000. Before the war, German authorities interned Romani families in camps and sterilized people by force. During it, units in the occupied Soviet Union shot at least 30,000. Roma deported from Austria to the Łódź ghetto were murdered in gas vans at Chełmno. About 23,000 Roma and Sinti were sent to Auschwitz, and about 21,000 died there. When the SS came to empty their compound in May 1944, the prisoners refused to come out and armed themselves with iron pipes and shovels. The SS withdrew. On 2 August it returned and killed between 4,200 and 4,300 people. [9]
 
-In September 1919, in a letter often presented as his first antisemitic writing, Hitler wrote that antisemitism should not rest on emotion. An "antisemitism based on reason" must have as its final aim "the irrevocable removal of the Jews in general". [9] The introduction to the translation judges that he then meant only segregation or expulsion, not systematic murder. What matters here is the form. He was offering a doctrine that claimed to reason, not a mood.
+This was racial persecution. The Nuremberg Laws were extended to Roma and to Black people. [10] In December 1938 Himmler decreed that "the proper method of attacking the Gypsy problem seems to be to treat it as a matter of race", and wrote of a "final solution of the Gypsy question". [11] ("Gypsy" is the persecutors' word and appears here only in quotation.) After the war, West German courts treated measures taken before 1943 as ordinary policing. A federal chancellor formally acknowledged the genocide only in 1982. [9]
 
-In February 1920 the party's programme excluded Jews from citizenship. In a point about religion, it also said that the party "combats the Jewish-materialistic spirit within and around us". [10] A spirit has no address. It can be found in a bank, a theatre, a court or oneself.
+Others were persecuted and murdered too: people with disabilities, Poles, Soviet prisoners of war, gay men, Jehovah's Witnesses, Black people. [12] So the regime did not lack hatreds, and it did not need an obsession in order to kill. That makes the difference harder to explain, and more worth explaining.
 
-In August 1936 Hitler wrote a confidential memorandum on the economy. Its practical subjects were raw materials, fuel and rearmament. It opens with world history, and says that Bolshevism aims solely at replacing humanity's leading strata "by world-wide Jewry". It goes on to ask for a law "making the whole of Jewry liable" for damage done to the economy by individuals. [11] Nothing about fuel supply required this.
+### 3. A problem and an explanation
 
-In January 1939 he told the Reichstag that if "international Finance-Jewry" brought about another world war, the result would be "the annihilation of the Jewish race in Europe". [12] Here finance and Bolshevism, which are opposites, have the same author. The testament of 1945 repeats the pattern and treats the prophecy as a fair warning.
+Consider what each group was accused of. The table gives the accusation, not the truth, and not a measure of what was done.
 
-Read together, these show something more specific than strong feeling. The Jew in these texts is not one enemy on a list. He is the reason there is a list. That is how a hatred becomes encompassing: every new subject can be connected to it, because the connection was never made by evidence.
+| Group | What the Nazis held against them |
+| --- | --- |
+| Roma and Sinti | "racially inferior and socially delinquent" |
+| People with disabilities | "biologically inferior", a hereditary threat |
+| Poles | "obstacles to their expansionist goals" and "subhumans" |
+| Gay men | "threats to the birth rate" |
+| Jehovah's Witnesses | refusing to serve the regime |
+| Black people | "racially inferior" |
+| Jews | a racial threat, and the hidden hand behind capitalism, communism, revolution and war |
 
-It also explains why catastrophe did not shake it. A leader who had promised victory and brought ruin might be expected to doubt his theory. But this theory said that a hidden enemy caused Germany's disasters, so a greater disaster looked like greater proof. I have described elsewhere how the doctrine was [protected from every fact](https://genesisnagel.github.io/genesisnagel/projects/two-claims/), and how it cast Jews as inferior and all-powerful at once. The testament shows that protection working at the end, on its author.
+The first six rows follow the United States Holocaust Memorial Museum (USHMM). [12] The last also draws on its account of Nazi racial ideology, in which Jews were a "priority enemy both within and outside Germany". [13]
 
-### 4. Why this explanation, and why then
+Every row but the last accuses a group of being something, or of standing in the way. The last accuses a group of *doing* nearly everything. The historian Saul Friedländer drew the same line. For Nazi leaders, he wrote, the Jew was "a lethal and active threat to all nations", and the emphasis was "mainly" on "active". Jeffrey Herf, reporting him, says that the other victims were seen as "inferior in various ways, and passive". Jews were "the only group that, since its appearance in history, relentlessly plotted and maneuvered to subdue all of humanity". [14]
 
-Hitler did not invent it. Nazi propaganda "drew on centuries of anti-Jewish prejudice", including images of Jews as criminals, dishonest businessmen and enemies of Christianity. [13] The material was there for use.
+*Mein Kampf* shows the gap in Hitler's own mind. The English translation I searched uses words for Jews about 500 times. It never mentions Gypsies. Nor does the German text, where *Zigeuner* does not appear once. [15] The book even raises wandering, the oldest stereotype about Roma, and uses it only to make a point about Jews: "The Jew has never been a nomad, but always a parasite". [16]
 
-He seems to have adopted it as a system later than he claimed. He traced his antisemitism to his youth in Vienna. The USHMM's account, noting his Jewish acquaintances and business associates there, concludes that he "did not adopt a comprehensive antisemitic ideology until after he had left Vienna". [14] It places the change in the setting of Munich after the First World War. Many Germans then blamed Jews for the defeat, the revolution of November 1918 and the spread of communism. *The Protocols of the Elders of Zion*, a forgery about a Jewish plot, appeared in German translation. [15]
+The machinery of persecution shows it too. The branch of the police "primarily responsible for enforcing anti-Romani policies and laws" was the Kripo, the criminal police. Its scientific adviser, Robert Ritter, "thought that Romani people were born criminals". [17] Himmler's decree worries about "Gypsy criminality". [11] This was a murderous fantasy, but it was a fantasy about crime, conduct and blood. It had a department. The fantasy about Jews had the whole state.
 
-That timing matters. Three shocks that were hard to understand arrived almost together, and one old scapegoat was offered for all of them. More followed. Christopher Browning lists "total war, defeat, revolution, hyperinflation, and the Great Depression" as the catastrophes that opened the way to power for ardent antisemites. [16] They did not make antisemitism inevitable. Many people lived through the same years without reaching for it. They made a single, simple explanation more attractive, and gave the people who already had one their chance.
+### 4. The leaders, one after another
 
-### 5. How a belief became a state
+This was not Hitler's private fixation. It ran through the leadership.
 
-A private obsession, however total, does not fill a country. This one had a government.
+**Hitler** held it from the beginning of his political life to the end. In 1919 he wrote that an "antisemitism based on reason" must aim at "the irrevocable removal of the Jews in general". [18] In 1936, in a memorandum about raw materials and rearmament, he warned that Bolshevism aimed to replace humanity's leading strata "by world-wide Jewry". [19] In January 1939 he told the Reichstag that if "international Finance-Jewry" brought about another world war, the result would be "the annihilation of the Jewish race in Europe". [20] In 1945 he ended on it.
 
-From 1933 to the outbreak of war, Jews in Germany were subjected to more than 400 decrees and regulations restricting "all aspects of their public and private lives". [17] The word *all* is the point. Once officials were expected to treat Jews as the problem, each office could find its own part of it. This is one reason the obsession looks so complete from outside: it was being worked on in many places at once.
+**Himmler** told SS officers at Posen on 4 October 1943 about "the extermination of the Jewish people". He used Jews to explain the last war and the present one. If they were still in Germany as "secret saboteurs, agitators and instigators", he said, "we would probably be at the same stage as 1916-17". He mocked Germans who wanted exceptions, because "each one has his decent Jew". [21]
 
-Many of those who took part did not need to share Hitler's whole theory. Jobs and apartments came open. Property was redistributed. The historian Götz Aly, as Browning summarises him, stresses that all too many people benefited directly. [18] Belief at the top and advantage lower down could push the same way.
+**Goebbels** wrote in November 1941 that the "historic responsibility of world Jewry for the outbreak and widening of this war" needed no more discussion. "All Jews by virtue of their birth and their race are part of an international conspiracy against National Socialist Germany." [22] He had long believed that *The Protocols of the Elders of Zion*, the supposed record of a Jewish plot, was a forgery. It made no difference. He believed, he wrote, "in the inner, but not the factual, truth of The Protocols". [23]
 
-War then removed limits. The clearest sign of priority comes late. Between 15 May and 9 July 1944, with Germany losing the war, about 437,000 Jews were deported from Hungary on 147 trains, about 420,000 of them to Auschwitz-Birkenau. German deportation experts and Hungarian gendarmes did this together. They stopped because Hungary's head of state, Miklós Horthy, ordered a halt. [19] I have not found a reliable figure for what those trains cost the German war effort, so I do not claim that they lost Germany anything. The deportations do show that approaching defeat did not make the Nazi regime let go.
+**Rosenberg**, the party's ideologist, built his doctrine on "the equation of Jews with Bolshevism and communist revolution". [24] **Streicher** published *Der Stürmer*, and the Nuremberg tribunal noted that he was known as "Jew-Baiter Number One". [25]
 
-### 6. Who was obsessed
+**Heydrich** named three eternal enemies: "the Jew, the Freemason, and the politically-oriented cleric". But the USHMM's study of him shows how the three became one. His invisible opponents were Jews and those who "thought like Jews", among them communists, liberals, Freemasons and hostile clergy. [26] At the Wannsee conference in January 1942 he presented a plan covering some 11 million Jews, including those of Britain and of neutral countries such as Switzerland, Ireland and Sweden. [27] It reached for people whom Germany did not rule. I have not found a comparable list for Roma.
 
-"The Nazis" covers very different people, and the word *obsession* does not fit them all.
+**Göring** was different in kind. The tribunal judged that his interest was "primarily economic". That did not make him marginal. He imposed the billion mark fine after the November 1938 pogrom, and in July 1941 he directed Himmler and Heydrich to bring about "a complete solution of the Jewish question". [28] Motives at the top varied. The object did not.
 
-**Hitler and the leaders around him.** Here it fits. Saul Friedländer, as Jeffrey Herf reports him, holds that the leadership saw its other victims as inferior and passive, and Jews alone as an active threat to all nations. [20] Even so, they did not speak of Jews on every occasion. The surviving record of the secret conference of November 1937 calls the aim of German policy "a question of space" and never mentions Jews. [21] Nor does Hitler's Reichstag speech of 1 September 1939, as printed in the British Blue Book. It blames Poland and the Versailles settlement. [22] Nor do the proclamations of 3 September to the German people and to the army in the west, though one refers to "plutocratic enemies". [23]
+### 5. Why Jews, and why not Roma
 
-I would not make too much of that silence. The same Reichstag had heard the threat against the Jews seven months earlier, so leaving them out was a choice for the occasion, not a change of mind. What the war speech left out, the testament made the whole cause.
+**The myths they inherited were different.** Europe despised both peoples. But Christian teaching had made Jews collectively guilty of the crucifixion, and medieval legend added servants of the Antichrist and the blood libel. In desperate times they became scapegoats for catastrophe. [29] Church bans on usury pushed some Jews into moneylending, a role that was needed and hated. [30] So Jews were imagined as powerful: allied with evil, in control of money. Roma were stereotyped "as beggars and thieves". [11] That is contempt for people thought to be beneath society. It is not fear of people thought to be running it.
 
-**Party and voters.** The party was antisemitic by its programme. Its appeal was wider than that. "To win votes, the Nazis often toned down their anti-Jewish rhetoric for particular audiences and campaigns", the USHMM notes. Antisemitism may not have won the party huge mass support, but it "didn't scare off large numbers of voters". [24] That is a grave finding, though a different one from obsession. Millions knew and were not deterred.
+**The modern conspiracy theory was about Jews.** The *Protocols*, first published in Russia in 1903, turned the old fear into a plan for ruling the world. A German edition appeared in 1919. Rosenberg introduced Hitler to it in the early 1920s. [23] I know of no equivalent forgery about Roma, and it is hard to see how one could have worked. A lie about secret rulers needed a people whom its readers already imagined near power.
 
-**Ordinary Germans.** Friedländer writes that most of the population held to a traditional antisemitism and acquiesced in segregation, but that "outside party ranks, there was no massive popular agitation to expel them from Germany or to unleash violence against them". [25] Ian Kershaw, who studied Bavaria, wrote that the road to Auschwitz was "built by hate, but paved with indifference". Otto Dov Kulka thought "passive complicity" a better term than indifference, and Michael Kater argued that Kershaw had underrated popular antisemitism. [26]
+**It arrived when Germans wanted a culprit.** Hitler, according to the USHMM, "did not adopt a comprehensive antisemitic ideology until after he had left Vienna". It took shape in the Germany of defeat and revolution, when many blamed Jews for both, and for the spread of communism. [31] Kurt Eisner, who led the new government in Munich after the revolution, was Jewish. [31] An antisemite could point at a real name and call it proof. Roma, few in number and kept at the margins, could be blamed for a theft. No one could plausibly blame them for losing a world war.
 
-The regime also worked to produce what it lacked. In surveys taken in 1996 and 2006, Germans who had grown up under Nazi rule were still markedly more antisemitic than those born before or after. [27] The authors attribute this to indoctrination. If the whole country had already shared the obsession, there would have been less for indoctrination to do.
+**It could join opposites.** Capitalism and communism are enemies. Nazi doctrine made Jews the authors of both. [13] That is absurd as a description, and very useful as an explanation, because nothing falls outside it. The party programme of 1920 even found a "Jewish-materialistic spirit within and around us". [32] A spirit can be anywhere. Here the obsession becomes all-encompassing: every other enemy can be understood through this one. Heydrich could count Soviet communists, German liberals, hostile clergy and the leaders of Britain and America among those who "thought like Jews". [26] I have found no one who said that they thought like Roma.
 
-### 7. Rival explanations
+**It could not be disproved.** A prejudice about crime makes claims that have limits. The theory about Jews said that a hidden enemy caused Germany's disasters, so a greater disaster looked like greater proof. I have described elsewhere how the doctrine was [protected from every fact](https://genesisnagel.github.io/genesisnagel/projects/two-claims/). That is why the ruin of 1945 did not shake it, and why the testament ends where it does.
 
-**Belief came first.** Friedländer calls Hitler's outlook "redemptive" antisemitism: the conviction that Germany could be saved only by removing the Jews. This best explains the testament, where no advantage was left to pursue. Its weakness, according to Adam Tooze, is that Friedländer says too little about everyone else. Tooze accepts that Hitler's antisemitism was "an omnipresent motivating force", and says few if any serious historians would disagree. But he thinks the murder of the Jews can be fully understood only within wider plans to conquer and resettle eastern Europe. He denies that this makes it a side effect, since "the life and death battle with world Jewry formed the epicentre" of the race struggle behind those plans. [28]
+One detail sums up the contrast. When Himmler ordered Roma deported to Auschwitz in December 1942, there were exceptions on paper for those of supposedly "pure" blood. The police had decided that these were harmless and that people of mixed descent were the danger. For Jews the reasoning ran the other way, and some people of mixed descent were exempt from deportation. [9] The exceptions for Roma saved few, since local authorities often ignored them. But a "pure" and harmless Roma was a thing the persecutors could imagine. A harmless Jew was not.
 
-**Interest came first.** Aly's earlier work treated ideology largely as cover for calculations about population, economics and plunder. His later work turns to envy of Jewish success, which race theory made respectable. This helps to explain why so many took part or looked away. It explains the top less well. Browning grants that resettlement policy and Jewish policy were closely tied from 1939 to 1941, but argues that the assault on Jews then gained "an autonomy and priority of its own". [29] Nor does envy of successful Jews in Germany obviously explain the murder of Polish Jews, whom the planners in Aly's earlier work saw as a "superfluous" population.
+### 6. What the obsession did
 
-**Another enemy came first.** Brendan Simms argues that Hitler's central preoccupation was Britain, the United States and "international high finance", and that his antisemitism grew out of his anti-capitalism. [30] The 1939 speech and the testament do put finance beside Jewry, which gives the argument some support. But by 1919 the two were already joined, in a letter that spoke of the Jew's "power of money", [9] and in the last sentence of the testament only one of them is left. Whatever the order of arrival, one had absorbed the other.
+From 1933 to the outbreak of war, Jews in Germany were subjected to more than 400 decrees and regulations restricting "all aspects of their public and private lives". [33] Every office could find its own part of the work, and many people who took part did not need to share the whole theory. Jobs and apartments came open, and property was redistributed. [34]
 
-These accounts conflict less than they seem to, because they answer different questions. Belief explains the direction and the refusal to stop. Interest and indifference explain the number of hands. War explains the opportunity and the scale. I give belief the first place, because it alone accounts for a man with nothing left to gain ending on this subject. That is a judgement about Hitler and those who thought like him. It would be a poor explanation of a clerk.
+It lasted when victory was gone. Between 15 May and 9 July 1944, about 437,000 Jews were deported from Hungary, about 420,000 of them to Auschwitz-Birkenau. German experts and Hungarian gendarmes did this together, and it stopped because Hungary's head of state ordered a halt. [35]
+
+The obsession belonged above all to the leadership and its followers. The party often toned down its antisemitism to win votes, though it "didn't scare off large numbers of voters". [36] Friedländer found that outside the party there was "no massive popular agitation" to expel Jews or attack them. [37] Most Germans did not need to be obsessed. It was enough that they did not object.
+
+### 7. Objections
+
+**The two genocides were alike.** This is the most serious objection. In 1997 the German president, Roman Herzog, said that the genocide of the Sinti and Roma was carried out "aus dem gleichen Motiv des Rassenwahns", from the same motive of racial mania, and with the same will to planned and final annihilation as that of the Jews. [38] The historian Michael Zimmermann wrote in 1987 that the two persecutions differed "nur graduell", only by degree. He found no programme fixed in advance for Roma in Hitler, Himmler or Heydrich, but insisted that the differences be recorded if this genocide was to be understood. [39]
+
+I accept that the motive was racial and that the killing converged. Both peoples were defined by blood, deported to the same camps and murdered as families. My claim is about something else: how much of the world the killers thought each people explained. Two crimes can share a method and a racial motive while only one of them is the centre of the criminals' picture of history.
+
+**Himmler cared about Roma.** He did. One study calls him "obsessed with the Roma", in contrast to Hitler, who it says was "uninterested" and mentioned them only twice as chancellor. [40] But Himmler's interest was in classification, in who was "pure". It had limits. After the deportations to Auschwitz, Zimmermann writes, he lost interest in the "Gypsy question". [39] I have found no such loss of interest in Jews once they had been deported. In October 1943 Himmler was still explaining the war by them, and in 1945 Hitler was still fighting them. Hitler may have played a larger part in the persecution of Roma than his silence suggests. Herzog said that he ordered the deportations himself. [41] If so, he did it without making Roma a theme.
+
+**They did not always talk about Jews.** The record of the secret conference of November 1937 never mentions them. [5] Nor does the Reichstag speech of 1 September 1939, as printed by the British government. [42] An obsession is not a word repeated in every paragraph. The same Reichstag had heard the threat against the Jews seven months earlier, and what the war speech left out, the testament made the whole cause.
+
+**Something else came first.** Adam Tooze sets the murder of the Jews within wider plans to conquer and resettle the east, yet says that "the life and death battle with world Jewry formed the epicentre" of the struggle behind them. [43] Götz Aly has stressed plunder and envy. Christopher Browning, reviewing him, replies that the assault on Jews gained "an autonomy and priority of its own". [34] Brendan Simms argues that Hitler's first enemy was Anglo-American capitalism. [44] Even then, he came to see Jews behind it. These accounts explain opportunity, helpers and scale. None gives another people the place that Jews held.
 
 ### 8. The answer
 
-Why was the obsession so nearly all-encompassing? Because its object was imaginary. A real opponent has limits: a place, a number, interests, things he did not do. The "international Jewry" of Nazi doctrine had none. It could stand behind finance and Bolshevism, a lost war and a new one. Real people, who had done none of this, were made to answer for it.
+Why did only Jews become the all-encompassing obsession? Because only Jews had been given an imaginary power large enough to explain everything.
 
-It encompassed Hitler's thinking because it explained his world to him. It encompassed the state because he and his followers controlled the state, and because others found reasons of their own to help. It did not encompass every speech, every follower or every German, and saying that it did would excuse people who acted without the excuse of belief.
+The Nazis despised Roma and Sinti, feared for German "blood" and set out to be rid of them. That was enough for genocide. It was not enough for a worldview. Nothing in the hatred of Roma told Hitler why Germany had lost a war, why there were bankers and communists, or why the world opposed him. The hatred of Jews claimed to tell him all of it. It came with centuries of legend, a forged plan and a national catastrophe in search of a culprit. Because its object was invented, it had no edges. Real people, who had done none of this, were murdered for it.
 
-The testament is the smallest and clearest case. When Hitler had to explain a catastrophe that he had caused, he turned to Jews at once, and he came back to them at the end. The obsession did for him at the end what it had done in 1919. It meant that someone else was to blame.
+This says nothing about whose suffering was greater. A child killed as a "problem" and a child killed as a "conspirator" were equally innocent, and equally killed. It does say something about the men who gave the orders. When Hitler had to explain a ruin he had made himself, with a day left to live, he had one answer. It was the answer he had started with.
 
 ### 9. Limits
 
-The word counts depend on the edition. The Nuremberg translation I used abbreviates the list of ministers and has lost some punctuation online, so the figures are approximate. Counting sentences also sets a floor, because "the real criminal" sentence means Jews without naming them. Including it raises 15 percent to about 20.
+This is an interpretation, and others have made related arguments. My claims that something is missing, such as a list or a forgery about Roma, mean that I did not find it, not that none exists. The word counts come from scripts run on online texts. The German *Mein Kampf* I searched is a scanned copy with errors, though four other copies agreed that *Zigeuner* is absent. The counts of the testament are approximate, because the translation abbreviates the list of ministers.
 
-A testament is written for posterity. It shows what Hitler wanted remembered, which may differ from what he privately thought. The record of the 1937 conference was written up five days later by one of those present, Friedrich Hossbach, and is not a verbatim transcript.
-
-I read much of the scholarship at second hand. Friedländer comes through three reviews and a quotation in one of them. Aly comes through Browning, Simms through a review, and Kershaw, Kulka and Kater through an encyclopedia article. Tooze and Browning I read in reviews they wrote. None of these short accounts can do justice to the books. The four texts in section 3 were chosen because they show the pattern, so they cannot show how often it occurred. The claim that the obsession worked as an explanation without limits is my interpretation. Others have made related arguments.
+Several historians are cited at second hand: Friedländer, Aly and Simms through reviews, and the statement about Hitler's two mentions of Roma through a student article that relies on Guenter Lewy. I have not used Lewy's view that the murder of Roma was not genocide, and I do not share it. The Zimmermann article is from 1987, and I have not surveyed the research published since. The leaders quoted in section 4 were chosen because they show the pattern. The section cannot measure how often each spoke of Jews.
 
 ### Notes
 
 1. Adolf Hitler, political testament, 29 April 1945, Nuremberg document 3569-PS, trans. in *Nazi Conspiracy and Aggression*, vol. VI, pp. 259–263: https://www.ibiblio.org/pha/policy/1945/450429a.html
-2. My count, made by script. A sentence or paragraph is counted if it names Jews or Jewry in any form. German text: https://www.ns-archiv.de/personen/hitler/testament/politisches-testament.php. The two versions divide paragraphs differently.
+2. My count, made by script. A sentence or paragraph is counted if it names Jews or Jewry in any form. A German text gives 14 and 35 percent: https://www.ns-archiv.de/personen/hitler/testament/politisches-testament.php
 3. Political testament, as note 1, part one.
 4. Political testament, as note 1, part two. The German begins "Vor allem" and ends "den Weltvergifter aller Völker, das internationale Judentum".
 5. Hossbach Memorandum, 10 November 1937, recording a conference of 5 November, trans. in the Avalon Project: https://avalon.law.yale.edu/imt/hossbach.asp
 6. USHMM, "Invasion of Poland, Fall 1939": https://encyclopedia.ushmm.org/content/en/article/invasion-of-poland-fall-1939
 7. Political testament, as note 1, part one. German, as note 2: "wenn auch durch humanere Mittel".
 8. USHMM, "How Many People did the Nazis Murder?": https://encyclopedia.ushmm.org/content/en/article/documenting-numbers-of-victims-of-the-holocaust-and-nazi-persecution
-9. Hitler to Adolf Gemlich, 16 September 1919, trans. Richard S. Levy, in Jewish Virtual Library: https://www.jewishvirtuallibrary.org/adolf-hitler-s-first-anti-semitic-writing
-10. Programme of the National Socialist German Workers' Party, points 4 and 24, Nuremberg document 1708-PS: https://avalon.law.yale.edu/imt/1708-ps.asp
-11. Hitler, confidential memorandum on autarky, August 1936, trans. in German History in Documents and Images: https://germanhistorydocs.org/en/nazi-germany-1933-1945/hitler-s-confidential-memo-on-autarky-august-1936
-12. USHMM, "Hitler's Reichstag Speech", 30 January 1939: https://encyclopedia.ushmm.org/content/en/timeline-event/holocaust/1939-1941/hitler-speech-to-german-parliament
-13. USHMM, "Selling Nazism in a Democracy": https://www.ushmm.org/information/exhibitions/online-exhibitions/propaganda/selling-nazism-in-a-democracy
-14. USHMM, "Adolf Hitler: Early Years, 1889–1921": https://encyclopedia.ushmm.org/content/en/article/adolf-hitler-early-years-1889-1921
-15. As note 14.
-16. Christopher R. Browning, "How Envy of Jews Lay Behind It", review of Götz Aly, *Why the Germans? Why the Jews?*, *The New York Review of Books*, 8 January 2015: https://www.nybooks.com/articles/2015/01/08/how-envy-jews-lay-behind-it/
-17. USHMM, "Antisemitic Legislation 1933–1939": https://encyclopedia.ushmm.org/content/en/article/antisemitic-legislation-1933-1939
-18. Browning, as note 16. Paraphrase.
-19. USHMM, "The Holocaust in Hungary": https://encyclopedia.ushmm.org/content/en/article/the-holocaust-in-hungary
-20. Jeffrey Herf, "The Whole Horror", review of Saul Friedländer, *The Years of Extermination*, *The New Republic*, 10 September 2007: https://newrepublic.com/article/62897/books-the-whole-horror. Paraphrase.
-21. Hossbach Memorandum, as note 5. Searched by script for any form of "Jew".
-22. Hitler, speech to the Reichstag, 1 September 1939, British War Blue Book, no. 106: https://avalon.law.yale.edu/wwii/blbk106.asp. Searched as note 21.
-23. Hitler, proclamations of 3 September 1939, British War Blue Book, no. 121: https://avalon.law.yale.edu/wwii/blbk121.asp. Searched as note 21.
-24. USHMM, as note 13.
-25. Friedländer, *Nazi Germany and the Jews*, vol. 1, quoted in Molly Magid Hoagland, "Persecution, Day by Day": https://www.washingtonexaminer.com/magazine/186445/persecution-day-by-day/
-26. All three as reported in "Ian Kershaw", Wikipedia: https://en.wikipedia.org/wiki/Ian_Kershaw
-27. Nico Voigtländer and Hans-Joachim Voth, "Nazi indoctrination and anti-Semitic beliefs in Germany", *Proceedings of the National Academy of Sciences* 112, no. 26 (2015): https://pmc.ncbi.nlm.nih.gov/articles/PMC4491745/
-28. Adam Tooze, review of Friedländer, *The Years of Extermination*, *The Telegraph*, excerpted by History News Network, 11 October 2007: https://www.historynewsnetwork.org/article/saul-friedlander-praised-for-his-history-of-the-ho
-29. Browning, as note 16, for this account of Aly's work and for the criticism.
-30. Brendan Simms, *Hitler: Only the World Was Enough*, as reviewed by Marcus Colla, "Hitler's Anglo-Saxon Envy", *The Interpreter*, Lowy Institute, 13 September 2019: https://www.lowyinstitute.org/the-interpreter/book-review-hitler-s-anglo-saxon-envy
+9. USHMM, "Genocide of European Roma (Gypsies), 1939–1945": https://encyclopedia.ushmm.org/content/en/article/genocide-of-european-roma-gypsies-1939-1945
+10. USHMM, "The Nuremberg Race Laws": https://encyclopedia.ushmm.org/content/en/article/the-nuremberg-race-laws
+11. Heinrich Himmler, decree of 8 December 1938, trans. with an introduction in German History in Documents and Images: https://germanhistorydocs.org/en/nazi-germany-1933-1945/ghdi:document-5197. "As beggars and thieves" is from the introduction.
+12. USHMM, "What Groups of People did the Nazis Target?": https://encyclopedia.ushmm.org/content/en/article/what-groups-of-people-did-the-nazis-target
+13. USHMM, "Victims of the Nazi Era: Nazi Racial Ideology": https://encyclopedia.ushmm.org/content/en/article/victims-of-the-nazi-era-nazi-racial-ideology
+14. Jeffrey Herf, "The Whole Horror", review of Saul Friedländer, *The Years of Extermination*, *The New Republic*, 10 September 2007: https://newrepublic.com/article/62897/books-the-whole-horror
+15. Searched by script. English: trans. James Murphy, https://gutenberg.net.au/ebooks02/0200601.txt. German: archive.org, item "mein-kampf-original-german", scanned text.
+16. *Mein Kampf*, trans. Murphy, as note 15, vol. I, chapter XI.
+17. USHMM, "Robert Ritter": https://encyclopedia.ushmm.org/content/en/article/robert-ritter
+18. Hitler to Adolf Gemlich, 16 September 1919, trans. Richard S. Levy, in Jewish Virtual Library: https://www.jewishvirtuallibrary.org/adolf-hitler-s-first-anti-semitic-writing. The introduction judges that he then meant segregation or expulsion, not murder.
+19. Hitler, confidential memorandum on autarky, August 1936, trans. in German History in Documents and Images: https://germanhistorydocs.org/en/nazi-germany-1933-1945/hitler-s-confidential-memo-on-autarky-august-1936
+20. USHMM, "Hitler's Reichstag Speech", 30 January 1939: https://encyclopedia.ushmm.org/content/en/timeline-event/holocaust/1939-1941/hitler-speech-to-german-parliament
+21. Himmler, speech at Posen, 4 October 1943, transcript and translation: https://phdn.org/archives/holocaust-history.org/himmler-poznan/speech-text.shtml. The page is headed 6 October, but its text gives the date as 4 October.
+22. Joseph Goebbels, "Die Juden sind schuld!", 16 November 1941, trans. in German Propaganda Archive: https://research.calvin.edu/german-propaganda-archive/goeb1.htm
+23. USHMM, "Protocols of the Elders of Zion": https://encyclopedia.ushmm.org/content/en/article/protocols-of-the-elders-of-zion
+24. USHMM, "Alfred Rosenberg: Biography": https://encyclopedia.ushmm.org/content/en/article/alfred-rosenberg-biography
+25. International Military Tribunal, judgment on Streicher: https://avalon.law.yale.edu/imt/judstrei.asp
+26. USHMM, "Reinhard Heydrich: In Depth": https://encyclopedia.ushmm.org/content/en/article/reinhard-heydrich-in-depth
+27. USHMM, "Wannsee Conference and the 'Final Solution'": https://encyclopedia.ushmm.org/content/en/article/wannsee-conference-and-the-final-solution
+28. International Military Tribunal, judgment on Göring: https://avalon.law.yale.edu/imt/judgoeri.asp
+29. USHMM, "Antisemitism in History: From the Early Church to 1400": https://encyclopedia.ushmm.org/content/en/article/antisemitism-in-history-from-the-early-church-to-1400
+30. USHMM, "Antisemitism in History: The Early Modern Era, 1300–1800": https://encyclopedia.ushmm.org/content/en/article/antisemitism-in-history-the-early-modern-era-1300-1800
+31. USHMM, "Adolf Hitler: Early Years, 1889–1921": https://encyclopedia.ushmm.org/content/en/article/adolf-hitler-early-years-1889-1921
+32. Programme of the National Socialist German Workers' Party, point 24, Nuremberg document 1708-PS: https://avalon.law.yale.edu/imt/1708-ps.asp
+33. USHMM, "Antisemitic Legislation 1933–1939": https://encyclopedia.ushmm.org/content/en/article/antisemitic-legislation-1933-1939
+34. Christopher R. Browning, "How Envy of Jews Lay Behind It", review of Götz Aly, *Why the Germans? Why the Jews?*, *The New York Review of Books*, 8 January 2015: https://www.nybooks.com/articles/2015/01/08/how-envy-jews-lay-behind-it/
+35. USHMM, "The Holocaust in Hungary": https://encyclopedia.ushmm.org/content/en/article/the-holocaust-in-hungary
+36. USHMM, "Selling Nazism in a Democracy": https://www.ushmm.org/information/exhibitions/online-exhibitions/propaganda/selling-nazism-in-a-democracy
+37. Friedländer, *Nazi Germany and the Jews*, vol. 1, quoted in Molly Magid Hoagland, "Persecution, Day by Day": https://www.washingtonexaminer.com/magazine/186445/persecution-day-by-day/
+38. Roman Herzog, 16 March 1997, quoted by Romani Rose, Zentralrat Deutscher Sinti und Roma, press release, 27 January 2014: https://zentralrat.sintiundroma.de/wp-content/uploads/presse/304.pdf
+39. Michael Zimmermann, "Die nationalsozialistische Vernichtungspolitik gegen Sinti und Roma", *Aus Politik und Zeitgeschichte* 16–17/1987: https://www.bpb.de/shop/zeitschriften/apuz/archiv/534085/die-nationalsozialistische-vernichtungspolitik-gegen-sinti-und-roma/
+40. Katherine Price, "Contradictions in the Treatment of Roma and Sinti During the Holocaust", University of Kansas *Undergraduate Research Journal for the Humanities* 4, no. 1 (2020), pp. 13–20: https://journals.ku.edu/urjh/article/view/13365
+41. European Roma Rights Centre, report of Herzog's speech: https://www.errc.org/cikk.php?cikk=1761
+42. Hitler, speech to the Reichstag, 1 September 1939, British War Blue Book, no. 106: https://avalon.law.yale.edu/wwii/blbk106.asp. Searched by script for any form of "Jew".
+43. Adam Tooze, review of Friedländer, *The Years of Extermination*, *The Telegraph*, excerpted by History News Network, 11 October 2007: https://www.historynewsnetwork.org/article/saul-friedlander-praised-for-his-history-of-the-ho
+44. Brendan Simms, *Hitler: Only the World Was Enough*, as reviewed by Marcus Colla, "Hitler's Anglo-Saxon Envy", *The Interpreter*, Lowy Institute, 13 September 2019: https://www.lowyinstitute.org/the-interpreter/book-review-hitler-s-anglo-saxon-envy
