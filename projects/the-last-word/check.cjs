@@ -4,7 +4,7 @@ const path = require('node:path')
 const page = fs.readFileSync(process.argv[2] || path.join(__dirname,'index.html'),'utf8')
 const readme = fs.readFileSync(path.join(__dirname,'README.md'),'utf8')
 
-// The testament map: the private will, then seventeen paragraphs, each opening and closing.
+// The testament map: seventeen paragraphs, each opening and closing.
 const element = (textContent='',dataset={}) => ({textContent, dataset, style:{}, setAttribute(k,v){this[k]=String(v)}, addEventListener(e,f){assert.equal(e,'click'); this.click=f}})
 const items = [...page.matchAll(/<li data-w="(\d+)" data-s="(\d+)">(.*?)<\/li>/g)].map(([,w,s,text])=>{
   const parts = {button:element(), div:element(text.split('<div')[1]), '.j':text.includes('class=j')?element():null, '.n':element(w)}
@@ -15,7 +15,7 @@ const output = element()
 require('node:vm').runInNewContext(page.split('<script>')[1].split('</script>')[0], {document:{
   querySelectorAll:s=>s==='li'?items:modes, querySelector:()=>output
 }})
-assert.equal(items.length,18)
+assert.equal(items.length,17)
 for(const {parts} of items){
   assert.equal(parts.div.hidden,true)
   parts.button.click()
@@ -27,8 +27,7 @@ for(const {parts} of items){
 
 // The counts match the paper, and every accusation is answered and sourced.
 const sum = (list,key)=>list.reduce((n,i)=>n+Number(i.dataset[key]),0)
-const testament = items.slice(1), naming = testament.filter(i=>i.dataset.s!=='0')
-assert.deepEqual(items[0].dataset,{w:'310',s:'0'})
+const testament = items, naming = testament.filter(i=>i.dataset.s!=='0')
 assert.equal(sum(testament,'w'),1349)
 assert.equal(sum(naming,'w'),493)
 assert.equal(sum(naming,'s'),203)
@@ -52,4 +51,4 @@ const plain = s=>s.replace(/&amp;/g,'&').replace(/[^\p{L}\p{N}]/gu,'')
 const fromPage = plain(main.replace(/<[^>]+>/g,''))
 const fromReadme = plain('The Last Word'+readme.split('\n---\n')[1].replace(/\]\(https?:[^)]+\)/g,']').replace(/https?:\/\//g,''))
 assert.equal(fromPage,fromReadme)
-console.log('18 passages and '+notes.length+' notes passed; page matches README')
+console.log('17 passages and '+notes.length+' notes passed; page matches README')

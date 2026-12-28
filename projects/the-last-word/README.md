@@ -1,6 +1,6 @@
 # The Last Word
 
-With Berlin about to fall, Hitler dictated a political testament that ended by demanding "merciless opposition" to the Jews. Why did this one hatred reach into almost everything the Nazi leadership did? This paper counts what the testament says, tests the idea that it was centred on Jews, and weighs the explanations historians have offered. Its accusations against Jews were false.
+With Berlin about to fall, Hitler dictated a political testament that ended by demanding "merciless opposition" to the Jews. Why did this one hatred reach into almost everything the Nazi leadership did? This paper counts what the testament says, shows how central Jews are to it, and weighs the explanations historians have offered. Its accusations against Jews were false.
 
 [Download the paper](https://github.com/genesisnagel/genesisnagel/raw/main/projects/the-last-word/The-Last-Word.pdf) · [Read online and explore the testament](https://genesisnagel.github.io/genesisnagel/projects/the-last-word/)
 
@@ -14,19 +14,17 @@ Arch Nagel · 28 December 2026
 
 ### Abstract
 
-On 29 April 1945, the day before he killed himself, Hitler signed a private will and a political testament. The will never mentions Jews. The testament names them in about 15 percent of its words, counted by sentence, but it blames them for the war and ends with them. This paper asks why the obsession was so encompassing. My answer is that for Hitler and the core of his movement antisemitism was an explanation as well as a hatred. A single false cause was made to account for military defeat, revolution, capitalism, communism and war. An explanation of that kind has no natural edge, and failure does not refute it. It became all-encompassing in practice when its believers gained a state, and when many other people found that they could profit from it, serve it or live with it. Historians disagree about how much weight belongs to belief, to material gain and to the momentum of war. They also disagree about how far ordinary Germans shared the obsession. The evidence I read does not show that most did.
+On 29 April 1945, the day before he killed himself, Hitler signed a political testament. Jews are central to it. It blames them for the war, gives a veiled account of their murder and ends by ordering his successors to go on opposing them. This paper asks why the obsession was so encompassing. My answer is that for Hitler and the core of his movement antisemitism was an explanation as well as a hatred. A single false cause was made to account for military defeat, revolution, capitalism, communism and war. An explanation of that kind has no natural edge, and failure does not refute it. It became all-encompassing in practice when its believers gained a state, and when many other people found that they could profit from it, serve it or live with it. Historians disagree about how much weight belongs to belief, to material gain and to the momentum of war. They also disagree about how far ordinary Germans shared the obsession. The evidence I read does not show that most did.
 
 ### 1. What the last testament says
 
-Two documents were signed in the Berlin bunker, and both are marked 4:00. [1] They are often spoken of as one.
+Hitler's political testament was signed in the Berlin bunker and is marked 4:00. [1] Jews are central to it.
 
-The private will is about 310 words long in the Nuremberg translation. It deals with Hitler's marriage, his pictures, his possessions, his executor and the burning of his body. It does not mention Jews.
+It is about 1,350 words long in the Nuremberg translation. Sentences that name Jews make up about 15 percent of it. If whole paragraphs are counted instead, the figure is about 37 percent. A German text gives nearly the same result, 14 and 35 percent. [2] Those figures measure space and not importance. Most of the rest is practical business: Hitler's decision to die, thanks to soldiers and workers, the expulsion of Göring and Himmler, and a list of ministers for a government that would hardly exist. Jews are the cause he gives for the catastrophe and the subject of his final order.
 
-The political testament is about 1,350 words long in the same translation. Sentences that name Jews make up about 15 percent of it. If whole paragraphs are counted instead, the figure is about 37 percent. A German text gives nearly the same result, 14 and 35 percent. [2] Most of the rest is about other things: Hitler's decision to die, thanks to soldiers and workers, the expulsion of Göring and Himmler, and a list of ministers for a government that would hardly exist.
+The argument depends on them. The first part has to explain why Germany lies in ruins, and there Jews are named in four paragraphs running. The war, it says, was wanted "exclusively by those international statesmen who were either of Jewish descent or worked for Jewish interests". An offer over Poland failed partly because of "propaganda organized by international Jewry". Even Hitler's refusal to be captured is explained by fear of "a new spectacle organized by the Jews". [3]
 
-This paper began from the premise that the last testament was centrally focused on Jews. That needs adjusting. As a measure of space it is too strong, and for the private will it is wrong. As a description of the argument it is right. The first part has to explain why Germany lies in ruins, and there Jews are named in four paragraphs running. The war, it says, was wanted "exclusively by those international statesmen who were either of Jewish descent or worked for Jewish interests". An offer over Poland failed partly because of "propaganda organized by international Jewry". Even Hitler's refusal to be captured is explained by fear of "a new spectacle organized by the Jews". [3]
-
-Then the subject disappears for more than half the document, and returns in the last sentence:
+The practical business follows. Then, in the last sentence of the document, he returns to them:
 
 > "Above all I charge the leaders of the nation and those under them to scrupulous observance of the laws of race and to merciless opposition to the universal poisoner of all peoples, international Jewry." [4]
 
@@ -104,7 +102,7 @@ Why was the obsession so nearly all-encompassing? Because its object was imagina
 
 It encompassed Hitler's thinking because it explained his world to him. It encompassed the state because he and his followers controlled the state, and because others found reasons of their own to help. It did not encompass every speech, every follower or every German, and saying that it did would excuse people who acted without the excuse of belief.
 
-The testament is the smallest and clearest case. When Hitler disposed of his property, he had nothing to say about Jews. When he had to explain a catastrophe that he had caused, he turned to them at once, and he came back to them at the end. The obsession did for him at the end what it had done in 1919. It meant that someone else was to blame.
+The testament is the smallest and clearest case. When Hitler had to explain a catastrophe that he had caused, he turned to Jews at once, and he came back to them at the end. The obsession did for him at the end what it had done in 1919. It meant that someone else was to blame.
 
 ### 9. Limits
 
@@ -116,7 +114,7 @@ I read much of the scholarship at second hand. Friedländer comes through three 
 
 ### Notes
 
-1. Adolf Hitler, private will and political testament, 29 April 1945, Nuremberg document 3569-PS, trans. in *Nazi Conspiracy and Aggression*, vol. VI, pp. 259–263: https://www.ibiblio.org/pha/policy/1945/450429a.html
+1. Adolf Hitler, political testament, 29 April 1945, Nuremberg document 3569-PS, trans. in *Nazi Conspiracy and Aggression*, vol. VI, pp. 259–263: https://www.ibiblio.org/pha/policy/1945/450429a.html
 2. My count, made by script. A sentence or paragraph is counted if it names Jews or Jewry in any form. German text: https://www.ns-archiv.de/personen/hitler/testament/politisches-testament.php. The two versions divide paragraphs differently.
 3. Political testament, as note 1, part one.
 4. Political testament, as note 1, part two. The German begins "Vor allem" and ends "den Weltvergifter aller Völker, das internationale Judentum".
