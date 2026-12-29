@@ -2,7 +2,7 @@
 
 Why did so many Jews believe Shabbatai Zevi was the Messiah in 1665–66? Follow the news from Gaza to Hamburg and test what three witnesses can tell us about belief.
 
-[Read online](https://genesisnagel.github.io/genesisnagel/projects/shabbatai-zevi/) · [Download the PDF](https://github.com/genesisnagel/genesisnagel/raw/main/projects/shabbatai-zevi/Shabbatai-Zevi.pdf) · [Test the evidence](https://genesisnagel.github.io/genesisnagel/projects/shabbatai-zevi/#evidence)
+[Read online](https://genesisnagel.github.io/genesisnagel/projects/shabbatai-zevi/) · [Download the PDF](https://github.com/genesisnagel/genesisnagel/raw/main/projects/shabbatai-zevi/Shabbatai-Zevi.pdf) · [Test the evidence](https://genesisnagel.github.io/genesisnagel/projects/shabbatai-zevi/#evidence) · [Nathan after the conversion](https://genesisnagel.github.io/genesisnagel/projects/shabbatai-zevi/#part10)
 
 ---
 
@@ -24,7 +24,7 @@ The distinction matters twice. It changes how many believers a historian can cou
 
 The strongest version of the claim is that at a single moment more than half of all Jews alive accepted Zevi personally as Messiah. Counting everyone who **ever** believed during the upheaval answers an easier question. Counting everyone who heard the news, repented or joined a procession answers a different one again.
 
-**There is scholarly support for a majority.** David J. Halperin describes Zevi’s followers as “the majority of the Jews of the time.” Paweł Maciejko goes further in an interview, specifying brief periods of actual acceptance across lines of geography, sex and social standing. These are judgments by historians. Neither passage supplies a count. <sup><a href="#s2">[2]</a></sup><sup><a href="#s3">[3]</a></sup>
+**There is scholarly support for a majority.** David J. Halperin describes Zevi’s followers as “the majority of the Jews of the time.” Paweł Maciejko goes further in an interview, specifying brief periods of actual acceptance across lines of geography, sex and social standing. These are judgments by historians. Neither passage supplies a count. An earlier claim attributed to Nathan himself raises a different problem of evidence (§10). <sup><a href="#s2">[2]</a></sup><sup><a href="#s3">[3]</a></sup>
 
 One numerical formulation can be traced a step further. In 2016 Mark N. Zion referred to estimates exceeding 50 percent and cited “Rabow 2002:101.” The article gives no calculation. I could not verify the cited page independently. In the sources examined here I found no defensible derivation of **65–70 percent**, or two-thirds. Jay Michaelson has offered a markedly lower estimate, a quarter to a third of *European* Jews. His interview supplies no calculation either. Europe alone cannot settle a worldwide question. <sup><a href="#s4">[4]</a></sup><sup><a href="#s5">[5]</a></sup>
 
@@ -138,9 +138,25 @@ Nathan left Gaza in November. On November 20 he wrote from Damascus to tell Zevi
 A remarkable reversal appears in a text attributed to Zevi himself. He urges believers to stop celebrating the Ninth of Av as a messianic holiday while keeping the root of faith hidden in their hearts. The calendar had made allegiance visible. Now the same person could resume the old observance and remain a believer. A historian counting adherents by public conduct could be misled in opposite directions within the space of this crisis. <sup><a href="#s23">[23]</a></sup><sup><a href="#s27">[27]</a></sup>
 
 
-## 10. Why belief ebbed and what survived
+## 10. Nathan after the conversion
 
-There was a limit to what people would accept. Mass support collapsed as the news gained acceptance. A smaller movement endured. In a letter attributed to Zevi, conversion itself became a divine command. Nathan, who continued defending Zevi until his own death in 1680, explained that the redeemer had to enter the domain of evil to rescue what only he could reach. The old defense of Zevi’s transgressions could accommodate even this one, for those prepared to follow it that far. <sup><a href="#s5">[5]</a></sup><sup><a href="#s6">[6]</a></sup><sup><a href="#s24">[24]</a></sup><sup><a href="#s28">[28]</a></sup><sup><a href="#s10">[10]</a></sup>
+**Nathan continued to proclaim Zevi the Messiah.** Early in 1667, writing from Bursa to Zevi’s brothers Eliyahu and Yosef, he put his name to an unqualified claim. “Without him, Israel has no redeemer.” He signed as Nathan Benjamin, the name Zevi had given him. <sup><a href="#s28">[28]</a></sup><sup><a href="#s10">[10]</a></sup>
+
+How could the redeemer have abandoned Judaism? Nathan asked the brothers to consider a familiar act of prayer, lowering the face in supplication. In his mystical reading, the worshipper entrusts the soul to the *kelippah*, the shell that holds sparks of holiness captive, to recover sparks lost through sin. He saw Zevi’s conversion as a descent of that kind on a scale reserved for the Messiah. In Nathan’s account, the sparks trapped within Islam could only be freed from inside. Nathan himself remained Jewish. <sup><a href="#s28">[28]</a></sup><sup><a href="#s6">[6]</a></sup><sup><a href="#s10">[10]</a></sup>
+
+The analogy made the defense intelligible. Nathan took an action that appeared to put Zevi outside the community and compared it to something a devout Jew did while praying. Public humiliation became a dangerous service performed for others.
+
+What did he make of the people who lost faith? A second letter attributed to Nathan says that “most of Israel believed at first.” It compares those who wavered to the Israelites in Egypt and argues that their initial faith still counted in their favor. The passage gives a defender’s picture of the scale of the reversal. He was pleading the case for a generation, and he gave no figures. <sup><a href="#s29">[29]</a></sup>
+
+**His reputation split.** In May 1667, under interrogation at Ipsala, Nathan signed restrictions on his preaching and contact with Zevi. He later repudiated the undertaking as coerced. In Venice in 1668, rabbis published a declaration in which he acknowledged errors. Nathan disavowed that concession too. In the very city where rabbis were questioning him, admirers crowded around him. Later, scholars in Salonika gathered to study his Kabbalah. His influence among those who stayed loyal outlasted the great public revival. <sup><a href="#s10">[10]</a></sup><sup><a href="#s30">[30]</a></sup>
+
+**Zevi’s death in 1676 posed a second test.** Scholem credits Nathan with teaching that Zevi had withdrawn into a higher realm and would return. Noam Lefler challenges that attribution. A year after the death, Nathan’s traveling companion Samuel Gandoor reported that Nathan still declined to explain it. Lefler argues that other believers, including Ber Perlhefter and Israel Ḥazzan, developed the doctrine of concealment from Nathan’s earlier ideas. Silence leaves his private convictions in those years uncertain. <sup><a href="#s10">[10]</a></sup><sup><a href="#s31">[31]</a></sup>
+
+Nathan died in Skopje in January 1680. Sabbatians made pilgrimages to his grave. For the people who went there, the man whose great prophecy had failed in public still deserved the honors of a holy man. <sup><a href="#s10">[10]</a></sup>
+
+## 11. Why belief ebbed and what survived
+
+There was a limit to what people would accept. Mass support collapsed as the news gained acceptance. A smaller movement endured. In a letter attributed to Zevi, conversion itself became a divine command. For Nathan, even the apparently damning evidence of the conversion could be explained through the language of prayer. The old defense of Zevi’s transgressions could accommodate even this one, for those prepared to follow it that far. <sup><a href="#s5">[5]</a></sup><sup><a href="#s6">[6]</a></sup><sup><a href="#s24">[24]</a></sup><sup><a href="#s32">[32]</a></sup><sup><a href="#s10">[10]</a></sup>
 
 There was a difference between a prisoner receiving homage and a convert entering imperial service. The first scene could still be read as a prelude to a visible transfer of power. The second required a believer to locate the decisive victory somewhere beyond public view. That change helps explain why the same theology that sustained a committed minority proved inadequate to sustain the coalition of 1666.
 
@@ -172,7 +188,7 @@ This study compares events before and after Nathan’s intervention, testimony f
 
 <a id="s9"></a>**[9]** Thomas Coenen, [*Vain Hopes of the Jews*](https://www.jstor.org/stable/j.ctv102bcv4.7), excerpt in *Sabbatian Heresy*, pp. 8–11, procession and city guards. Coenen’s description makes his skepticism clear.
 
-<a id="s10"></a>**[10]** Gershom Scholem, [“Nathan of Gaza”](https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/nathan-gaza), *Encyclopaedia Judaica*, opening paragraphs through the discussion of 1666. For family background see also [“Elisha Ḥayyim ben Jacob Ashkenazi”](https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/elisha-hayyim-ben-jacob-ashkenazi).
+<a id="s10"></a>**[10]** Gershom Scholem, [“Nathan of Gaza”](https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/nathan-gaza), *Encyclopaedia Judaica*, opening paragraphs and the biographical account through his death, including the Bursa letter, the confrontations at Ipsala and Venice and the later pilgrimages. For family background see also [“Elisha Ḥayyim ben Jacob Ashkenazi”](https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/elisha-hayyim-ben-jacob-ashkenazi).
 
 <a id="s11"></a>**[11]** [“Portrait of Nathan of Gaza”](https://www.posenlibrary.com/entry/portrait-nathan-gaza), Posen Library, biographical note. Compare Nathan’s own account of fasting in [“A Letter on Conversion”](https://www.jstor.org/stable/j.ctv102bcv4.15), *Sabbatian Heresy*, ed. Paweł Maciejko, pp. 39–46, opening passage.
 
@@ -208,4 +224,12 @@ This study compares events before and after Nathan’s intervention, testimony f
 
 <a id="s27"></a>**[27]** Sabbatai Tsevi, [“Bury My Faith!”](https://www.jstor.org/stable/j.ctv102bcv4.14), in Paweł Maciejko, ed., *Sabbatian Heresy* (Brandeis University Press, 2017), pp. 36–38, opening instructions on the Ninth of Av.
 
-<a id="s28"></a>**[28]** Shabbatai Zevi, [“Letter of Conversion”](https://www.posenlibrary.com/entry/letter-conversion) (1666), Posen Library, public opening lines only. A statement about the meaning of conversion cannot establish the writer’s earlier motives.
+<a id="s28"></a>**[28]** Nathan Benjamin, [letter to Eliyahu and Yosef Zevi](https://cdn.bac.org.il/warehouse/series/files/file_1075_1.pdf?v=#page=7), preserved by Jacob Sasportas, *Tsitsat Novel Tsevi* (Bialik Institute, 1954), pp. 200–201. Hebrew text in Jonatan Meir’s Beit Avi Chai reader, lesson 4, p. 7, upper letter. Translation here is mine. Date and place follow Scholem.
+
+<a id="s29"></a>**[29]** Attributed to Nathan of Gaza, [letter on Zevi and his conversion](https://he.wikisource.org/wiki/איגרת_נתן_העזתי_על_שבתי_צבי_והמרתו), paragraph beginning *Ve-yesh li lehalitz*. Hebrew Wikisource transcription, marked unreviewed. I have not collated it against a manuscript. Translation here is mine.
+
+<a id="s30"></a>**[30]** Jacob Barnai, [“The Image of Nathan of Gaza in Jewish Consciousness and Historiography”](https://www.academia.edu/120692268/Jacob_Barnai_The_Image_of_Nathan_of_Gaza_in_Jewish_Consciousness_and_Historiography%CB%AE_El_Prezente_12_13_2018_2019_pp_17_30), *El Prezente* 12–13 (2018–19), pp. 17–30, especially pp. 19–21 on Nathan’s students and enduring influence.
+
+<a id="s31"></a>**[31]** Noam Lefler, [“A Prophet of an Absent Messiah”](https://www.academia.edu/120692721/Noam_Lefler_A_Prophet_of_an_Absent_Messiah%CB%AE_El_Prezente_12_13_2018_2019_pp_154_176), *El Prezente* 12–13 (2018–19), pp. 154–76. See pp. 157–60 for Gandoor and the disputed date of the Kastoria letter, pp. 175–76 for Lefler’s conclusion.
+
+<a id="s32"></a>**[32]** Shabbatai Zevi, [“Letter of Conversion”](https://www.posenlibrary.com/entry/letter-conversion) (1666), Posen Library, public opening lines only. A statement about the meaning of conversion cannot establish the writer’s earlier motives.
