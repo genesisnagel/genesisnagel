@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cue Drift</title>
+<style>
+*{box-sizing:border-box}body{margin:6vh auto;padding:0 5%;max-width:44rem;background:#11252d;color:#eff6ec;font:18px/1.5 system-ui}
+h1{font-size:clamp(3rem,10vw,5rem);letter-spacing:-.06em;margin:0}
+small,strong{color:#93efcb}fieldset{border:0;margin:1em 0;padding:0;display:flex;gap:1em}
+legend{padding:0;color:#ffcb82;font-weight:bold}label{flex:1;min-width:0}
+input,button{font:inherit;padding:.5em;border:0;border-radius:.4em}
+input{width:100%;background:#24404a;color:white;font-variant-numeric:tabular-nums}
+output{display:block;background:#08191f;border-left:4px solid #93efcb;padding:1em;margin:1em 0}
+button{background:#ffcb82;color:#11252d;cursor:pointer}
+</style>
+<main>
+<small>01 ━━━━━━ 02　 /　 SUBTITLE TIMING</small>
+<h1>Cue Drift</h1>
+Match two lines to the sounds you hear. Enter seconds from the start, up to three decimal places.
+<form>
+<fieldset><legend>First line</legend>
+<label>Subtitle<input type="number" step=".001" value="10"></label>
+<label>Video<input type="number" step=".001" value="12"></label></fieldset>
+<fieldset><legend>Later line</legend>
+<label>Subtitle<input type="number" step=".001" value="110"></label>
+<label>Video<input type="number" step=".001" value="108"></label></fieldset>
+<label>Subtitle cue to correct<input type="number" step=".001" value="60"></label>
+<output aria-live="polite"></output>
+<button type="reset">Restore example</button>
+</form>
+<p>Try 110 for the cue. A shift fixes the first line but leaves the last four seconds late. This estimate assumes a steady rate between lines. Check by ear after any cut.</p>
+<small>Nova Nagel</small>
+</main>
+<script src="timing.js"></script>
+<script>
+const form=document.querySelector('form'), out=document.querySelector('output')
+function update(){
+  try{
+    const {corrected,shifted,error}=timing(...Array.from(form.querySelectorAll('input'),i=>i.valueAsNumber))
+    const gap=Math.abs(error).toFixed(3)
+    out.textContent='Corrected '+corrected.toFixed(3)+' s · Shift alone '+shifted.toFixed(3)+' s — '+
+      (+gap ? gap+' s '+(error>0?'late':'early') : 'same to the nearest millisecond')
+  }catch(e){out.textContent=e.message}
+}
+form.oninput=update
+form.onreset=()=>setTimeout(update,0)
+form.onsubmit=e=>e.preventDefault()
+update()
+</script></html>
