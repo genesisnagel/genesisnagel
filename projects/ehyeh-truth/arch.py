@@ -93,6 +93,7 @@ run('next word only', NAMES, (1,))
 run('previous word only', NAMES, (0,))
 run('human names only', NAMES[2:])
 run('divine name only', NAMES[:1])
+run('added after review: next word only, human names only', NAMES[2:], (1,))
 print('\nWhat stands before שלחני, whole corpus:')
 for r, w in verses.items():
     for i, x in enumerate(w):
@@ -108,6 +109,7 @@ hit = [n for n in range(2, 32) if n*n in by]
 print('\nn = 2..31 whose square is the value of some written word:', len(hit), 'of 30; missing', [n for n in range(2, 32) if n not in hit])
 print('spellings worth 441:', len(by[441]), [(w, types[w]) for w in sorted(by[441], key=lambda w: (-types[w], w))[:6]])
 three = [n for n in range(2, 32) if any(len(w) == 3 for w in by.get(n*n, []))]
+print('  same letters as אמת:', [(w, types[w]) for w in by[441] if sorted(w.replace('ם', 'מ')) == sorted('אמת')])
 print('same, three-letter words only:', len(three), 'of 30')
 small = {w for w in types if 2 <= sum(map(val.get, w)) <= 31}
 print('written words worth 2..31:', len(small), '; with a three-letter square word:', sum(sum(map(val.get, w)) in three for w in small))

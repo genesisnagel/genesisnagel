@@ -32,6 +32,12 @@ per word {'יהוה': 5667, 'אלהים': 644, 'משה': 458, 'דוד': 600, 'א
   #2 אשר _ ויאמר: score -0.12, verbs >= 248/533, p 0.46629, x3 1.00000, other אהיה >= 10/37
   #3 ישראל _ שלחני: score +6.62, verbs >= 36/533, p 0.06929, x3 0.20787, other אהיה >= 3/37
 
+[added after review: next word only, human names only] name tokens 2917, verb tokens 533
+  held-out separation (AUC) 0.682
+  #1 משה _ אשר: score +1.95, verbs >= 70/533, p 0.13296, x3 0.39888, names <= 1945/2917, other אהיה >= 1/37
+  #2 אשר _ ויאמר: score +2.19, verbs >= 70/533, p 0.13296, x3 0.39888, names <= 2000/2917, other אהיה >= 1/37
+  #3 ישראל _ שלחני: score +0.00, verbs >= 349/533, p 0.65543, x3 1.00000, names <= 1374/2917, other אהיה >= 14/37
+
 What stands before שלחני, whole corpus:
   Gen.24.54 ויקומו בבקר ויאמר שלחני לאדני
   Gen.30.25 יעקב אל לבן שלחני ואלכה
@@ -76,6 +82,7 @@ What stands before שלחני, whole corpus:
 
 n = 2..31 whose square is the value of some written word: 30 of 30; missing []
 spellings worth 441: 54 [('אתם', 535), ('מאת', 135), ('אמת', 58), ('והייתי', 18), ('אילת', 6), ('והכית', 5)]
+  same letters as אמת: [('אתם', 535), ('מאת', 135), ('אמת', 58), ('תמא', 1)]
 same, three-letter words only: 20 of 30
 written words worth 2..31: 938 ; with a three-letter square word: 460
 distinct words of the verse with an attested square value: ['אל', 'אהיה', 'כה']
