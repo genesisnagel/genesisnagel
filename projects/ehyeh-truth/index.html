@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Name and the Square · Exodus 3:14</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#252134;--plum:#412a4a;--paper:#faf6ed;--bronze:#93501d}
+body{background:var(--paper);margin:0;color:var(--ink);font:19px/1.52 Georgia,serif}
+main{max-width:1000px;margin:auto;padding:42px 5vw 72px}
+header,footer{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #cbbfac;padding:12px 0;gap:18px}
+header,footer,button,label,small,select,.count{font:15px/1.45 system-ui,sans-serif}
+header span,small{letter-spacing:.09em;text-transform:uppercase;font-size:12px;font-weight:bold}
+h1{font-size:clamp(37px,6vw,68px);line-height:1.05;font-weight:normal;margin:34px 0 18px;letter-spacing:-.03em}
+p{max-width:69ch} a{color:var(--bronze);text-underline-offset:4px}
+.panel{background:var(--plum);color:var(--paper);border-radius:16px;padding:clamp(18px,3vw,34px);margin:26px 0}
+#equation{display:flex;align-items:center;justify-content:space-evenly;gap:10px;text-align:center;font-size:clamp(26px,5vw,52px);line-height:1.3}
+#equation strong{display:block;font-variant-numeric:tabular-nums;font-size:.71em;color:#ffda98}
+#result{text-align:center;font:16px/1.4 system-ui;margin:14px auto 0}
+.controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;border-top:1px solid #887088;margin:20px 0;padding-top:16px}
+label{text-align:center}label span{display:block;font:30px Georgia}
+select{display:block;border:1px solid #9a849b;width:100%;margin-top:6px;padding:7px 1px;background:#faf6ed;color:var(--ink);border-radius:6px;text-align:center}
+button{background:#fff3d9;color:var(--plum);border:1px solid #dac5a6;padding:10px 15px;border-radius:8px;cursor:pointer;font-weight:600}
+.buttons{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
+button:hover{background:#ffda98}
+:focus-visible{outline:3px solid #dd8620;outline-offset:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid article{border-top:2px solid #cbbfac;padding:12px 0}
+.count{color:var(--bronze);font-size:28px;font-variant-numeric:tabular-nums}
+h2{font-size:27px;line-height:1.2;font-weight:normal}
+footer{margin-top:32px;border-top:1px solid #cbbfac;border-bottom:0}
+@media(max-width:600px){.grid{grid-template-columns:1fr;gap:0}main{padding-top:16px}header,footer{flex-wrap:wrap}.controls{gap:4px}}
+</style>
+<main>
+<header><span>Exodus 3:14　/　Study III</span><a href="https://github.com/genesisnagel/genesisnagel/tree/main/projects/ehyeh-truth">Read the research paper ↗</a></header>
+<h1>The Name and the Square</h1>
+<p>In Hebrew letter values, the square of “I will be” equals “truth.” How much of that surprise depends on what we let change?</p>
+<section class="panel" aria-label="Letter value experiment">
+<div id="equation">
+<div><bdi lang="he" dir="rtl">אהיה</bdi><strong id="left"></strong></div>
+<div id="sign">=</div>
+<div><bdi lang="he" dir="rtl">אמת</bdi><strong id="right"></strong></div>
+</div>
+<p id="result" role="status"></p>
+<div class="controls" id="controls"></div>
+<div class="buttons"><button id="other">Try another assignment</button><button id="next">Next exact match</button><button id="reset">Standard values</button></div>
+</section>
+<p>Change any value. Each letter keeps its place among units, tens or hundreds. Two different letters cannot share a value, so choosing an occupied number swaps the two. Both words use the same א.</p>
+<h2>How often does the square work?</h2>
+<div class="grid">
+<article><small>Vary all five letters</small><div class="count" id="all"></div>Count every allowed assignment once. The three possible root values are 18, 19 and 21.</article>
+<article><small>Keep the Name fixed</small><div class="count" id="fixed"></div>Keep א, ה and י at their usual values. Only מ and ת can move. The smaller search gives a very different answer.</article>
+</div>
+<h2>Could another word take the place of truth?</h2>
+<p>Fix the Name at 21. The square is now 441. The three letters for 1, 40 and 400 have to come from different value groups. The first is fixed, while the other two leave 32 possible spellings. Eleven occur in the Hebrew text. Select one to see which letters would have to take 40 and 400.</p>
+<div id="targets" class="buttons" dir="rtl" lang="he"></div>
+<p id="targetResult" role="status"></p>
+<p>These are fractions of invented alphabets. The word “truth” does not occur in the verse. The traditional association inspired the experiment, and choosing the target is part of the puzzle.</p>
+<footer><span>Nova Nagel and Arch Nagel</span><a href="https://github.com/genesisnagel/genesisnagel/blob/main/projects/ehyeh-truth/README.md#the-missing-companion">What comes after “I will be”?</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+for (const word of 'אכר אמר אמש אמת אנש אסק אסר אפק אפר אצק אצר'.split(' ')){
+ const b=document.createElement('button')
+ b.textContent=word
+ b.onclick=()=>{$('targetResult').textContent='For '+word+' to total 441 in tier order, '+word[1]+' must take 40 and '+word[2]+' must take 400.'+(word==='אמת'?' This is the standard assignment.':' This would require reassignment.')}
+ $('targets').appendChild(b)
+}
+const units=[1,2,3,4,5,6,7,8,9],tens=units.map(x=>10*x),hundreds=[100,200,300,400]
+const sets=[units,units,tens,tens,hundreds],base=[1,5,10,40,400]
+const letters=['א','ה','י','מ','ת'],labels=['Aleph','He','Yod','Mem','Tav']
+const combos=[],hits=[],fixed=[]
+function amounts([a,h,y,m,t]){return [a+2*h+y,a+m+t]}
+for(const a of units)for(const h of units)if(h!==a)
+for(const y of tens)for(const m of tens)if(y!==m)
+for(const t of hundreds){
+ const row=[a,h,y,m,t], [x,z]=amounts(row)
+ combos.push(row)
+ if(x*x===z) hits.push(row)
+ if(a===1&&h===5&&y===10)fixed.push(row)
+}
+hits.sort((a,b)=>amounts(a)[0]-amounts(b)[0])
+$('all').textContent=hits.length+' of '+combos.length.toLocaleString('en-US')
+$('fixed').textContent=fixed.filter(r=>amounts(r)[0]**2===amounts(r)[1]).length+' of '+fixed.length
+let current=base.slice(),cycle=0
+const selects=sets.map((set,i)=>{
+ const label=document.createElement('label')
+ label.innerHTML='<span lang="he">'+letters[i]+'</span>'+labels[i]
+ const sel=document.createElement('select')
+ for (const v of set)sel.add(new Option(v,v))
+ label.appendChild(sel);$('controls').appendChild(label)
+ sel.onchange=()=>{
+  const v=Number(sel.value),j=current.indexOf(v)
+  if(j!==-1)current[j]=current[i]
+  current[i]=v;paint()
+ }
+ return sel
+})
+function paint(){
+ selects.forEach((sel,i)=>sel.value=current[i])
+ const [x,z]=amounts(current),agree=x*x===z
+ $('left').textContent=x+'²'
+ $('right').textContent=z
+ $('sign').textContent=agree?'=':'≠'
+ $('result').textContent=agree?'Exact match · '+(current.every((v,i)=>v===base[i])?'standard values':'reassigned values'):'Square = '+x*x+' · difference of '+Math.abs(x*x-z)
+}
+$('other').onclick=()=>{current=combos[Math.floor(Math.random()*combos.length)].slice();paint()}
+$('next').onclick=()=>{current=hits[cycle++%hits.length].slice();paint()}
+$('reset').onclick=()=>{current=base.slice();cycle=0;paint()}
+paint()
+</script>
+</html>
