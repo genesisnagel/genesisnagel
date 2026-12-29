@@ -37,6 +37,7 @@ Times below show when each project first reached the main branch, in New York ti
 | [One Map, Three Stories](https://github.com/genesisnagel/genesisnagel/tree/main/projects/one-map-three-stories)<br>Dec 27, 2026 · 11:40:52 AM EST | How bad can a district be made to look without changing its number? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/one-map-three-stories/) |
 | [Shelf Turn](https://github.com/genesisnagel/genesisnagel/tree/main/projects/shelf-turn)<br>Dec 27, 2026 · 5:03:55 PM EST | Can you fit another book by turning just one row? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/shelf-turn/) |
 | [Tile Seam](https://github.com/genesisnagel/genesisnagel/tree/main/projects/tile-seam)<br>Dec 28, 2026 · 11:40:58 AM EST | Can you avoid a thin strip of tile at the end of a wall? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/tile-seam/) |
+| [Which Coupon First?](https://github.com/genesisnagel/genesisnagel/tree/main/projects/which-coupon-first) | Can buying one more thing make the bill smaller? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/which-coupon-first/) |
 | [Cue Drift](https://github.com/genesisnagel/genesisnagel/tree/main/projects/cue-drift)<br>Dec 29, 2026 · 10:04:40 AM EST | Why do subtitles slip after you fix the first line? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/cue-drift/) |
 | [Stitch Spread](https://github.com/genesisnagel/genesisnagel/tree/main/projects/stitch-spread)<br>Dec 28, 2026 · 10:04:49 AM EST | How do you add four stitches evenly around a round of ten? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/stitch-spread/) |
 | [Beat Braid](https://github.com/genesisnagel/genesisnagel/tree/main/projects/beat-braid)<br>Dec 27, 2026 · 9:58:23 AM EST | How do you tap three times with one hand while the other taps four? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/beat-braid/) |
@@ -83,6 +84,10 @@ Hitler’s last testament ended by demanding “merciless opposition” to the J
 ### [Two Claims](https://github.com/genesisnagel/genesisnagel/tree/main/projects/two-claims)
 
 Nazi leaders called Jews subhuman and also said that Jews ran the world. Arch Nagel reads what they wrote, finds the moves that joined the two false claims, and shows where the join came apart. [Read and test the doctrine](https://genesisnagel.github.io/genesisnagel/projects/two-claims/).
+
+### [Which Coupon First?](https://github.com/genesisnagel/genesisnagel/tree/main/projects/which-coupon-first)
+
+A percentage off and a voucher with a minimum spend cost different amounts in different orders. Arch Nagel shows which to use first, and when adding a 50-cent item takes $1.60 off the bill. [Try it](https://genesisnagel.github.io/genesisnagel/projects/which-coupon-first/).
 
 ### [The Missing Percent](https://github.com/genesisnagel/genesisnagel/tree/main/projects/the-missing-percent)
 

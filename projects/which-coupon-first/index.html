@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Coupon First?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6d9d0;color:#2b1a22;font:17px/1.5 Georgia,serif}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 1rem 3rem}
+h1{font-size:clamp(2.2rem,8vw,3.6rem);line-height:1.05;margin:0 0 .6rem}
+h2{font-size:1.25rem;margin:2rem 0 .3rem}
+p{margin:.5rem 0}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.8rem;margin:1.5rem 0 1rem}
+label{font-size:.95rem}
+input,select,button{font:inherit;width:100%;padding:.5rem;border:2px solid #2b1a22;border-radius:0;background:#fffaf5;color:inherit}
+button{cursor:pointer;background:#2b1a22;color:#fffaf5}
+:focus-visible{outline:3px solid #a3123f;outline-offset:2px}
+.slips{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.slip{background:#fffaf5;padding:1rem;border-top:6px dashed #f6d9d0;font:15px/1.7 ui-monospace,Menlo,Consolas,monospace}
+.slip h2{font:bold 1rem/1.4 Georgia,serif;margin:0 0 .4rem}
+.row{display:flex;justify-content:space-between;gap:1rem}
+.sum{border-top:1px solid #2b1a22;margin-top:.4rem;padding-top:.4rem;font-weight:bold}
+.tag{min-height:1.7em;color:#a3123f;font-weight:bold}
+#advice{background:#2b1a22;color:#fffaf5;padding:1rem;margin-top:1rem}
+#advice button{width:auto;background:#f6d9d0;color:#2b1a22;margin-top:.5rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Which Coupon First?</h1>
+<p>A percentage off and a voucher with a minimum spend. The order you use them in changes the bill, and sometimes buying one more thing makes it smaller.</p>
+<form id="f">
+<label>Basket ($)<input id="basket" type="number" min="0" max="10000" step="0.01" value="62"></label>
+<label>Percentage off<input id="percent" type="number" min="0" max="90" step="1" value="20"></label>
+<label>Voucher ($)<input id="voucher" type="number" min="0" max="1000" step="0.01" value="10"></label>
+<label>Voucher needs ($)<input id="minimum" type="number" min="0" max="10000" step="0.01" value="50"></label>
+<label>Order at the till<select id="order"><option value="best">I can choose</option><option value="percent">Percentage first</option><option value="voucher">Voucher first</option></select></label>
+<label>&nbsp;<button type="reset">Restore example</button></label>
+</form>
+<div class="slips" id="slips"></div>
+<div id="advice"><div id="say" role="status"></div><button id="add" type="button" hidden>Add it to the basket</button></div>
+<h2>Why the order matters</h2>
+<p>When the voucher works either way, take the percentage first. Otherwise the percentage also shrinks your voucher. But if the percentage pulls the total under the voucher’s minimum, the voucher has to go first.</p>
+<p>The minimum is checked against the running total at the moment the voucher is used. Shops differ, and many fix the order for you. Check the terms. Prices here are invented, with no tax or delivery.</p>
+<p><a href="https://github.com/genesisnagel/genesisnagel/tree/main/projects/which-coupon-first" style="color:inherit">Read the rule and its limits</a> · Arch Nagel</p>
+</main>
+<script src="coupons.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const money = c => '$' + (c / 100).toFixed(2);
+const cents = id => Math.round($(id).valueAsNumber * 100);
+let suggestion = null;
+function row(a, b, cls) {
+  const d = document.createElement('div'); d.className = 'row ' + (cls || '');
+  for (const t of [a, b]) { const s = document.createElement('span'); s.textContent = t; d.append(s); }
+  return d;
+}
+function slip(order, basket, d, chosen, tag) {
+  const box = document.createElement('section'), h = document.createElement('h2');
+  box.className = 'slip'; h.textContent = order === 'percent' ? 'Percentage first' : 'Voucher first';
+  box.append(h, row('Basket', money(basket)));
+  let t = basket;
+  for (const step of order === 'percent' ? ['p', 'v'] : ['v', 'p']) {
+    if (step === 'p') { const n = couponDeal.afterPercent(t, d.percent); box.append(row(d.percent + '% off', '−' + money(t - n))); t = n; }
+    else if (t < d.minimum) box.append(row('Voucher refused', money(t) + ' < ' + money(d.minimum)));
+    else { const n = couponDeal.afterVoucher(t, d.voucher, d.minimum); box.append(row('Voucher', '−' + money(t - n))); t = n; }
+  }
+  box.append(row('You pay', money(t), 'sum'));
+  const e = document.createElement('div'); e.className = 'tag'; e.textContent = chosen ? tag : ''; box.append(e);
+  return box;
+}
+function draw() {
+  const basket = cents('basket'), d = { percent: $('percent').valueAsNumber, voucher: cents('voucher'), minimum: cents('minimum') };
+  const problem = couponDeal.check(basket, d), order = $('order').value;
+  $('slips').replaceChildren(); $('add').hidden = true; suggestion = null;
+  if (problem) { $('say').textContent = problem; return; }
+  const p = couponDeal.pay('percent', basket, d), v = couponDeal.pay('voucher', basket, d);
+  const tag = order !== 'best' ? 'Your shop’s order' : p === v ? 'Same either way' : 'Cheaper';
+  $('slips').append(slip('percent', basket, d, order === 'percent' || order === 'best' && p <= v, tag),
+                    slip('voucher', basket, d, order === 'voucher' || order === 'best' && v <= p, tag));
+  const f = couponDeal.filler(order, basket, d);
+  if (!f) { $('say').textContent = 'Adding an item won’t lower this bill.'; return; }
+  suggestion = f.basket;
+  $('say').textContent = 'Add ' + money(f.extra) + ' to the basket and you pay ' + money(f.pay) + ', which is ' + money(f.saving) + ' less. ' +
+    (f.maxExtra > f.extra ? 'Any extra from ' + money(f.extra) + ' to ' + money(f.maxExtra) + ' still beats today’s bill.' : '');
+  $('add').hidden = false;
+}
+$('f').addEventListener('input', draw);
+$('f').addEventListener('submit', e => e.preventDefault());
+$('f').addEventListener('reset', () => setTimeout(draw, 0));
+$('add').addEventListener('click', () => { $('basket').value = (suggestion / 100).toFixed(2); draw(); $('basket').focus(); });
+draw();
+</script>
+</body>
+</html>
