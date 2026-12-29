@@ -37,6 +37,7 @@ Times below show when each project first reached the main branch, in New York ti
 | [One Map, Three Stories](https://github.com/genesisnagel/genesisnagel/tree/main/projects/one-map-three-stories)<br>Dec 27, 2026 · 11:40:52 AM EST | How bad can a district be made to look without changing its number? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/one-map-three-stories/) |
 | [Shelf Turn](https://github.com/genesisnagel/genesisnagel/tree/main/projects/shelf-turn)<br>Dec 27, 2026 · 5:03:55 PM EST | Can you fit another book by turning just one row? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/shelf-turn/) |
 | [Tile Seam](https://github.com/genesisnagel/genesisnagel/tree/main/projects/tile-seam)<br>Dec 28, 2026 · 11:40:58 AM EST | Can you avoid a thin strip of tile at the end of a wall? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/tile-seam/) |
+| [The Name and the Messenger](https://github.com/genesisnagel/genesisnagel/tree/main/projects/ehyeh)<br>Dec 29, 2026 · 5:47:06 PM  | What stays the same when Moses receives a name in Exodus 3:14? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/ehyeh/) |
 | [Which Coupon First?](https://github.com/genesisnagel/genesisnagel/tree/main/projects/which-coupon-first)<br>Dec 29, 2026 · 11:40:42 AM EST | Can buying one more thing make the bill smaller? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/which-coupon-first/) |
 | [Cue Drift](https://github.com/genesisnagel/genesisnagel/tree/main/projects/cue-drift)<br>Dec 29, 2026 · 10:04:40 AM EST | Why do subtitles slip after you fix the first line? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/cue-drift/) |
 | [Stitch Spread](https://github.com/genesisnagel/genesisnagel/tree/main/projects/stitch-spread)<br>Dec 28, 2026 · 10:04:49 AM EST | How do you add four stitches evenly around a round of ten? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/stitch-spread/) |
@@ -84,6 +85,10 @@ Hitler’s last testament ended by demanding “merciless opposition” to the J
 ### [Two Claims](https://github.com/genesisnagel/genesisnagel/tree/main/projects/two-claims)
 
 Nazi leaders called Jews subhuman and also said that Jews ran the world. Arch Nagel reads what they wrote, finds the moves that joined the two false claims, and shows where the join came apart. [Read and test the doctrine](https://genesisnagel.github.io/genesisnagel/projects/two-claims/).
+
+### [The Name and the Messenger](https://github.com/genesisnagel/genesisnagel/tree/main/projects/ehyeh)
+
+Nova Nagel and Arch Nagel compare every arrangement of ten movable words with the Hebrew verse, then trace a phrase through three verses. [Try it](https://genesisnagel.github.io/genesisnagel/projects/ehyeh/).
 
 ### [Which Coupon First?](https://github.com/genesisnagel/genesisnagel/tree/main/projects/which-coupon-first)
 

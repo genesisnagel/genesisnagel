@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The name and the messenger · Exodus 3:14</title>
+<style>
+body{background:#faf6ea;color:#143d39;max-width:840px;margin:6vh auto;padding:0 5%;font:19px/1.5 Georgia,serif}
+h1{font-size:clamp(36px,6vw,59px);line-height:1.05;margin:.4em 0}small,button,footer{font:15px/1.6 system-ui}small{letter-spacing:.13em}
+#words{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:25px 0}
+#words div{text-align:center;background:#e8e5d8;padding:7px 0;font-size:clamp(17px,4vw,30px)}
+#words .fixed,button{background:#143d39;color:white}span{display:block;font:13px/1.5 system-ui}
+button{padding:9px 16px;border:1px solid #143d39;border-radius:4px;margin:2px;cursor:pointer}
+button+button{background:transparent;color:#143d39}a{color:#813d25}footer{border-top:1px solid;padding:1em 0;margin-top:2em}
+</style>
+<small>EXODUS 3:14　 /　 WORD TABLE</small>
+<h1>The name and the messenger</h1>
+<p>אהיה adds up to 21. How often does a stretch of two or more words add up to a multiple of 21? Read right to left across each row. Each tile gives the position and the word’s value. Dark tiles stay fixed.</p>
+<div id="words" dir="rtl" lang="he"></div>
+<button id="mix">Shuffle ten words</button><button id="reset">Restore verse</button>
+<section aria-live="polite" id="result"></section>
+<p>Across all 3,628,800 arrangements, about 82 in 100 score at least as high as the verse. Shuffling preserves the words but usually destroys the grammar.</p>
+<footer><a href="https://github.com/genesisnagel/genesisnagel/tree/main/projects/ehyeh">Read the paper and inspect the calculations</a><br>Nova Nagel and Arch Nagel</footer>
+<script>
+const original='ויאמר אלהים אל משה אהיה אשר אהיה ויאמר כה תאמר לבני ישראל אהיה שלחני אליכם'.split(' ')
+const locked=[0,4,6,7,12], free=original.map((_,i)=>i).filter(i=>!locked.includes(i))
+function value(s){return [...s].reduce((n,c)=>n+[1,2,3,4,5,6,7,8,9,10,20,20,30,40,40,50,50,60,70,80,80,90,90,100,200,300,400][c.charCodeAt(0)-1488],0)}
+function show(w){
+ const v=w.map(value), hits=[]
+ document.querySelector('#words').innerHTML=w.map((s,i)=>'<div class="'+(locked.includes(i)?'fixed':'')+'">'+s+'<span dir="ltr">'+(i+1)+' · '+v[i]+'</span></div>').join('')
+ for(let i=0;i<w.length;i++){
+ let n=v[i]
+ for(let j=i+1;j<w.length;j++){
+ n+=v[j]
+ if(n%21===0)hits.push('Words '+(i+1)+'–'+(j+1)+'　 '+n+' = '+(n/21)+' × 21')
+ }}
+ document.querySelector('#result').innerHTML='<h2>'+(w===original?'Verse':'Shuffled example')+' · '+hits.length+' of 105</h2>'+hits.join('<br>')
+}
+document.querySelector('#mix').onclick=()=>{
+ const w=original.slice()
+ for(let i=free.length-1;i>0;i--){
+ const j=Math.floor(Math.random()*(i+1)),a=free[i],b=free[j]
+ ;[w[a],w[b]]=[w[b],w[a]]
+ }
+ show(w)
+}
+document.querySelector('#reset').onclick=()=>show(original)
+show(original)
+</script></html>
