@@ -1,0 +1,3 @@
+# Combination design before new counts
+
+Use all 1,196 fifteen-word verses in the same text. For each of five value systems in expansion.py, count subsets of two or more positions summing to the same system's value of אהיה, יהוה, אלהים, משה, אשר, ישראל or אהיה אשר אהיה. Also count equal full partitions, equal disjoint nonempty subset pairs (allow unused words), and the number of pairs of distinct subsets of any sizes having equal sums (overlap allowed). Upper ranks including ties. Multiply by 50, threshold .05. All comparative ranks are descriptive unless verse labels are exchangeable. Keep all matches, including predictable ones. Report standard examples and sensitivity to repeated tokens. Order shuffles cannot test arbitrary subsets.
