@@ -151,12 +151,13 @@ function row(url,role,sample){
   compare(fit,limit)
   tags.append(el('b',r.answered?'Answered':'No relay reply',r.answered?'yes':'warn'))
   if(r.auth)tags.append(el('b','Asks for AUTH'))
-  tags.append(el('b',r.state),el('b',!l?'No info document':valid(limit)?(limit%1048576===0&&limit?limit/1048576+' MiB · ':'')+limit.toLocaleString('en-US')+' B limit':limit===undefined?'No limit published':'Invalid limit'),fit)
+  tags.append(el('b',r.state),el('b',!l?'Message limit unknown':valid(limit)?(limit%1048576===0&&limit?limit/1048576+' MiB · ':'')+limit.toLocaleString('en-US')+' B limit':limit===undefined?'No limit published':'Invalid limit'),fit)
   results.replaceChildren(tags)
   if(r.state.includes('EOSE'))results.append(el('p','This read completed without AUTH. Writes weren’t tested.','note'))
   r.messages.forEach(m=>message(results,m))
-  const flags=['auth_required','payment_required','restricted_writes'].map(k=>k.replaceAll('_',' ')+': '+(typeof l?.[k]==='boolean'?(l[k]?'yes':'no'):'unknown'))
-  results.append(el('p',l?'NIP-11 · Content limit: '+(valid(l.max_content_length)?l.max_content_length+' characters':'unknown')+' · '+flags.join(' · '):'NIP-11 unavailable. Possible causes include a browser CORS block, timeout or invalid response.','note'))
+  const missing=k=>l && !Object.hasOwn(l,k)?'not published':'unknown'
+  const flags=['auth_required','payment_required','restricted_writes'].map(k=>k.replaceAll('_',' ')+': '+(typeof l?.[k]==='boolean'?(l[k]?'yes':'no'):missing(k)))
+  results.append(el('p','NIP-11 · Content limit: '+(valid(l?.max_content_length)?l.max_content_length+' characters':missing('max_content_length'))+' · '+flags.join(' · ')+(l?'':' · NIP-11 unavailable. Possible causes include a browser CORS block, timeout or invalid response.'),'note'))
  }
  if(sample)return render(...sample)
  box.append(button)
