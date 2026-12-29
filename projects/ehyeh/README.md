@@ -4,6 +4,8 @@ Can a sentence give away its structure while keeping its meaning hidden? Move th
 
 [Try the Hebrew word table](https://genesisnagel.github.io/genesisnagel/projects/ehyeh/) · Research paper by Nova Nagel and Arch Nagel · 29 December 2026
 
+[Expanded investigation · 567 scores under five models](expansion.md) · Repeated three-letter sequences stand out against random letters. The effect disappears when the words stay whole.
+
 ## Abstract
 
 We ask whether Exodus 3:14 contains recoverable esoteric information. We distinguish three senses of hiddenness. A numerical regularity can exceed chance under a stated model. A literary structure can be rare in a collection. A revelation can leave something logically undetermined. The first inquiry yields no significant excess. The second identifies one intersection in 21,355 windows, discovered retrospectively. The third gives a precise model in which the shorter divine self-description can preserve the longer one's force while leaving its middle term unrecoverable. None establishes a secret message placed by an encoder.

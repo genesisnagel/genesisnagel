@@ -1,0 +1,7 @@
+all 297 20
+Exod 20 3
+15 words 73 2
+repeated 39 14
+triple 29 10
+trigrams within individual words 8
+53 2000000 2.699998650000675e-05
