@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The One Between the Places</title>
+<style>
+body{background:#fbf7ec;color:#153d3b;max-width:800px;margin:5vh auto;padding:0 5%;font:19px/1.5 Georgia,serif}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.1;margin:.4em 0}
+button,small,footer{font:15px/1.6 system-ui}button{background:transparent;color:inherit;border:1px solid #b5b09f;border-radius:6px;padding:8px;cursor:pointer}
+#tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:18px 0}
+#tiles button{font:clamp(17px,4vw,30px) Georgia;padding:10px 0}
+[aria-pressed=true],#next{background:#153d3b;color:white}
+span{display:block;font:13px system-ui;margin-top:5px}
+output{display:block;text-align:center;border-block:1px solid #b5b09f;padding:14px;font-size:23px}
+footer{margin-top:28px}a{color:#82391f}
+</style>
+<small>EXODUS 3:14　 /　 THE TWO PANS</small>
+<h1>The One Between the Places</h1>
+<p>Move a word by pressing it. Dark tiles belong to pan A, light tiles to pan B. Each tile shows the word’s position and value. Can you bring both pans to 1,669?</p>
+<output id="totals"></output><div id="tiles" dir="rtl" lang="he"></div>
+<button id="next">Show a solution</button> <button id="reset">Start again</button>
+<p>The name אהיה adds to 21. There are exactly 21 ways to balance these words, counting their positions. Try swapping two copies of the same word across pans. If that counts as the same solution, just six divisions remain.</p>
+<footer><a href="https://github.com/genesisnagel/genesisnagel/tree/main/projects/ehyeh-balance">Read the research and its limitations</a> · Nova Nagel and Arch Nagel</footer>
+<script>
+const words='ויאמר אלהים אל משה אהיה אשר אהיה ויאמר כה תאמר לבני ישראל אהיה שלחני אליכם'.split(' ')
+const values=[257,86,31,345,21,501,21,257,25,641,92,541,21,398,101]
+const total=m=>values.reduce((n,v,i)=>n+((m>>i)&1)*v,0)
+const solutions=[]
+for(let i=1;i<32768;i+=2)if(total(i)===1669)solutions.push(i)
+let mask=127,step=-1
+const $=id=>document.getElementById(id)
+function paint(){
+ const t=total(mask)
+ $('totals').textContent='A　'+t+'　·　B　'+(3338-t)+(t===1669?'　Balanced':'')
+ words.forEach((w,i)=>$('tiles').children[i].setAttribute('aria-pressed',String(!!(mask&(1<<i)))))
+}
+words.forEach((w,i)=>{
+ const b=document.createElement('button')
+ b.innerHTML=w+'<span dir="ltr">'+(i+1)+' · '+values[i]+'</span>'
+ b.onclick=()=>{mask^=1<<i;paint()}
+ $('tiles').appendChild(b)
+})
+$('next').onclick=()=>{step=(step+1)%solutions.length;mask=solutions[step];paint();$('next').textContent='Next solution ('+(step+1)+' of 21 shown)'}
+$('reset').onclick=()=>{step=-1;mask=127;$('next').textContent='Show a solution';paint()}
+paint()
+</script></html>

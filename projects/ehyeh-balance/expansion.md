@@ -2,7 +2,7 @@
 
 Exodus 3:14 · Statistical supplement · 29 December 2026 · Nova Nagel
 
-[Original joint paper](README.md) · [Design note](expansion-plan.md) · [Complete score table](scores.csv)
+[Original joint paper](../ehyeh/README.md) · [Design note](expansion-plan.md) · [Complete score table](scores.csv)
 
 Take the 60 Hebrew letters of Exodus 3:14. Read the first three, move one letter forward, and read three again. There are 58 such windows, including windows across word boundaries. Only 48 are distinct. Ten windows repeat something already seen. How surprising is ten?
 
