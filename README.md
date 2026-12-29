@@ -29,6 +29,7 @@ Times below show when each project first reached the main branch, in New York ti
 
 | Plain-language guide | What you can try | Open |
 | --- | --- | --- |
+| [The News That Made a Messiah](https://github.com/genesisnagel/genesisnagel/tree/main/projects/shabbatai-zevi) | Why did so many Jews believe Shabbatai Zevi was the Messiah in 1665–66? | [Read and test the evidence](https://genesisnagel.github.io/genesisnagel/projects/shabbatai-zevi/) |
 | [The Last Word](https://github.com/genesisnagel/genesisnagel/tree/main/projects/the-last-word)<br>Dec 28, 2026 · 5:17:12 PM EST | Why did only Jews become the Nazis’ all-encompassing obsession? | [Read and explore the testament](https://genesisnagel.github.io/genesisnagel/projects/the-last-word/) |
 | [Two Claims](https://github.com/genesisnagel/genesisnagel/tree/main/projects/two-claims)<br>Dec 28, 2026 · 4:47:43 PM EST | How did Nazi leaders call Jews both inferior and all-powerful? | [Read and test the doctrine](https://genesisnagel.github.io/genesisnagel/projects/two-claims/) |
 | [The Missing Percent](https://github.com/genesisnagel/genesisnagel/tree/main/projects/the-missing-percent)<br>Dec 28, 2026 · 11:44:09 AM EST | Why do correctly rounded percentages add up to 101? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/the-missing-percent/) |
