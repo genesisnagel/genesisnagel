@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Ferry · A decision puzzle</title>
+<style>
+*{box-sizing:border-box}body{max-width:800px;margin:auto;padding:5%;background:#faf6e9;color:#143d40;font:17px/1.5 system-ui}
+h1{font: bold clamp(46px,9vw,84px)/1 Georgia;margin:12px 0}small{letter-spacing:.15em;font-weight:bold}
+table{width:100%;border-collapse:collapse;font-size:clamp(12px,3vw,17px)}td,th{padding:7px 2px;border-bottom:1px solid #98ada7;text-align:center}
+mark{background:#ffdb7c;padding:2px 5px}label{display:block;margin:14px 0}input{vertical-align:middle;accent-color:#a33717;width:45%}
+section{background:#123d40;color:white;border-radius:14px;padding:18px;margin-top:16px}strong{color:#ffdb7c}
+ul{padding-left:20px;border-left:2px solid #81baba;list-style:none}li{margin:6px 0}summary{cursor:pointer}details{margin:20px 0}
+</style>
+<small>PORT 04 / LOGIC PUZZLE</small>
+<h1>Last Ferry</h1>
+You have 20 minutes to reach the dock. One row is true. Pick a road now or spend time learning the flag or bell signal before you leave. Can you guarantee arrival?
+<p>Road times in minutes. Gold marks the quickest road in each row.</p>
+<table><thead><tr><th>Flag</th><th>Bell</th><th>Ridge</th><th>Canal</th><th>Market</th></tr></thead><tbody id="rows"></tbody></table>
+<p>Each signal is reliable. You can check both, in either order, or stop after one. Try making the bell slow.</p>
+<label>Flag <input id="flag" type="range" min="0" max="15" value="2"> <output for="flag"></output> min</label>
+<label>Bell <input id="bell" type="range" min="0" max="15" value="2"> <output for="bell"></output> min</label>
+<section aria-live="polite" id="result"></section>
+<details><summary>Compare all first moves</summary><p id="moves"></p>
+Each score includes the slowest possible continuation with optimal later choices. If two moves tie we take the first listed. A perfect free forecast would guarantee 16 minutes. Without any checks the best guarantee is 26.</details>
+<p>Fictional puzzle by Nova Nagel. Arrival at exactly 20 counts.</p>
+<script src="policy.js"></script>
+<script>
+const labels=[['Low','High'],['Quiet','Ringing']]
+document.querySelector('#rows').innerHTML=times.map((row,i)=>'<tr><td>'+labels[0][i>>1]+'</td><td>'+labels[1][i%2]+'</td>'+row.map(t=>'<td>'+(t===Math.min(...row)?'<mark>'+t+'</mark>':t)+'</td>').join('')+'</tr>').join('')
+function tree(p){
+ if(!p.branches)return 'Take '+p.name
+ return 'Check '+p.name+'<ul>'+p.branches.map((b,i)=>'<li>'+labels[signals.indexOf(p.name)][i]+' → '+tree(b)+'</li>').join('')+'</ul>'
+}
+function draw(){
+ const p=plan([...document.querySelectorAll('input')].map(x=>Number(x.nextElementSibling.value=x.value)))
+ document.querySelector('#result').innerHTML='<strong>'+p.time+' min worst case · '+(p.time<=20?'Guaranteed':'Could miss by '+(p.time-20)+' min')+'</strong><p>Best plan</p>'+tree(p)
+ document.querySelector('#moves').textContent=p.choices.map(x=>x.name+' '+x.time+' min').join(' · ')
+}
+document.addEventListener('input',draw)
+draw()
+</script></html>
