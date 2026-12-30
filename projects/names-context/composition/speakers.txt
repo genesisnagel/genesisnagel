@@ -1,0 +1,3 @@
+Q3 all: foreign YHWH 66 Elohim 22; Israelite 1166/201; YHWH excess -4.6; shuffle p=0.12589, speaker p=0.35988; RAW 0.35988200589970504
+   without Balaam: foreign YHWH 56 Elohim 21; Israelite 1166/201; YHWH excess -3.9; shuffle p=0.21749, speaker p=0.43768; RAW 0.43767811609419527
+   outside Genesis: foreign YHWH 60 Elohim 18; Israelite 1137/144; YHWH excess -6.9; shuffle p=0.00940, speaker p=0.07250; RAW 0.07249637518124094

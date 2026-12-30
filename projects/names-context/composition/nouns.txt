@@ -1,0 +1,7 @@
+Q1 Torah after Ex 6:3, book x Friedman source: 334 pairs, YHWH 314 Elohim 20, 3 nouns, shuffle p=0.16409, chapter p=0.01540; פנה+1.4 מלאך+1.0 כבוד+0.8
+   same, verses where both divisions agree: 264 pairs, YHWH 251 Elohim 13, 1 nouns, shuffle p=0.21649, chapter p=0.01935; פנה+1.3
+   Genesis-Ex 6:3 inside source (circular zone): 56 pairs, YHWH 35 Elohim 21, 1 nouns, shuffle p=1.00000, chapter p=0.74596; מלאך+0.3
+Q2 outside the Torah, by book: 2225 pairs, YHWH 1911 Elohim 314, 26 nouns, shuffle p=0.00005, chapter p=0.00005; איש-16.5 ארון-4.7 עין+3.7 דבר+3.6
+   same, without "man of": 2150 pairs, YHWH 1911 Elohim 239, 25 nouns, shuffle p=0.00005, chapter p=0.00005; ארון-5.2 אדני+3.3 שם+2.6 רוח-2.5
+RAW 0.1640917954102295 4.999750012499375e-05
+   J before Ex 6:3: YHWH 98 Elohim 17;   E before Ex 6:3: YHWH 1 Elohim 58;   P before Ex 6:3: YHWH 3 Elohim 69;   J after Ex 6:3: YHWH 52 Elohim 0;   E after Ex 6:3: YHWH 44 Elohim 21;   P after Ex 6:3: YHWH 469 Elohim 4;   D after Ex 6:3: YHWH 176 Elohim 8;

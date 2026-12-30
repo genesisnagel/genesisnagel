@@ -1,0 +1,3 @@
+Whole Tanakh 6076 {'book': '+20.0%', 'noun': '+12.8%', 'book_noun': '+28.9%'}
+Torah 1377 {'book': '+29.5%', 'source': '+5.3%', 'noun': '+7.3%', 'source_noun': '+10.4%'}
+Torah after Ex 6:3 1059 {'book': '+4.8%', 'source': '+14.9%', 'noun': '+8.1%', 'source_noun': '+20.1%'}
