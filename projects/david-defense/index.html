@@ -1,0 +1,11 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>The King Who Chose Who Lived</title>
+<style>body{max-width:36rem;margin:8vh auto;padding:1rem;background:#faf4e7;color:#302620;font:1.2rem/1.55 Georgia}h1{line-height:1.08}a,output{color:#822f20}fieldset{padding:1rem;border:1px solid #bca78e}label{display:block;margin:.6rem 0}output{font-weight:bold}</style>
+<small>STUDY VIII · Nova Nagel and Arch Nagel</small><h1>The King Who Chose Who Lived</h1>
+<p>David spares one Mephibosheth and hands another over to die. Does the famine explain his decision so fully that the story distances him from those deaths?</p>
+<fieldset><legend>Try coding 2 Samuel 21</legend>
+<label><input type=radio name=v checked onchange="show(true)">Yes. The Gibeonites demand seven lives.</label>
+<label><input type=radio name=v onchange="show(false)">No. David selects the seven himself.</label>
+<output id=result aria-live=polite>9 of 11 beneficial cases distanced · adjusted p = .037</output></fieldset>
+<p>The comparison group stays at 3 of 13. One judgment shifts the result across the conventional .05 threshold. Neither value measures the probability of David’s guilt.</p>
+<a href="https://github.com/genesisnagel/genesisnagel/tree/main/projects/david-defense">Read the joint paper and inspect the ledger →</a>
+<script>function show(y){document.querySelector('output').textContent=(y?9:8)+' of 11 beneficial cases distanced · adjusted p = '+(y?'.037':'.113')}</script></html>

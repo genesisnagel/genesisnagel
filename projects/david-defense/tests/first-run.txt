@@ -1,0 +1,11 @@
+T1 gained: distanced/not (9, 2) no gain: (3, 7) p=0.0300
+  one recoding: p from 0.0075 to 0.0872; 32 of 42 single changes lose .05
+  Gilboa counted once: (7, 2, 3, 7) p=0.0698
+T2 rise 2.38 per 1000, rest 1.46, p=0.2175; top [(5, '1SA 25'), (4, '2SA 3'), (4, '2SA 14'), (4, '1SA 14'), (3, '2SA 22'), (3, '2SA 16')]
+T3 retold share: gain-death chapters 0.12, others 0.15, p=0.8538
+  retold at all: {'1SA 31': 0.85, '2SA 5': 0.72, '2SA 6': 0.57, '2SA 7': 0.79, '2SA 8': 0.72, '2SA 10': 0.89, '2SA 12': 0.06, '2SA 21': 0.23, '2SA 23': 0.44, '2SA 24': 0.32}
+Holm T1 0.0899; Holm T2 0.4350; Holm T3 0.8538; 
+T5 prior .5; chance of a denial if guilty .9; if innocent but accused a; if innocent and never accused .1
+  chance an innocent David was accused 0.1: posterior guilt 0.84
+  chance an innocent David was accused 0.5: posterior guilt 0.65
+  chance an innocent David was accused 0.9: posterior guilt 0.54
