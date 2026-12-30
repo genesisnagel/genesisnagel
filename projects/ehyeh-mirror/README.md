@@ -88,7 +88,7 @@ The second is a near mirror. A prefix changes the first verb, and "and" joins tw
 | Does "be" lead a scan of 24 verbs by speaker? | 4th | fails |
 | Does the speaker result repeat in the sister form והייתי? | *p* = .98 | fails |
 | In that form, does a companion follow when God speaks? | *p* = .50 | fails |
-| **Do verbs return across אשר?** | **3.07 × 10⁻²²** | **holds, but not special to אשר** |
+| **Do verbs return across אשר?** | **3.07 × 10⁻²²** | **holds, with no evidence of an additional effect from אשר** |
 | **Do echoes keep the same person?** | ***p* = .0024** | **.022, holds** |
 
 The speaker result deserves its warning. If two debatable labels are changed, at Isaiah 47:7 and Deuteronomy 31:23, it weakens to *p* = .055 before any correction. One pattern in it is still worth reading. After God's "I will be" there is usually a companion, "with you" or "to them," in 21 of 23 cases. For human speakers it is 4 of 13, and the rest are often roles, such as David's "son-in-law." We noticed this after looking, and comparison within books cannot separate it from the habits of particular books.
