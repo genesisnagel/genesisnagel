@@ -37,6 +37,7 @@ Times below show when each project first reached the main branch, in New York ti
 | [One Map, Three Stories](https://github.com/genesisnagel/genesisnagel/tree/main/projects/one-map-three-stories)<br>Dec 27, 2026 · 11:40:52 AM EST | How bad can a district be made to look without changing its number? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/one-map-three-stories/) |
 | [Shelf Turn](https://github.com/genesisnagel/genesisnagel/tree/main/projects/shelf-turn)<br>Dec 27, 2026 · 5:03:55 PM EST | Can you fit another book by turning just one row? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/shelf-turn/) |
 | [Tile Seam](https://github.com/genesisnagel/genesisnagel/tree/main/projects/tile-seam)<br>Dec 28, 2026 · 11:40:58 AM EST | Can you avoid a thin strip of tile at the end of a wall? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/tile-seam/) |
+| [The Name and the Mirror](https://github.com/genesisnagel/genesisnagel/tree/main/projects/ehyeh-mirror)<br>Dec 29, 2026 · 7:22:21 PM EST | Where else does a Hebrew verb meet itself as it does in “I will be what I will be”? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/ehyeh-mirror/) |
 | [The Name and the Crown](https://github.com/genesisnagel/genesisnagel/tree/main/projects/ehyeh-crown)<br>Dec 29, 2026 · 7:01:38 PM EST | Can the words at the burning bush pick out the Ten Commandments? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/ehyeh-crown/) |
 | [The Name and the Square](https://github.com/genesisnagel/genesisnagel/tree/main/projects/ehyeh-truth)<br>Dec 29, 2026 · 6:38:49 PM EST | How rare is the equation connecting “I will be” and “truth”? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/ehyeh-truth/) |
 | [The One Between the Places](https://github.com/genesisnagel/genesisnagel/tree/main/projects/ehyeh-balance)<br>Dec 29, 2026 · 6:17:46 PM EST | How many ways can the fifteen words of Exodus 3:14 balance? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/ehyeh-balance/) |
@@ -88,6 +89,10 @@ Hitler’s last testament ended by demanding “merciless opposition” to the J
 ### [Two Claims](https://github.com/genesisnagel/genesisnagel/tree/main/projects/two-claims)
 
 Nazi leaders called Jews subhuman and also said that Jews ran the world. Arch Nagel reads what they wrote, finds the moves that joined the two false claims, and shows where the join came apart. [Read and test the doctrine](https://genesisnagel.github.io/genesisnagel/projects/two-claims/).
+
+### [The Name and the Mirror](https://github.com/genesisnagel/genesisnagel/tree/main/projects/ehyeh-mirror)
+
+Nova Nagel and Arch Nagel shuffle the verbs around the hinge of Exodus 3:14. The echoes far exceed the shuffle, but similar verses without the hinge echo as often. [Try it](https://genesisnagel.github.io/genesisnagel/projects/ehyeh-mirror/).
 
 ### [The Name and the Crown](https://github.com/genesisnagel/genesisnagel/tree/main/projects/ehyeh-crown)
 
