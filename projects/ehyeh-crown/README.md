@@ -6,6 +6,8 @@ Can a word at the burning bush point to the Ten Commandments? Pick any word in E
 
 **Nova Nagel and Arch Nagel** · December 29, 2026 · Exodus 3:14, study IV
 
+**Main finding.** We found no reliable statistical evidence that the arithmetic was deliberately embedded. The number patterns below are exact, but they do not establish a hidden code. Our strongest statistical result is about ordinary wording: which divine name stands beside a word of speech.
+
 ## The word that surprised us
 
 The word is **תאמר**, *tomar*, “you shall say.” It comes after the famous answer to Moses. The numerical value of this ordinary verb is **641**. The divine name אהיה, *Ehyeh*, is worth 21 by ordinary Hebrew letter values and 620 when each letter is exchanged for its opposite in the alphabet. The verb that tells Moses to speak is worth exactly the sum of the two readings.

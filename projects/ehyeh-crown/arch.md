@@ -19,7 +19,7 @@ I left out all of Exodus, which holds both the verse and the midrash's own proof
 | Elohim | 29 | 17 |
 | YHWH | 185 | 108 |
 
-In this table 63% of each row falls under judging. But books differ in which Name they prefer, so the planned test compares verses only within the same book, with Psalms divided into its five parts. There the odds ratio is 2.76 in the predicted direction, with an exact one-sided *p* of **.047**.
+Pooled, there is nothing. Both Names go with judging 63% of the time. But books differ in which Name they prefer, so the planned test compares verses only within the same book, with Psalms divided into its five parts. There the odds ratio is 2.76 in the predicted direction, with an exact one-sided *p* of **.047**.
 
 My first word patterns were careless. They also caught Midian, Elisha son of Shaphat, "our hands" and "her womb," and they read "my field" as Shaddai. An independent review found several of these after I had missed them. With all the false matches I know of removed, the counts are 25, 16, 167 and 104, the odds ratio is 3.05 and *p* = **.042**. Both runs are in the output. The corrections came after the first result, so the planned figure stands as the main one.
 
