@@ -1,0 +1,59 @@
+## imperfect (seen) labelled 1325 be 36
+voice, within book      {'cells': (23, 13, 587, 702), 'expected': 17.49, 'mh': 4.48, 'up': 0.004286273024077803, 'two': 0.008572546048155607}
+voice, one per chapter  {'cells': (22, 12, 506, 637), 'expected': 16.26, 'mh': 4.72, 'up': 0.00289297957004999, 'two': 0.00578595914009998}
+voice, inside chapter   {'cells': (23, 13, 587, 702), 'expected': 19.93, 'mh': None, 'up': 0.007407407407407408, 'two': 0.014814814814814815}
+company, within book    {'cells': (21, 2, 4, 9), 'expected': 20.5, 'mh': None, 'up': 0.5, 'two': 1}
+company, pooled         {'cells': (21, 2, 4, 9), 'expected': 15.97, 'mh': 23.62, 'up': 0.0003121660232502345, 'two': 0.000624332046500469}
+company, wording once   {'cells': (11, 2, 4, 9), 'expected': 10.5, 'mh': None, 'up': 0.5, 'two': 1} pooled {'cells': (11, 2, 4, 9), 'expected': 7.5, 'mh': 12.38, 'up': 0.00770965136626733, 'two': 0.01541930273253466}
+company, OTHER verbs    {'cells': (111, 476, 142, 560), 'expected': 107.56, 'mh': 1.17, 'up': 0.2693381541119851, 'two': 0.5386763082239702}
+## converted perfect (untouched) labelled 814 be 10
+voice, within book      {'cells': (5, 5, 640, 164), 'expected': 6.85, 'mh': 0.19, 'up': 0.9842368488901242, 'two': 0.22520353918278077}
+voice, one per chapter  {'cells': (5, 5, 516, 153), 'expected': 6.74, 'mh': 0.22, 'up': 0.9784608898275161, 'two': 0.27360778243532097}
+voice, inside chapter   {'cells': (5, 5, 640, 164), 'expected': 5.14, 'mh': 0.0, 'up': 1.0, 'two': 1}
+company, within book    {'cells': (4, 1, 1, 4), 'expected': 3.5, 'mh': None, 'up': 0.5, 'two': 1}
+company, pooled         {'cells': (4, 1, 1, 4), 'expected': 2.5, 'mh': 16.0, 'up': 0.10317460317460317, 'two': 0.20634920634920634}
+company, wording once   {'cells': (2, 1, 1, 4), 'expected': 1.5, 'mh': None, 'up': 0.5, 'two': 1} pooled {'cells': (2, 1, 1, 4), 'expected': 1.12, 'mh': 8.0, 'up': 0.2857142857142857, 'two': 0.5714285714285714}
+company, OTHER verbs    {'cells': (133, 507, 43, 121), 'expected': 137.01, 'mh': 0.66, 'up': 0.9305991219711356, 'two': 0.2485120101381185}
+   Gen 4:14 והייתי נע ונד | Cain False
+   Gen 17:8 והייתי להם לאלהים | God True
+   Lev 26:12 והייתי לכם לאלהים | God True
+   2Sam 6:22 והייתי שפל בעיני | David False
+   1Kgs 1:21 והייתי אני ובני | Bathsheba False
+   1Kgs 11:38 והייתי עמך ובניתי | Ahijah the prophet True
+   2Chr 18:21 והייתי לרוח שקר | Micaiah, son of Imlah False
+   Jer 7:23 והייתי לכם לאלהים | God True
+   Ezek 37:27 והייתי להם לאלהים | God True
+   Mal 3:5 והייתי עד ממהר | God False
+## plain past (contrast) labelled 1416 be 23
+voice, within book      {'cells': (5, 18, 639, 754), 'expected': 4.71, 'mh': 1.22, 'up': 0.5476349579863418, 'two': 1}
+voice, one per chapter  {'cells': (4, 14, 549, 658), 'expected': 3.72, 'mh': 1.25, 'up': 0.5541435664876085, 'two': 1}
+voice, inside chapter   {'cells': (5, 18, 639, 754), 'expected': 4.41, 'mh': None, 'up': 0.4852941176470588, 'two': 0.9705882352941176}
+company, within book    {'cells': (1, 4, 4, 14), 'expected': 1.0, 'mh': None, 'up': 1.0, 'two': 1}
+company, pooled         {'cells': (1, 4, 4, 14), 'expected': 1.09, 'mh': 0.88, 'up': 0.74537133347202, 'two': 1}
+company, wording once   {'cells': (1, 3, 4, 13), 'expected': 1.0, 'mh': None, 'up': 1.0, 'two': 1} pooled {'cells': (1, 3, 4, 13), 'expected': 0.95, 'mh': 1.08, 'up': 0.695906432748538, 'two': 1}
+company, OTHER verbs    {'cells': (138, 501, 127, 627), 'expected': 128.1, 'mh': 1.46, 'up': 0.032100058889404544, 'two': 0.06420011777880909}
+   Gen 27:12 והייתי בעיניו כמתעתע | Jacob (Israel) True
+   Gen 31:40 הייתי ביום אכלני | Jacob (Israel) False
+   Gen 32:11 הייתי לשני מחנות | Jacob (Israel) False
+   Josh 1:5 הייתי עם משה | God False
+   Josh 3:7 הייתי עם משה | God False
+   Judg 12:2 הייתי אני ועמי | Jephthah False
+   Judg 16:7 והייתי כאחד האדם | Samson False
+   Judg 16:11 והייתי כאחד האדם | Samson False
+   Judg 16:17 והייתי ככל האדם | Samson False
+   Ruth 1:12 הייתי הלילה לאיש | Naomi False
+   1Sam 29:8 הייתי לפניך עד | David True
+   Job 10:19 הייתי אהיה מבטן | Job False
+   Job 11:4 הייתי בעיניך | Zophar the Naamathite True
+   Job 16:12 הייתי ויפרפרני ואחז | Job False
+   Job 19:15 הייתי בעיניהם | Job True
+   Job 29:4 הייתי בימי חרפי | Job False
+   Job 29:15 הייתי לעור ורגלים | Job False
+   Job 30:9 הייתי ואהי להם | Job False
+   Job 30:29 הייתי לתנים ורע | Job False
+   Prov 5:14 הייתי בכל רע | sons (hypothetical), at end of life False
+   Jer 2:31 הייתי לישראל אם | God False
+   Jer 31:9 הייתי לישראל לאב | God False
+   Jer 31:33 והייתי להם לאלהים | God True
+plan 2, worst case labels {'cells': (21, 15, 587, 702), 'expected': 17.45, 'mh': 2.43, 'up': 0.05537269095109662, 'two': 0.11074538190219324}
+no word follows 1

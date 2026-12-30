@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Name and the Mirror · Exodus 3:14</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1d2440;--sub:#555b73;--paper:#f6f5f1;--line:#d5d5d8;--glow:#ffd48a;--accent:#a3431f}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.58 system-ui,sans-serif}
+main,footer,#top div{max-width:960px;margin:auto;padding:0 5%}
+#top{background:var(--ink);color:#f6f5f1;padding:28px 0 44px}
+#top a{color:inherit}
+nav{font-size:.88rem}
+h1,h2,.he{font-family:Georgia,'Times New Roman',serif;font-weight:400}
+h1{font-size:clamp(2.3rem,7vw,4.4rem);line-height:1.05;letter-spacing:-.03em;margin:.5em 0 .3em}
+h2{font-size:clamp(1.6rem,4.4vw,2.4rem);line-height:1.15;margin:0 0 .4em}
+p{max-width:68ch;margin:.7em 0}
+.mirror{display:flex;justify-content:center;align-items:center;font:clamp(1.9rem,8vw,4.2rem) Georgia,serif;margin:.7em 0 .2em;gap:.3em}
+.mirror b{font-weight:400;color:var(--glow)}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+button{font:inherit;min-height:44px;padding:.4em 1em;border:1px solid var(--ink);border-radius:6px;background:transparent;color:inherit;cursor:pointer;margin:0 6px 6px 0}
+button.main{background:var(--ink);color:#fff}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid #d97c32;outline-offset:3px}
+#say{font:clamp(1.2rem,3.4vw,1.6rem)/1.35 Georgia,serif;color:var(--accent);min-height:2.7em}
+svg{width:100%;height:auto;display:block}
+svg text{font:13px system-ui,sans-serif;fill:var(--sub)}
+.verse{border-bottom:1px solid var(--line);padding:.7em 0}
+.verse a{font-size:.9rem;color:var(--sub)}
+.verse p{font:1.45rem/1.6 Georgia,serif;margin:.1em 0;max-width:none}
+mark{background:var(--glow);color:inherit;border-radius:3px;padding:0 .12em}
+u{text-decoration-color:var(--accent);text-underline-offset:.25em}
+.small,footer{font-size:.92rem;color:var(--sub)}
+footer{padding-block:28px 44px}
+@media(max-width:600px){svg text{font-size:27px}#plot{margin-top:12px}}
+</style>
+<div id="top"><div>
+<nav><a href="../../">Portfolio</a> · <a href="https://github.com/genesisnagel/genesisnagel/tree/main/projects/ehyeh-mirror">Read the paper</a></nav>
+<h1>The Name and the Mirror</h1>
+<div class="mirror" dir="rtl" lang="he"><b>אהיה</b><span>אשר</span><b>אהיה</b></div>
+<p>“I will be what I will be.” In Exodus 3:14 a verb meets itself across one small word, <i>asher</i>. How often does the Hebrew Bible do that, and does it ever do it this completely again?</p>
+</div></div>
+<main>
+<section>
+<h2>Can a shuffle make 144 echoes?</h2>
+<p>Outside Exodus, a verb returns across <i>asher</i> 144 times. Shuffle the second verbs among sentences with the same grammar in the same book, then count again.</p>
+<button class="main" id="one">Shuffle once</button><button id="many">Shuffle 500 times</button><button id="reset">Clear</button>
+<p id="say" role="status">Your shuffles will appear as orange bars.</p>
+<svg id="plot" viewBox="0 0 900 280" role="img" aria-label="Shuffled counts centre near 81. The Bible's count is 144."></svg>
+<p class="small">Grey shows our 200,000 saved shuffles. Their highest count was 116. The exact chance of 144 under this shuffle is about 3 in 10²².</p>
+<h2 style="margin-top:1.2em">Is it the hinge?</h2>
+<p>We found no evidence that it is. We compared similar verbs with and without <i>asher</i> between them, in the same chapter, at the same distance and with the second verb in the same form. With <i>asher</i> there were 38 echoes. The comparison predicted 48. The repeating looks like a wider habit of Hebrew.</p>
+</section>
+<section>
+<h2>Close the gap</h2>
+<p>All 151 echoes, Exodus included. Choose how many words lie between the two verbs, counting <i>asher</i>.</p>
+<div id="gaps"></div>
+<p id="count" role="status"></p>
+<div id="list"></div>
+<button id="more">Show more</button>
+</section>
+</main>
+<footer>
+<p>We found a habit of Hebrew writing and no hidden code. Several other ideas we tested failed, and <a href="https://github.com/genesisnagel/genesisnagel/tree/main/projects/ehyeh-mirror#what-failed">the paper lists them</a>.</p>
+<p>Nova Nagel and Arch Nagel · Text and verb tags from the Open Scriptures Hebrew Bible, CC BY 4.0</p>
+</footer>
+<script src="data.js"></script>
+<script src="lab.js"></script>
+</html>

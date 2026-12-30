@@ -1,0 +1,18 @@
+T1 vowel finder
+Torah tokens                       chosen יאהרעכחפדג             first four hit 3/4  chance 73/7315
+Torah distinct spellings           chosen יורלמבפ                first four hit 2/4  chance 991/7315
+Torah without four-letter-only words chosen יאהרעכחפדג             first four hit 3/4  chance 73/7315
+Prophets tokens                    chosen יואערכחפגק             first four hit 3/4  chance 73/7315
+Prophets distinct spellings        chosen יובמפלר                first four hit 2/4  chance 991/7315
+Prophets without four-letter-only words chosen יאוהערחכפג             first four hit 4/4  chance 1/7315
+Writings tokens                    chosen יולרבפחז               first four hit 2/4  chance 991/7315
+Writings distinct spellings        chosen יולרבפמ                first four hit 2/4  chance 991/7315
+Writings without four-letter-only words chosen יולרבפחז               first four hit 2/4  chance 991/7315
+books, tokens, hits of four: [(2, 15), (3, 24)] {'Gen': 'יארה', 'Exod': 'יאהר', 'Lev': 'יאהר', 'Num': 'יאהב', 'Deut': 'יואר', 'Josh': 'יולר', 'Judg': 'יאוע', '1Sam': 'יאוע', '2Sam': 'יאומ', '1Kgs': 'יאהר', '2Kgs': 'יאהר', 'Isa': 'יואע', 'Jer': 'יואע', 'Ezek': 'יואר', 'Hos': 'יואמ', 'Joel': 'יואמ', 'Amos': 'יואע', 'Obad': 'יולר', 'Jonah': 'יאהע', 'Mic': 'יואע', 'Nah': 'יורל', 'Hab': 'וירל', 'Zeph': 'יואב', 'Hag': 'יואכ', 'Zech': 'יואע', 'Mal': 'וימב', 'Ps': 'יולר', 'Prov': 'יורל', 'Job': 'יואע', 'Song': 'יוהל', 'Ruth': 'יאוע', 'Lam': 'יולר', 'Eccl': 'יולש', 'Esth': 'יולר', 'Dan': 'ילור', 'Ezra': 'יולב', 'Neh': 'יולר', '1Chr': 'יולר', '2Chr': 'יולר'}
+T3 rival alphabets
+spellings 51 rank 708 of 7315 top [('וימש', 125), ('דוימ', 117), ('וימת', 117), ('הומת', 116), ('הוימ', 113), ('ומרת', 110)]
+tokens 5207 rank 595 of 7315 top [('אולת', 21864), ('אכלת', 20517), ('אלעת', 18943), ('איכל', 18933), ('אוכל', 17423), ('אהלת', 17327)]
+words of the four letters: [('הוא', 1011), ('ויהי', 816), ('יהיה', 422), ('והיה', 406), ('ההוא', 371), ('היה', 345), ('או', 321), ('והוא', 223), ('היא', 192), ('היו', 172), ('ויהיו', 116), ('והיו', 114), ('יהיו', 114), ('ויהוה', 100), ('ההיא', 68), ('יהי', 50), ('הוי', 49), ('יהוא', 48), ('איה', 43), ('והיא', 40), ('אי', 30), ('אוי', 26), ('הוה', 15), ('אהה', 15), ('ואהי', 13), ('ואהיה', 12), ('ויהוא', 10), ('ואיה', 8), ('ווי', 6), ('ואי', 6), ('הוו', 5), ('הא', 4), ('איי', 3), ('ואיו', 3), ('איו', 3), ('והוי', 3), ('הו', 3), ('אהי', 3), ('אהוא', 3), ('האיה', 2), ('היהיה', 2), ('האי', 2), ('היי', 1), ('הויה', 1), ('היהוה', 1)]
+T4 the verse
+verse 0.5333333333333333 corpus mean 0.3846386627577209 all 694 23213 fifteen words 15 1196
+without Ehyeh 0.4166666666666667 all 8065

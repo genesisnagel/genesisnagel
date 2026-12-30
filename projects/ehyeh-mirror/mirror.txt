@@ -1,0 +1,53 @@
+S1, 200,000 shuffles, hits 0 p 4.9999750001249995e-06 {'units': 1704, 'movable': 805, 'echoes': 144, 'expected': 80.87, 'sd': 6.16, 'z': 10.25, 'largest': 116, 'hits': 0, 'n': 50000, 'p': 1.999960000799984e-05}
+histogram [(56, 4), (57, 6), (58, 9), (59, 12), (60, 29), (61, 58), (62, 90), (63, 150), (64, 240), (65, 424), (66, 638), (67, 912), (68, 1375), (69, 1868), (70, 2594), (71, 3610), (72, 4614), (73, 5745), (74, 7044), (75, 8423), (76, 9715), (77, 10868), (78, 11806), (79, 12466), (80, 12929), (81, 12967), (82, 12655), (83, 12187), (84, 11153), (85, 10208), (86, 9204), (87, 7801), (88, 6457), (89, 5284), (90, 4274), (91, 3424), (92, 2584), (93, 1865), (94, 1402), (95, 969), (96, 696), (97, 468), (98, 290), (99, 179), (100, 123), (101, 66), (102, 54), (103, 24), (104, 15), (105, 12), (106, 5), (107, 2), (108, 1), (110, 1), (116, 1)]
+inside chapter           {'units': 1704, 'movable': 981, 'echoes': 144, 'expected': 100.98, 'sd': 7.29, 'z': 5.91, 'largest': 132, 'hits': 0, 'n': 20000, 'p': 4.999750012499375e-05}
+inside chapter and tag   {'units': 1704, 'movable': 147, 'echoes': 144, 'expected': 139.39, 'sd': 4.01, 'z': 1.14, 'largest': 155, 'hits': 3108, 'n': 20000, 'p': 0.15544222788860557}
+each pair once           {'units': 1552, 'movable': 709, 'echoes': 126, 'expected': 71.06, 'sd': 5.75, 'z': 9.57, 'largest': 98, 'hits': 0, 'n': 20000, 'p': 4.999750012499375e-05}
+each root once per book  {'units': 1495, 'movable': 647, 'echoes': 107, 'expected': 61.54, 'sd': 5.49, 'z': 8.29, 'largest': 84, 'hits': 0, 'n': 20000, 'p': 4.999750012499375e-05}
+without be, do, say      {'units': 1096, 'movable': 392, 'echoes': 99, 'expected': 60.02, 'sd': 4.45, 'z': 8.77, 'largest': 78, 'hits': 0, 'n': 20000, 'p': 4.999750012499375e-05}
+without kaasher          {'units': 1348, 'movable': 555, 'echoes': 89, 'expected': 49.23, 'sd': 4.84, 'z': 8.21, 'largest': 68, 'hits': 0, 'n': 20000, 'p': 4.999750012499375e-05}
+Torah                    {'units': 489, 'movable': 251, 'echoes': 39, 'expected': 21.03, 'sd': 3.16, 'z': 5.69, 'largest': 35, 'hits': 0, 'n': 20000, 'p': 4.999750012499375e-05}
+Prophets                 {'units': 913, 'movable': 468, 'echoes': 87, 'expected': 49.17, 'sd': 4.73, 'z': 7.99, 'largest': 69, 'hits': 0, 'n': 20000, 'p': 4.999750012499375e-05}
+Writings                 {'units': 302, 'movable': 86, 'echoes': 18, 'expected': 10.68, 'sd': 2.21, 'z': 3.32, 'largest': 21, 'hits': 39, 'n': 20000, 'p': 0.00199990000499975}
+window 1                 {'units': 240, 'movable': 37, 'echoes': 29, 'expected': 24.15, 'sd': 2.12, 'z': 2.29, 'largest': 32, 'hits': 370, 'n': 20000, 'p': 0.018549072546372683}
+window 2                 {'units': 852, 'movable': 301, 'echoes': 79, 'expected': 51.56, 'sd': 4.31, 'z': 6.36, 'largest': 67, 'hits': 0, 'n': 20000, 'p': 4.999750012499375e-05}
+window 5                 {'units': 2955, 'movable': 1666, 'echoes': 239, 'expected': 136.48, 'sd': 8.17, 'z': 12.56, 'largest': 175, 'hits': 0, 'n': 20000, 'p': 4.999750012499375e-05}
+S2 same person {'cells': (61, 30, 509, 554), 'expected': 48.02, 'mh': 1.96, 'up': 0.0024067954868183844, 'two': 0.004813590973636769}
+echo gaps [(2, 31), (3, 44), (4, 64), (5, 8), (6, 4)] exact spelling 22
+identical words:
+   Gen.2.19 יקרא אשר יקרא gap 4 Vqi3ms Vqi3ms
+   Gen.31.18 רכש אשר רכש gap 4 Vqp3ms Vqp3ms
+   Exod.3.14 אהיה אשר אהיה gap 2 Vqi1cs Vqi1cs
+   Deut.8.13 ירבה אשר ירבה gap 5 Vqi3ms Vqi3ms
+   Deut.23.11 יהיה אשר יהיה gap 5 Vqi3ms Vqi3ms
+   Josh.10.39 עשה וכאשר עשה gap 4 Vqp3ms Vqp3ms
+   Judg.16.30 המית מאשר המית gap 4 Vhp3ms Vhp3ms
+   2Sam.7.15 הסרתי אשר הסרתי gap 4 Vhp1cs Vhp1cs
+   2Sam.15.20 הולך אשר הולך gap 4 Vqrmsa Vqrmsa
+   1Kgs.16.27 עשה אשר עשה gap 3 Vqp3ms Vqp3ms
+   1Kgs.22.39 בנה אשר בנה gap 4 Vqp3ms Vqp3ms
+   2Kgs.7.17 דבר אשר דבר gap 4 Vpp3ms Vpp3ms
+   2Kgs.23.16 קרא אשר קרא gap 4 Vqp3ms Vqp3ms
+   Eccl.1.10 היה אשר היה gap 3 Vqp3ms Vqp3ms
+   Isa.7.23 יהיה אשר יהיה gap 4 Vqi3ms Vqi3ms
+   Jer.34.18 כרתו אשר כרתו gap 4 Vqp3cp Vqp3cp
+   Ezek.5.7 עשיתם אשר עשיתם gap 6 Vqp2mp Vqp2mp
+   Ezek.8.6 עשים אשר עשים gap 6 Vqrmpa Vqrmpa
+   Ezek.11.12 עשיתם אשר עשיתם gap 5 Vqp2mp Vqp2mp
+   Ezek.12.25 אדבר אשר אדבר gap 3 Vpi1cs Vpi1cs
+   Ezek.14.23 עשיתי אשר עשיתי gap 4 Vqp1cs Vqp1cs
+   Ezek.43.3 ראיתי אשר ראיתי gap 3 Vqp1cs Vqp1cs
+first person both sides:
+   Gen.23.11 נתתי אשר נתתיה
+   Exod.3.14 אהיה אשר אהיה
+   Exod.33.19 וחנתי אשר אחן
+   Exod.33.19 ורחמתי אשר ארחם
+   2Sam.7.15 הסרתי אשר הסרתי
+   2Kgs.23.27 אסיר כאשר הסרתי
+   1Chr.17.13 אסיר כאשר הסירותי
+   Ezek.5.9 ועשיתי אשר עשיתי
+   Ezek.5.9 עשיתי אשר אעשה
+   Ezek.12.25 אדבר אשר אדבר
+   Ezek.14.23 עשיתי אשר עשיתי
+   Ezek.43.3 ראיתי אשר ראיתי
+any word A asher A, touching: [('Gen.31.1', 'לאבינו', 'ומאשר'), ('Gen.33.9', 'לך', 'אשר'), ('Exod.3.14', 'אהיה', 'אשר'), ('Josh.17.14', 'עד', 'אשר'), ('1Sam.1.27', 'שאלתי', 'אשר'), ('1Sam.25.11', 'טבחתי', 'אשר')]
