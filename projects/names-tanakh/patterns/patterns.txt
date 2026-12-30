@@ -1,0 +1,71 @@
+bare, free-standing Counter({'YHWH': 5201, 'Elohim': 875})
+
+P1 God speaking (1) vs humans speaking (0)
+  class 1 YHWH 755 Elohim 32 share 0.959
+  class 0 YHWH 1240 Elohim 235 share 0.841
+  within-book excess of YHWH in class 1: +3.9; within-chapter +4.3; chapter flip p=0.38243; within-chapter p=0.02560
+  odds ratio inside chapters 5.83
+
+P2 narrator (1) vs humans speaking (0)
+  class 1 YHWH 3206 Elohim 608 share 0.841
+  class 0 YHWH 1240 Elohim 235 share 0.841
+  within-book excess of YHWH in class 1: +4.9; within-chapter -2.5; chapter flip p=0.74106; within-chapter p=0.76911
+  odds ratio inside chapters 0.95
+
+P3 verb before the name: 2097 pairs, 20 words tested, global p=0.01645
+  אמר: YHWH 546, Elohim 37, YHWH expected 534.6, corrected p=0.0303, excess Gen-Kings/rest ['+4.1', '+7.3']
+  דרש: YHWH 6, Elohim 6, YHWH expected 8.6, corrected p=0.1090, excess Gen-Kings/rest ['-0.6', '-2.0']
+  שמע: YHWH 25, Elohim 10, YHWH expected 27.1, corrected p=0.6115, excess Gen-Kings/rest ['-1.2', '-0.9']
+  יסף: YHWH 11, Elohim 0, YHWH expected 9.7, corrected p=0.7329, excess Gen-Kings/rest ['+1.1', '+0.2']
+  זכר: YHWH 6, Elohim 5, YHWH expected 7.2, corrected p=0.9419, excess Gen-Kings/rest ['-1.2', '+0.0']
+  ענה: YHWH 19, Elohim 0, YHWH expected 17.9, corrected p=0.9553, excess Gen-Kings/rest ['+0.2', '+0.9']
+  יצא: YHWH 12, Elohim 3, YHWH expected 10.6, corrected p=0.9946, excess Gen-Kings/rest ['+1.7', '-0.2']
+  בוא: YHWH 11, Elohim 7, YHWH expected 12.6, corrected p=0.9959, excess Gen-Kings/rest ['-1.7', '+0.2']
+  נתן: YHWH 79, Elohim 18, YHWH expected 81.2, corrected p=0.9998, excess Gen-Kings/rest ['-2.0', '-0.1']
+
+P4 noun before the name: 2615 pairs, 25 words tested, global p=0.00005
+  איש: YHWH 0, Elohim 76, YHWH expected 25.4, corrected p=0.0000, excess Gen-Kings/rest ['-20.5', '-4.9']
+  דבר: YHWH 248, Elohim 8, YHWH expected 232.5, corrected p=0.0000, excess Gen-Kings/rest ['+12.4', '+3.1']
+  הר: YHWH 7, Elohim 7, YHWH expected 10.3, corrected p=0.0068, excess Gen-Kings/rest ['-2.4', '-0.8']
+  ארון: YHWH 34, Elohim 35, YHWH expected 44.4, corrected p=0.0083, excess Gen-Kings/rest ['-8.0', '-2.4']
+  אדני: YHWH 299, Elohim 1, YHWH expected 292.3, corrected p=0.0240, excess Gen-Kings/rest ['+1.5', '+5.2']
+  עין: YHWH 89, Elohim 4, YHWH expected 82.9, corrected p=0.0542, excess Gen-Kings/rest ['+5.5', '+0.6']
+  פנה: YHWH 246, Elohim 19, YHWH expected 238.4, corrected p=0.0810, excess Gen-Kings/rest ['+5.1', '+2.5']
+  שם: YHWH 75, Elohim 2, YHWH expected 70.7, corrected p=0.2905, excess Gen-Kings/rest ['+2.8', '+1.5']
+  כבוד: YHWH 35, Elohim 1, YHWH expected 32.9, corrected p=0.7104, excess Gen-Kings/rest ['+0.4', '+1.7']
+
+P5 YHWH first 89, Elohim (absolute) first 76, p=0.35
+  all pairs, any form, not adjacent, 10+ verses
+   YHWH first 185, Elohim first 87, p=2.8e-09
+   YHWH first 24, El first 18, p=0.44
+   YHWH first 11, Adonai first 3, p=0.057
+   YHWH first 7, Yah first 11, p=0.48
+   Elohim first 20, El first 12, p=0.22
+   Elohim first 11, Adonai first 11, p=1
+   El first 14, Shaddai first 1, p=0.00098
+
+P6 chapters at a multiple of 7: 119; one off: 221; expected 113.3; p=0.527; 6/7/8 = 79/84/60
+
+P7 Esther 3045 words, 0 names. Windows of that length elsewhere 214160, empty 0. Lowest counts [(12, '1CH'), (18, 'GEN'), (25, '2SA'), (28, 'EXO'), (29, 'LEV')]
+  books with fewest names: [(0, 'EST', 3045), (0, 'SNG', 1251), (8, 'OBA', 291), (14, 'NAM', 558), (17, 'HAB', 671), (23, 'RUT', 1295)]
+  longest nameless runs in words [(3045, 'EST'), (1251, 'SNG'), (1201, 'GEN'), (1198, '1CH'), (1173, 'EXO'), (934, 'NUM')]
+
+P8 Esther acrostics first/forward, first/back, last/forward, last/back [1, 1, 1, 1] [['EST 5:4!7'], ['EST 1:20!10'], ['EST 7:7!18'], ['EST 5:13!2']]; expected 1.21; p=0.0382
+P9 Tanakh [24, 34, 38, 25] total 121, expected 135.3 sd 11.8; two-sided p=0.2429
+  rate per 1000 words by book, top: [(2.09, 'JOL', 2), (1.31, 'EST', 4), (1.02, '1CH', 11), (0.96, 'ZEC', 3), (0.77, 'RUT', 1), (0.7, 'JOS', 7), (0.65, 'LAM', 1), (0.51, 'JDG', 5)]
+
+C1 Psalms: strongest block 42-83, p=0.0005; inside [ 32. 156.], outside [529.  26.]
+C2 switches inside chapters 600, expected 683.9, p=0.0002
+
+Holm
+  P4 noun before the name: raw 5e-05, corrected 0.0004
+  P3 verb before the name: raw 0.0164, corrected 0.115
+  P8 Esther acrostic: raw 0.0382, corrected 0.229
+  P9 Tanakh acrostic: raw 0.243, corrected 1
+  P5 order: raw 0.35, corrected 1
+  P1 God speaking (1) vs humans speaking (0): raw 0.382, corrected 1
+  P6 sevens: raw 0.527, corrected 1
+  P2 narrator (1) vs humans speaking (0): raw 0.769, corrected 1
+
+I am + name, by speaker
+[(('YHWH', 'God'), 194), (('YHWH', 'narrator'), 12), (('El', 'God'), 6), (('Adonai', 'God'), 5), (('Elohim', 'God'), 4), (('YHWH', 'Moses'), 3), (('El', 'Jacob (Israel)'), 1), (('YHWH', 'Deborah'), 1), (('YHWH', 'prophet of Yahweh sent to Israel'), 1), (('Adonai', 'David'), 1), (('YHWH', 'prophet'), 1), (('YHWH', 'man of God (prophet to the king of Israel)'), 1), (('YHWH', 'David'), 1), (('Elohim', 'narrator'), 1)]

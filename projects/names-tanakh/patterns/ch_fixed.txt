@@ -1,0 +1,32 @@
+within chapter, without man-of and Adonai: 2239 pairs, global chapter-vote p=0.00005
+   שם chapters 13 t=+2.78 corrected p=0.0217
+   ארון chapters 10 t=-2.56 corrected p=0.0678
+   כבוד chapters 7 t=+2.52 corrected p=0.0878
+   פנה chapters 23 t=+2.18 corrected p=0.2653
+   הר chapters 5 t=-2.14 corrected p=0.3331
+   דבר chapters 27 t=+2.05 corrected p=0.4118
+   נאם chapters 4 t=+1.80 corrected p=0.6969
+within book, without man-of and Adonai: 2239 pairs, global chapter-vote p=0.00005
+   נאם chapters 71 t=+5.16 corrected p=0.0000
+   שם chapters 57 t=+4.36 corrected p=0.0000
+   דבר chapters 137 t=+3.39 corrected p=0.0014
+   תועבה chapters 10 t=+2.87 corrected p=0.0266
+   דרך chapters 12 t=+2.85 corrected p=0.0305
+   פנה chapters 119 t=+2.79 corrected p=0.0423
+   רוח chapters 33 t=-2.59 corrected p=0.0932
+X Gen-Kings, book: 930 pairs, global chapter-vote p=0.00005
+   שם chapters 22 t=+3.76 corrected p=0.0000
+   פנה chapters 74 t=+3.52 corrected p=0.0001
+   עבד chapters 14 t=+2.85 corrected p=0.0103
+   פה chapters 23 t=+2.83 corrected p=0.0118
+   עין chapters 39 t=+2.48 corrected p=0.0672
+   רוח chapters 20 t=-2.34 corrected p=0.1112
+   יד chapters 13 t=+2.06 corrected p=0.3180
+X rest, book: 1309 pairs, global chapter-vote p=0.00005
+   נאם chapters 65 t=+5.16 corrected p=0.0000
+   דבר chapters 97 t=+3.62 corrected p=0.0004
+   יראה chapters 18 t=+3.26 corrected p=0.0029
+   שם chapters 35 t=+2.80 corrected p=0.0240
+   תועבה chapters 7 t=+2.40 corrected p=0.1373
+   תורה chapters 16 t=+2.04 corrected p=0.4092
+   בית chapters 83 t=-1.98 corrected p=0.4615

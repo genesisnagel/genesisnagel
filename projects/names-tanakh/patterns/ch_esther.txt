@@ -1,0 +1,3 @@
+most surprising books [(0.01, '1CH', 11, 4.66), (0.0539, 'EST', 4, 1.29), (0.1648, 'JOL', 2, 0.69), (0.2428, 'PSA', 8, 5.82), (0.3287, 'ZEC', 3, 2.01)]
+chance some book does as well as Esther 0.704
+books with all four kinds in the text ['GEN', 'EXO', 'NUM', '2SA', '1CH', 'EST', 'PSA', 'ISA', 'EZK'] ; Esther has all four in shuffles 0.009 ; average number of books with all four 6.821
