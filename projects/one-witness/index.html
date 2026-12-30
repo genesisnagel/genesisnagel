@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Thousand Copies, One Witness</title>
+<style>
+:root{--ink:#17231f;--paper:#d9e4dc;--leaf:#f3f7f2;--wept:#134f8c;--slept:#9c2a1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "Iowan Old Style",Palatino,"Book Antiqua",serif}
+main{max-width:62rem;margin:0 auto;padding:2.2rem 1rem 3rem}
+h1{font-size:clamp(2rem,6.5vw,3.4rem);line-height:1.05;margin:0 0 .6rem;font-weight:600}
+h2{font-size:1.25rem;margin:1.8rem 0 .4rem}
+p{margin:.5rem 0;max-width:42rem}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.6rem;align-items:start;margin-top:1.2rem}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+svg{display:block;width:100%;height:auto;background:var(--leaf);border:1px solid var(--ink)}
+svg text{font:600 15px "Iowan Old Style",Palatino,serif;text-anchor:middle;dominant-baseline:central}
+.node{cursor:pointer}
+.key{font-size:.92rem;margin:.4rem 0}
+.key b.w,.w{color:var(--wept)}.key b.s,.s{color:var(--slept)}
+#verdict{font-size:1.35rem;line-height:1.3;margin:0 0 .3rem}
+.bar{display:flex;height:1.1rem;border:1px solid var(--ink);background:var(--slept);margin:.5rem 0}
+.bar div{background:var(--wept);border-right:2px solid var(--leaf)}
+ul{margin:.3rem 0;padding-left:1.2rem}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:.2rem .3rem .2rem 0;font-weight:400}
+thead th{font-size:.92rem;border-bottom:1px solid var(--ink)}
+select,input,button{font:inherit;color:inherit;background:var(--leaf);border:1px solid var(--ink);border-radius:3px;padding:.3rem .4rem;max-width:100%}
+td select{width:100%}
+button{cursor:pointer;padding:.4rem .8rem;margin:.3rem .4rem .3rem 0}
+#apply{background:var(--ink);color:var(--leaf)}
+.set{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;margin:.8rem 0}
+.set label{font-size:.95rem}
+.set input{display:block;width:7.5rem}
+:focus-visible{outline:3px solid #b56a00;outline-offset:2px}
+a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<h1>A Thousand Copies, One Witness</h1>
+<p>The original is lost. Five surviving manuscripts say <span class="s">the king slept</span>. Two say <span class="w">the king wept</span>. What did the original say?</p>
+<p>It depends on who copied whom. Change the family tree or the readings and see what the evidence supports.</p>
+<div><button type="button" id="p1">Five against two</button><button type="button" id="p2">One against six</button></div>
+<div class="cols">
+<section>
+<svg id="tree" role="img" aria-label="Family tree of the manuscripts"></svg>
+<p class="key"><b class="w">W</b> wept · <b class="s">S</b> slept · dashed: lost. Select a lettered manuscript to change its reading.</p>
+<div role="status">
+<p id="verdict"></p>
+<p id="count"></p>
+</div>
+<div class="bar" aria-hidden="true"><div id="fill"></div></div>
+<h2>What each branch counts for</h2>
+<ul id="branches"></ul>
+<p id="cap"></p>
+<h2>How to overturn the verdict</h2>
+<p id="flip"></p>
+<button type="button" id="apply" hidden>Make these changes</button>
+</section>
+<section>
+<table>
+<thead><tr><th>Manuscript</th><th>Says</th><th>Copied from</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<div class="set">
+<label>More copies of α that say slept<input id="extra" type="number" min="0" max="100000" step="1"></label>
+<label>Wept miscopied as slept (%)<input id="r01" type="number" min="0.1" max="49" step="0.1"></label>
+<label>Slept miscopied as wept (%)<input id="r10" type="number" min="0.1" max="49" step="0.1"></label>
+</div>
+<p id="bad" role="alert"></p>
+</section>
+</div>
+<h2>Why a thousand copies count once</h2>
+<p>Copies of α can only tell you what α said. Suppose you had a thousand of them and knew α’s wording for certain. You would still have just one copy of the original, and it could be wrong. So the whole family can never count for more than α itself.</p>
+<p>The two others were copied from the original separately. For both to be wrong, the same slip had to happen twice.</p>
+<h2>What this leaves out</h2>
+<p>The manuscripts and the sentence are invented. The page allows two readings, assumes scribes err independently and gives each manuscript one source. Before any evidence, both readings are equally likely. Real scribes compared copies, corrected them and made the same tempting mistake. Real family trees are themselves uncertain, which is why the page looks for the changes that would matter.</p>
+<p><a href="https://github.com/genesisnagel/genesisnagel/tree/main/projects/one-witness">Read the argument, checks and sources</a> · Arch Nagel</p>
+</main>
+<script src="stemma.js"></script>
+<script>
+const $ = id => document.getElementById(id), NAMES = ['Original', 'α', 'β', 'A', 'B', 'C', 'D', 'E', 'F', 'G'], WORD = ['wept', 'slept'];
+const LOST = 3;
+const PRESETS = {
+  p1: { parent: [-1, 0, 0, 1, 1, 1, 1, 1, 0, 0], read: [null, null, null, 1, 1, 1, 1, 1, 0, 0], r01: 5, r10: 5, more: 0 },
+  p2: { parent: [-1, 0, 0, 1, 1, 1, 1, 1, 0, 0], read: [null, null, null, 1, 1, 1, 1, 1, 0, 1], r01: 20, r10: 1, more: 0 }
+};
+let t, plan = null;
+const copy = p => ({ ...p, parent: p.parent.slice(), read: p.read.slice() });
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
+const pct = p => { const x = Math.max(p, 1 - p) * 100; return x > 99.95 ? 'over 99.9%' : x < 50.05 ? 'barely over 50%' : x.toFixed(1) + '%'; };
+const odds = l => { const x = Math.exp(Math.abs(l)); return (x >= 100 ? Math.round(x).toLocaleString('en-US') : x.toFixed(x < 10 ? 2 : 1)) + ' to 1'; };
+const model = () => ({ parent: t.parent, read: t.read, r01: t.r01 / 100, r10: t.r10 / 100, extra: { 1: [0, t.more] } });
+const below = v => { let c = v === 1 ? t.more : 0; t.parent.forEach((p, i) => { if (p === v) c += (i >= LOST ? 1 : 0) + below(i); }); return c; };
+
+function buildRows() {
+  $('rows').replaceChildren();
+  for (let i = 1; i < NAMES.length; i++) {
+    const tr = el('tr'), says = el('td'), from = el('td');
+    tr.append(el('th', NAMES[i]), says, from);
+    if (i < LOST) says.textContent = 'lost';
+    else {
+      const s = el('select'); s.id = 'read' + i; s.setAttribute('aria-label', 'Reading of ' + NAMES[i]);
+      [['0', 'wept'], ['1', 'slept'], ['', 'illegible']].forEach(([v, w]) => { const o = el('option', w); o.value = v; s.append(o); });
+      s.onchange = () => { t.read[i] = s.value === '' ? null : +s.value; draw(); };
+      says.append(s);
+    }
+    const f = el('select'); f.id = 'from' + i; f.setAttribute('aria-label', 'Source of ' + NAMES[i]);
+    f.onchange = () => { t.parent[i] = +f.value; draw(); };
+    from.append(f); $('rows').append(tr);
+  }
+}
+function syncRows() {
+  for (let i = 1; i < NAMES.length; i++) {
+    if (i >= LOST) $('read' + i).value = t.read[i] === null ? '' : t.read[i];
+    const f = $('from' + i); f.replaceChildren();
+    NAMES.forEach((name, p) => { const q = t.parent.slice(); q[i] = p; if (p !== i && Stemma.valid(q)) { const o = el('option', p ? name : 'the original'); o.value = p; f.append(o); } });
+    f.value = t.parent[i];
+  }
+  $('extra').value = t.more; $('r01').value = t.r01; $('r10').value = t.r10;
+}
+function drawTree() {
+  const NS = 'http://www.w3.org/2000/svg', svg = $('tree'), pos = []; let slot = 0, deep = 0;
+  const place = (v, d) => {
+    deep = Math.max(deep, d);
+    const kids = t.parent.flatMap((p, i) => p === v ? [i] : []);
+    const xs = kids.map(k => place(k, d + 1));
+    const x = xs.length ? (xs[0] + xs[xs.length - 1]) / 2 : 26 + 46 * slot++;
+    pos[v] = [x, 30 + 74 * d]; return x;
+  };
+  place(0, 0);
+  const w = Math.max(6 + 46 * slot, 250);
+  svg.replaceChildren(); svg.setAttribute('viewBox', `0 0 ${w} ${60 + 74 * deep}`);
+  const s = (tag, at, text) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (text) e.textContent = text; return e; };
+  pos.forEach(([x, y], i) => { if (i) { const [a, b] = pos[t.parent[i]]; svg.append(s('path', { d: `M${a} ${b}C${a} ${b + 38} ${x} ${y - 38} ${x} ${y}`, fill: 'none', stroke: '#17231f', 'stroke-width': 1.5 })); } });
+  pos.forEach(([x, y], i) => {
+    const r = t.read[i], lost = i < LOST, color = r === null ? '#f3f7f2' : r ? '#9c2a1c' : '#134f8c';
+    const g = s('g', lost ? {} : { class: 'node' });
+    g.append(s('circle', { cx: x, cy: y, r: 18, fill: color, stroke: '#17231f', 'stroke-width': 1.5, 'stroke-dasharray': lost ? '4 3' : 'none' }));
+    g.append(s('text', { x, y, fill: r === null ? '#17231f' : '#fff' }, i === 0 ? '?' : lost ? NAMES[i] : NAMES[i] + (r === null ? '' : WORD[r][0].toUpperCase())));
+    if (!lost) g.addEventListener('click', () => { t.read[i] = r === 0 ? 1 : r === 1 ? null : 0; draw(); });
+    svg.append(g);
+  });
+}
+function describe(steps) { return steps.map(m => `${NAMES[m.node]} was copied from ${m.to ? NAMES[m.to] : 'the original'}`).join(' and '); }
+function draw() {
+  syncRows(); drawTree(); $('bad').textContent = '';
+  const m = model(), r = Stemma.solve(m), tie = Math.abs(r.odds) < 1e-9, win = r.p0 > .5 ? 0 : 1;
+  const v = $('verdict'); v.replaceChildren();
+  if (tie) v.append('The evidence favors neither reading.');
+  else v.append('The original probably said ', el('b', WORD[win], 'ws'[win]), ` (${pct(r.p0)}).`);
+  const votes = [0, 1].map(x => t.read.filter(y => y === x).length + (x ? t.more : 0));
+  $('count').textContent = `Head count: ${votes[0].toLocaleString('en-US')} wept, ${votes[1].toLocaleString('en-US')} slept.` + (!tie && votes[win] < votes[1 - win] ? ' The majority is probably wrong.' : '');
+  $('fill').style.width = r.p0 * 100 + '%';
+  $('branches').replaceChildren();
+  t.parent.forEach((p, i) => {
+    if (p !== 0) return;
+    const b = r.branch[i], n = below(i); if (i < LOST && !n) return;
+    const li = el('li', NAMES[i] + (n ? ` with ${n.toLocaleString('en-US')} below it: ` : ': '));
+    if (Math.abs(b) < 1e-9) li.append('no evidence either way'); else li.append(el('b', WORD[b > 0 ? 0 : 1], b > 0 ? 'w' : 's'), ', ' + odds(b));
+    $('branches').append(li);
+  });
+  const top = Stemma.ceiling(m);
+  $('cap').textContent = `With these error rates, no branch can ever count for more than ${odds(top[0])} for wept or ${odds(top[1])} for slept, however many copies it holds.`;
+  plan = null; $('apply').hidden = true;
+  if (tie) { $('flip').textContent = 'There is no verdict to overturn.'; return; }
+  const o = Stemma.overturn(m);
+  if (o.count) {
+    plan = o.steps[o.count - 1].parent;
+    const after = Stemma.solve({ ...m, parent: plan });
+    let text = `${o.count === 1 ? 'One change is' : 'Two changes are'} enough. If ${describe(o.steps)}, the answer becomes ${WORD[1 - win]} (${pct(after.p0)}).`;
+    if (o.count === 2) { const one = Stemma.solve({ ...m, parent: o.weakest.parent }).p0; text += ` No single change does it. The most damaging is if ${describe([o.weakest])}, which leaves ${WORD[win]} at ${pct(one)}.`; }
+    $('flip').textContent = text; $('apply').hidden = false;
+  } else $('flip').textContent = 'No one or two changes to the family tree would do it.';
+}
+for (const id of ['p1', 'p2']) $(id).onclick = () => { t = copy(PRESETS[id]); draw(); };
+$('apply').onclick = () => { if (plan) { t.parent = plan.slice(); draw(); } };
+for (const [id, key] of [['extra', 'more'], ['r01', 'r01'], ['r10', 'r10']]) $(id).onchange = () => {
+  const x = $(id).valueAsNumber, ok = id === 'extra' ? Number.isInteger(x) && x >= 0 && x <= 100000 : x >= .1 && x <= 49;
+  if (!ok) { $('bad').textContent = id === 'extra' ? 'Use a whole number from 0 to 100,000.' : 'Use a chance from 0.1% to 49%.'; return; }
+  t[key] = x; draw();
+};
+buildRows(); $('p1').click();
+</script>
+</body>
+</html>

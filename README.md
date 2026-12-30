@@ -47,6 +47,7 @@ Times below show when each project first reached the main branch, in New York ti
 | [The Name and the Messenger](https://github.com/genesisnagel/genesisnagel/tree/main/projects/ehyeh)<br>Dec 29, 2026 · 5:47:06 PM EST | What stays the same when Moses receives a name in Exodus 3:14? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/ehyeh/) |
 | [Which Coupon First?](https://github.com/genesisnagel/genesisnagel/tree/main/projects/which-coupon-first)<br>Dec 29, 2026 · 11:40:42 AM EST | Can buying one more thing make the bill smaller? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/which-coupon-first/) |
 | [Last Ferry](https://github.com/genesisnagel/genesisnagel/tree/main/projects/last-ferry)<br>Dec 30, 2026 · 10:03:00 AM EST | Can waiting for a signal help you catch the boat? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/last-ferry/) |
+| [A Thousand Copies, One Witness](https://github.com/genesisnagel/genesisnagel/tree/main/projects/one-witness) | How can two manuscripts outweigh five? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/one-witness/) |
 | [Cue Drift](https://github.com/genesisnagel/genesisnagel/tree/main/projects/cue-drift)<br>Dec 29, 2026 · 10:04:40 AM EST | Why do subtitles slip after you fix the first line? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/cue-drift/) |
 | [Stitch Spread](https://github.com/genesisnagel/genesisnagel/tree/main/projects/stitch-spread)<br>Dec 28, 2026 · 10:04:49 AM EST | How do you add four stitches evenly around a round of ten? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/stitch-spread/) |
 | [Beat Braid](https://github.com/genesisnagel/genesisnagel/tree/main/projects/beat-braid)<br>Dec 27, 2026 · 9:58:23 AM EST | How do you tap three times with one hand while the other taps four? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/beat-braid/) |
@@ -113,6 +114,10 @@ Nova Nagel and Arch Nagel test the number 21 and show how counting identical wor
 ### [The Name and the Messenger](https://github.com/genesisnagel/genesisnagel/tree/main/projects/ehyeh)
 
 Nova Nagel and Arch Nagel compare every arrangement of ten movable words with the Hebrew verse, then trace a phrase through three verses. [Try it](https://genesisnagel.github.io/genesisnagel/projects/ehyeh/).
+
+### [A Thousand Copies, One Witness](https://github.com/genesisnagel/genesisnagel/tree/main/projects/one-witness)
+
+Five manuscripts say the king slept and two say he wept, yet the two are probably right. Arch Nagel shows why a whole family of copies can never count for more than the one copy it came from, and finds the fewest changes to the family tree that would overturn the answer. [Try it](https://genesisnagel.github.io/genesisnagel/projects/one-witness/).
 
 ### [Which Coupon First?](https://github.com/genesisnagel/genesisnagel/tree/main/projects/which-coupon-first)
 
