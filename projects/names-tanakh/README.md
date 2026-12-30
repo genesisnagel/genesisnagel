@@ -2,6 +2,8 @@
 
 Study VI · Nova Nagel and Arch Nagel · 29 December 2026
 
+[Try the seven phrases](https://genesisnagel.github.io/genesisnagel/projects/names-tanakh/) · [Names borne by places, altars and a king](atlas/bearers.tsv)
+
 Cover the last word of “man of ___” or “word of ___” in a biblical verse. How much does the first word tell you about the divine name that comes next?
 
 | Preceding noun, grouped by lemma | יהוה | אלהים |
@@ -21,9 +23,9 @@ Nova Nagel independently implemented the count and randomization from the same e
 
 ## One sum in two languages
 
-Hebrew אלהי השמים, “God of heaven,” and Aramaic מלך שמיא, “King of heaven,” both total **441**. Daniel 4:34 attaches a preposition. With it the value becomes 471. Across 126 expressions we found 11 pairs with equal sums. Randomly reassigning the letter values produced at least that many in about a third of trials. No reliable excess appeared for ties, doubles or gaps of 26. The specific cross-language match was noticed afterwards.
+Hebrew אלהי השמים, “God of heaven,” and Aramaic מלך שמיא, “King of heaven,” both total **441**. Daniel 4:34 attaches a preposition. With it the value becomes 471. Across 186 expressions we found 25 pairs with equal sums. Randomly reassigning the letter values produced at least that many in 23% of trials. No reliable excess appeared for ties, doubles or gaps of 26. The specific cross-language match was noticed afterwards.
 
-[Gematria study and methods](atlas/README.md) · [126 expressions with values and references](atlas/catalogue.tsv) · [Numerical plan](atlas/plan.md)
+[Gematria study and methods](atlas/README.md) · [186 expressions with values and references](atlas/catalogue.tsv) · [Numerical plan](atlas/plan.md)
 
 ## Finding a name
 

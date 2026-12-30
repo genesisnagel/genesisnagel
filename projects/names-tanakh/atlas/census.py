@@ -34,6 +34,12 @@ if __name__=='__main__':
    for k,rr in sorted(data.items()):
     print(k if isinstance(k,str) else ':'.join(k),value(k if isinstance(k,str) else k[1]),len(rr),','.join(rr),sep='\t',file=table)
  print(len(verses),hits)
+ with open("bearers.tsv","w") as f:
+  print("verse","label","value","bearer",sep="\t",file=f)
+  for line,obj in zip(open("bearers.txt"),["place","altar","altar","altar","king","Jerusalem","city"]):
+   r,s=line.strip().split(" ",1)
+   if s not in " ".join(verses[r]):print(r,s,verses[r])
+   print(r,s,value(s),obj,sep="\t",file=f)
  with open('catalogue.tsv','w') as out:
   print('expression','value','example','exact sequences','verses',sep='\t',file=out)
   phrases={}

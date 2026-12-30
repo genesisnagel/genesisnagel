@@ -8,7 +8,7 @@ One letter matters. Daniel actually writes למלך שמיא, *to* the King of h
 
 ## What counts as a name?
 
-The [catalogue](catalogue.tsv) gives 126 distinct expressions with verse examples, including names, titles, descriptions, metaphors and inflected forms. Read the reference before deciding what to count. “My shepherd” describes a relationship. “I will be” can function as a verb. The stone of Israel in Genesis 49:24 and the redeemer in Job 19:25 are disputed. The Ancient of Days in Daniel is a visionary designation. We keep the written form in Daniel 3:26. An altar called יהוה נסי (Exodus 17:15), a place called יהוה יראה (Genesis 22:14) and the city יהוה שמה (Ezekiel 48:35) illustrate why a sacred name inside a label does not settle who or what bears it.
+The [catalogue](catalogue.tsv) gives 186 distinct expressions with verse examples, including names, titles, descriptions, metaphors and inflected forms. Read the reference before deciding what to count. “My shepherd” describes a relationship. “I will be” can function as a verb. The stone of Israel in Genesis 49:24 and the redeemer in Job 19:25 are disputed. The Ancient of Days in Daniel is a visionary designation. We keep the written form in Daniel 3:26. An altar called יהוה נסי (Exodus 17:15), a place called יהוה יראה (Genesis 22:14) and the city יהוה שמה (Ezekiel 48:35) illustrate why a sacred name inside a label does not settle who or what bears it.
 
 Our scan covers all 23,213 verses in the 39 source files of the Hebrew canon, including Aramaic. The list is open to additions. We cannot certify every possible epithet or every referent. Three different tools let readers check coverage.
 
@@ -23,13 +23,15 @@ We fixed [three questions](plan.md) before scoring. We compared the ten short fo
 | List | Relationship | Observed | Mean shuffled | Upper p | Mean within bands | Upper p |
 |---|---|---:|---:|---:|---:|---:|
 | Ten | Equal | 0 | 0.13 | 1 | 0.07 | 1 |
-| Ten | Double | 1 | 0.14 | .1262 | 0.19 | .17175 |
+| Ten | Double | 1 | 0.14 | .1862 | 0.19 | .17175 |
 | Ten | Gap 26 | 0 | 0.18 | 1 | 0.30 | 1 |
-| Full | Equal | 11 | 9.16 | .32535 | 8.28 | .21895 |
-| Full | Double | 9 | 10.03 | .5841 | 11.10 | .7518 |
-| Full | Gap 26 | 22 | 17.27 | .2339 | 17.23 | .17555 |
+| Full | Equal | 25 | 19.73 | .2300 | 18.28 | .1022 |
+| Full | Double | 19 | 20.44 | .52945 | 23.40 | .8123 |
+| Full | Gap 26 | 53 | 37.55 | .13715 | 38.23 | .03605 |
 
-The one double is אלוה at 42 and אהיה at 21. For the full list, even the more restrictive shuffle produced at least eleven ties in 4,378 of 19,999 trials. **No excess reached significance**, even before correcting for twelve comparisons. All Bonferroni-adjusted p values are 1. This result concerns these three numerical relationships only.
+The one double in the short list is אלוה at 42 and אהיה at 21. In the extended list the gap of 26 stands out only under the band shuffle. Its raw p of .03605 becomes .4326 after twelve comparisons. No result survives correction.
+
+After the original analysis we added 60 expressions, including divine titles, family references and clauses naming God. This expanded analysis is exploratory. We retained the original scoring rules. The [seven other naming passages](bearers.tsv) concern an altar, king, city or place and are excluded from these tests. Some readings are disputed, including who bears the name in Genesis 33:20.
 
 Each trial gives every occurrence of a letter the same new value across all expressions. One model permutes all 22 values. The other preserves the units, tens and hundreds groups. This keeps recurring words and shared letters together. Upper p is (1 + trials tying or exceeding the count) / 20,000. These models test the conventional assignments given our editorial choices. They cannot measure authorial intent or establish the likelihood of a particular interpretation.
 

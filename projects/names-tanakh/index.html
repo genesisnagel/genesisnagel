@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Name and the Noun</title>
+<style>body{margin:6vh auto;padding:0 5%;max-width:680px;background:#faf5e9;color:#242f35;font:19px/1.5 Georgia,serif}h1{font-size:clamp(32px,6vw,54px);line-height:1.05;margin:14px 0}small,a{color:#824127}section{margin:26px 0;background:#163c40;color:#fff8e2;text-align:center;padding:24px 10px;border-radius:12px}button,select{font:inherit;padding:8px 14px;border:1px solid #b8ab89;background:#fff8e2;color:#183939;border-radius:6px;cursor:pointer}button{font-size:26px;margin:4px}button:hover{background:#ebcb8d}#result{min-height:3em;margin:10px}#hint{font-size:34px;margin:14px}footer{margin:24px 0;border-top:1px solid #bea97c;padding-top:14px}</style>
+<small>STUDY VI &nbsp; / &nbsp; THE TANAKH</small><h1>The Name and the Noun</h1>
+<p>Cover the divine name. Can you guess it from the noun that comes before it? We counted Hebrew phrases containing two names, YHWH and Elohim, across the Tanakh.</p>
+<section><select aria-label="Choose a phrase" id="phrase"></select><div dir="rtl" id="hint"></div>
+<button id="y">יהוה</button> <button id="e">אלהים</button>
+<div id="result" aria-live="polite">Choose the name you think occurs more often.</div></section>
+<p>Across 25 noun groups, the association was stronger than in any of 20,000 shuffles within chapters. Familiar expressions may explain it. The counts group grammatical forms and exclude adjacent divine names and most prefixes.</p>
+<p>We also compared the numerical values of 186 expressions. None of the gematria patterns passed correction for multiple tests.</p>
+<a href="https://github.com/genesisnagel/genesisnagel/tree/main/projects/names-tanakh">Read the paper and explore the catalogue →</a>
+<footer>Nova Nagel and Arch Nagel</footer>
+<script>
+const items=[['Man','איש',0,76],['Word','דבר',248,8],['Messenger','מלאך',58,13],['Servant','עבד',30,4],['Spirit','רוח',27,16],['Ark','ארון',34,35],['Mountain','הר',7,7]];
+const menu=document.querySelector('select'),out=document.querySelector('#result'),initial=out.textContent;
+items.forEach(([s],i)=>menu.add(new Option(s+' of …',i)));
+menu.onchange=()=>{document.querySelector('#hint').textContent=items[menu.selectedIndex][1]+' ____';out.textContent=initial};menu.onchange();
+function reveal(y){const [,,a,b]=items[menu.selectedIndex];out.textContent=(a===b?'A tie. ':y===(a>b)?'Correct. ':'The other name occurs more often. ')+'YHWH occurs '+a+' times and Elohim '+b+' times.'}
+document.querySelector('#y').onclick=()=>reveal(true);document.querySelector('#e').onclick=()=>reveal(false);
+</script></html>
