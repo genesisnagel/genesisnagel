@@ -1,0 +1,36 @@
+641 [('מארת', 2), ('ונשרפה', 1), ('אמרת', 36), ('תאמר', 55), ('מראת', 1), ('להורת', 2), ('ולשרקה', 5), ('ושלשה', 33), ('והכרתי', 34), ('ראמת', 3), ('באחריתך', 3), ('שלושה', 8), ('הכריתו', 1), ('הכירות', 2), ('לתורה', 2), ('והפרשים', 1), ('הפיצותים', 1), ('תפוצינה', 1), ('ראיתיך', 1), ('תארם', 1), ('וירכתה', 1), ('שמשא', 1), ('במחלקתהון', 1), ('במחלקותיהם', 1)]
+620 484 range 430 513 mean 478.1951219512195
+(21, 501, 620) Exod.20.2 Exod.20.17 אך 172 16
+(21, 501, 620) Deut.27.18 Deut.28.7 אך 171 16
+(21, 501, 620) Isa.56.12 Isa.57.12 אך 167 13
+(21, 501, 620) Ezek.27.6 Ezek.27.17 אך 149 12
+(21, 21, 620) Mic.7.6 Mic.7.18 כא 160 13
+(21, 501, 620) Ps.89.31 Ps.89.52 אך 156 22
+(21, 501, 620) Prov.22.28 Prov.23.19 אך 168 21
+Exod.3.14 book & distinct count sum 1 121
+Exod.3.14 book & distinct count sum or difference 1 121
+Exod.3.14 book & token count sum 1 75
+Exod.3.14 book & token count sum or difference 1 75
+Exod.3.14 distinct count sum 13 1548
+Exod.3.14 distinct count sum or difference 13 1548
+Exod.3.14 book sum 9 1213
+Exod.3.14 book sum or difference 9 1213
+any of 15, donors with replacement book & distinct count sum 0.6172753473566481
+any of 15, donors with replacement book & distinct count sum or difference 0.6982642684172194
+any of 15, donors with replacement book & token count sum 0.546387458006719
+any of 15, donors with replacement book & token count sum or difference 0.730508073178802
+any of 15, donors with replacement distinct count sum 0.5317528643315287
+any of 15, donors with replacement distinct count sum or difference 0.7574370371540283
+any of 15, donors with replacement book sum 0.4925612894854089
+any of 15, donors with replacement book sum or difference 0.6961333216790747
+any of 15, independent shifts per book 0.49404408911793096
+Exodus 11 token windows with 641 99 16703
+כה תאמר 12 4 4 25-verse flanks ['Exod.19.3'] ['Exod.20.22']
+['Exod.3.14', 'Exod.3.15', 'Exod.19.3', 'Exod.20.22', '2Sam.7.8', '2Sam.11.25', '1Kgs.12.10', 'Jer.23.37', 'Jer.45.4', 'Ezek.33.27', '1Chr.17.7', '2Chr.10.10']
+דבר אל בני ישראל 28 27 4 25-verse flanks [] []
+ואמרת אליהם 30 1 0 25-verse flanks [] []
+כה אמר 461 15 11 25-verse flanks [] []
+ויאמר אלהים 26 22 1 25-verse flanks [] []
+שלחני אליכם 6 3 3 25-verse flanks [] []
+לבני ישראל 51 31 9 25-verse flanks ['Exod.19.3'] []
+אל משה 203 198 78 25-verse flanks ['Exod.19.9', 'Exod.19.10', 'Exod.19.21'] ['Exod.20.19', 'Exod.20.22']

@@ -1,0 +1,45 @@
+prefix False drop 22 True threshold 1/3 of 725 347 pairs 86 YY 84 EE 1 YE:EY (2-sided p) 1:0 (1) chapter pairs 1:0 (1) connected 1:0 (1)
+2Kgs.22.4 2Chr.34.9 YE 12/29
+prefix False drop 22 True threshold 1/2 of 725 347 pairs 62 YY 61 EE 1 YE:EY (2-sided p) 0:0 (1) chapter pairs 0:0 (1) connected 0:0 (1)
+prefix False drop 22 True threshold 1/4 of 725 347 pairs 95 YY 92 EE 2 YE:EY (2-sided p) 1:0 (1) chapter pairs 1:0 (1) connected 1:0 (1)
+prefix False drop 22 False threshold 1/3 of 736 349 pairs 88 YY 84 EE 1 YE:EY (2-sided p) 3:0 (0.25) chapter pairs 3:0 (0.25) connected 3:0 (0.25)
+2Sam.7.4 1Chr.17.3 YE 1
+2Kgs.21.7 2Chr.33.7 YE 19/25
+2Kgs.22.4 2Chr.34.9 YE 12/29
+prefix False drop 22 False threshold 1/2 of 736 349 pairs 64 YY 61 EE 1 YE:EY (2-sided p) 2:0 (0.5) chapter pairs 2:0 (0.5) connected 2:0 (0.5)
+prefix False drop 22 False threshold 1/4 of 736 349 pairs 97 YY 92 EE 2 YE:EY (2-sided p) 3:0 (0.25) chapter pairs 3:0 (0.25) connected 3:0 (0.25)
+prefix True drop 22 True threshold 1/3 of 868 461 pairs 103 YY 90 EE 4 YE:EY (2-sided p) 8:1 (0.0390625) chapter pairs 7:1 (0.0703125) connected 7:1 (0.0703125)
+2Sam.5.23 1Chr.14.14 YE 9/17
+2Sam.6.5 1Chr.13.8 YE 8/19
+2Sam.6.9 1Chr.13.12 YE 1/3
+2Sam.7.2 1Chr.17.1 EY 3/8
+2Sam.24.10 1Chr.21.8 YE 1/2
+1Kgs.22.15 2Chr.18.5 YE 5/14
+2Kgs.11.10 2Chr.23.9 YE 4/9
+2Kgs.14.14 2Chr.25.24 YE 1/2
+2Kgs.22.4 2Chr.34.9 YE 12/29
+prefix True drop 22 True threshold 1/2 of 868 461 pairs 73 YY 67 EE 3 YE:EY (2-sided p) 3:0 (0.25) chapter pairs 3:0 (0.25) connected 3:0 (0.25)
+prefix True drop 22 True threshold 1/4 of 868 461 pairs 114 YY 99 EE 5 YE:EY (2-sided p) 9:1 (0.0214844) chapter pairs 7:1 (0.0703125) connected 7:1 (0.0703125)
+prefix True drop 22 False threshold 1/3 of 879 472 pairs 113 YY 89 EE 4 YE:EY (2-sided p) 19:1 (4.00543e-05) chapter pairs 14:0 (0.00012207) connected 12:0 (0.000488281)
+2Sam.5.20 1Chr.14.11 YE 7/12
+2Sam.5.23 1Chr.14.14 YE 9/17
+2Sam.5.24 1Chr.14.15 YE 11/20
+2Sam.6.5 1Chr.13.8 YE 8/19
+2Sam.6.9 1Chr.13.12 YE 1/3
+2Sam.6.17 1Chr.16.1 YE 11/20
+2Sam.7.2 1Chr.17.1 EY 3/8
+2Sam.7.3 1Chr.17.2 YE 3/4
+2Sam.7.4 1Chr.17.3 YE 1
+2Sam.24.10 1Chr.21.8 YE 1/2
+1Kgs.7.40 2Chr.4.11 YE 13/20
+1Kgs.7.48 2Chr.4.19 YE 12/17
+1Kgs.8.63 2Chr.7.5 YE 2/3
+1Kgs.15.15 2Chr.15.18 YE 4/5
+1Kgs.22.15 2Chr.18.5 YE 5/14
+2Kgs.11.3 2Chr.22.12 YE 2/3
+2Kgs.11.10 2Chr.23.9 YE 4/9
+2Kgs.14.14 2Chr.25.24 YE 1/2
+2Kgs.21.7 2Chr.33.7 YE 19/25
+2Kgs.22.4 2Chr.34.9 YE 12/29
+prefix True drop 22 False threshold 1/2 of 879 472 pairs 84 YY 67 EE 3 YE:EY (2-sided p) 14:0 (0.00012207) chapter pairs 10:0 (0.00195312) connected 10:0 (0.00195312)
+prefix True drop 22 False threshold 1/4 of 879 472 pairs 124 YY 98 EE 5 YE:EY (2-sided p) 20:1 (2.09808e-05) chapter pairs 14:0 (0.00012207) connected 12:0 (0.000488281)

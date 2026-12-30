@@ -1,0 +1,127 @@
+=== AS PLANNED ===
+verse check ויאמר אלהים אל משה אהיה אשר אהיה ויאמר כה תאמר לבני ישראל אהיה שלחני אליכם
+verses outside Exodus 21919 names Counter({'Y': 5425, 'E': 960, 'T': 280, 'S': 81}) deeds Counter({'sin': 749, 'judge': 653, 'war': 437, 'mercy': 344})
+ forms judge [('משפט', 132), ('מדין', 51), ('משפטי', 41), ('ומשפט', 28), ('במשפט', 28), ('למשפט', 23), ('כמשפט', 22), ('שפט', 22), ('שפטים', 21), ('וישפט', 14), ('דין', 14), ('משפטיך', 14), ('המשפט', 12), ('ישפט', 11)]
+ forms mercy [('חסד', 76), ('חסדו', 61), ('חסדך', 38), ('ירחם', 16), ('רחום', 11), ('וחסד', 10), ('חסדי', 9), ('רחמה', 8), ('ורחום', 8), ('רחמיך', 8), ('ירחמאל', 7), ('כחסדך', 7), ('החסד', 6), ('רחמיו', 5)]
+ forms war [('מלחמה', 87), ('למלחמה', 71), ('המלחמה', 69), ('להלחם', 41), ('במלחמה', 38), ('נלחם', 24), ('וילחם', 19), ('וילחמו', 15), ('מלחמות', 11), ('ומלחמה', 10), ('נלחמים', 8), ('נלחמו', 7), ('תלחמו', 6), ('ונלחמו', 6)]
+ forms sin [('עון', 63), ('חטאת', 54), ('חטא', 46), ('לחטאת', 44), ('החטאת', 38), ('חטאתי', 33), ('שמעון', 33), ('עונם', 26), ('חטאנו', 24), ('פשעי', 23), ('חטאו', 22), ('פשע', 21), ('חטאתו', 21), ('מעון', 21)]
+
+PRIMARY: E-judge/E-mercy/Y-judge/Y-mercy [29, 17, 185, 108], odds ratio 2.76, p 0.04724, opposite p 0.9852
+ unstratified odds ratio 1.0
+  informative Gen [1, 3, 3, 4]
+  informative Deut [1, 0, 17, 3]
+  informative Josh [1, 0, 1, 2]
+  informative 1Sam [1, 0, 8, 5]
+  informative 2Sam [0, 1, 3, 3]
+  informative 2Kgs [1, 0, 4, 1]
+  informative Isa [1, 0, 18, 6]
+  informative Ezek [1, 0, 21, 1]
+  informative Ps1 [1, 1, 11, 14]
+  informative Ps2 [5, 8, 0, 2]
+  informative Ps3 [5, 0, 0, 2]
+  informative Ps5 [0, 1, 7, 23]
+  informative Neh [1, 0, 0, 1]
+  informative 2Chr [3, 1, 6, 7]
+A leave one out: smallest and largest p (0.01872350163779797, 4.1, 'Gen') (0.15671944156567216, 2.12, 'Ps3')
+B 238 chapters, log OR 1.015, jackknife se 0.568, one-sided p 0.03699, 95% OR 0.91-8.41
+C no echoes: E-judge/E-mercy/Y-judge/Y-mercy [29, 16, 185, 86], odds ratio 2.50, p 0.07918, opposite p 0.9745
+D within three words: E-judge/E-mercy/Y-judge/Y-mercy [20, 12, 88, 62], odds ratio 2.15, p 0.2138, opposite p 0.9302
+E real z 1.89; placebo mean -0.01 sd 1.14; placebo >= real 88/2000, p 0.04448
+F judge: Elohim verses 29/739, YHWH verses 195/5204, stratified OR (Elohim) 1.18, p Elohim-more 0.3015, p YHWH-more 0.7821
+F mercy: Elohim verses 17/739, YHWH verses 118/5204, stratified OR (Elohim) 0.58, p Elohim-more 0.9673, p YHWH-more 0.06707
+F war: Elohim verses 10/739, YHWH verses 83/5204, stratified OR (Elohim) 1.27, p Elohim-more 0.3105, p YHWH-more 0.8055
+F sin: Elohim verses 17/739, YHWH verses 211/5204, stratified OR (Elohim) 0.63, p Elohim-more 0.9562, p YHWH-more 0.07867
+G E {'judge': '31 seen, 33.6 expected', 'war': '16 seen, 12.9 expected', 'sin': '20 seen, 27.7 expected', 'mercy': '23 seen, 27.3 expected'}
+G T {'judge': '9 seen, 9.9 expected', 'war': '4 seen, 3.7 expected', 'sin': '3 seen, 8.6 expected', 'mercy': '5 seen, 5.5 expected'}
+G S {'judge': '8 seen, 3.6 expected', 'war': '0 seen, 0.3 expected', 'sin': '2 seen, 3.1 expected', 'mercy': '2 seen, 2.9 expected'}
+G Y {'judge': '197 seen, 203.0 expected', 'war': '89 seen, 91.0 expected', 'sin': '214 seen, 209.0 expected', 'mercy': '124 seen, 118.3 expected'}
+G midrash matching ranks 10 of 24; best ('war', 'mercy', 'judge', 'sin') for ['E', 'T', 'S', 'Y']
+H 2Sam.5.20 1Chr.14.11 0.54 deeds [] []
+H 2Sam.5.24 1Chr.14.15 0.5 deeds [] ['war']
+H 2Sam.6.17 1Chr.16.1 0.5 deeds [] []
+H 2Sam.7.3 1Chr.17.2 0.64 deeds [] []
+H 2Sam.7.4 1Chr.17.3 0.78 deeds [] []
+H 1Kgs.7.40 2Chr.4.11 0.59 deeds [] []
+H 1Kgs.7.48 2Chr.4.19 0.63 deeds [] []
+H 1Kgs.8.63 2Chr.7.5 0.58 deeds [] []
+H 1Kgs.15.15 2Chr.15.18 0.67 deeds [] []
+H 2Kgs.11.3 2Chr.22.12 0.57 deeds [] []
+H 2Kgs.21.7 2Chr.33.7 0.68 deeds [] []
+H Ps.14.4 Ps.53.5 0.77 deeds [] []
+H Ps.14.7 Ps.53.7 0.71 deeds [] []
+H Ps.40.17 Ps.70.5 0.57 deeds [] []
+H Ps.118.1 Ps.136.2 0.5 deeds ['mercy'] ['mercy']
+H Ps.118.6 Ps.56.12 0.67 deeds [] []
+H Ps.118.29 Ps.136.2 0.5 deeds ['mercy'] ['mercy']
+H 1Chr.16.34 Ps.136.2 0.5 deeds ['mercy'] ['mercy']
+H {'twins': 18, 'same deeds': 17, 'with judge or mercy in both': 3}
+
+=== CORRECTED WORD LISTS, after the first run ===
+verse check ויאמר אלהים אל משה אהיה אשר אהיה ויאמר כה תאמר לבני ישראל אהיה שלחני אליכם
+verses outside Exodus 21919 names Counter({'Y': 5425, 'E': 960, 'T': 272, 'S': 47}) deeds Counter({'sin': 657, 'judge': 583, 'war': 437, 'mercy': 320})
+ forms judge [('משפט', 132), ('משפטי', 41), ('ומשפט', 28), ('במשפט', 28), ('למשפט', 23), ('כמשפט', 22), ('שפטים', 21), ('שפט', 16), ('וישפט', 14), ('דין', 14), ('משפטיך', 14), ('המשפט', 12), ('ישפט', 11), ('ידין', 10)]
+ forms mercy [('חסד', 76), ('חסדו', 61), ('חסדך', 38), ('רחום', 11), ('וחסד', 10), ('חסדי', 9), ('ורחום', 8), ('רחמיך', 8), ('כחסדך', 7), ('החסד', 6), ('ירחם', 6), ('רחמיו', 5), ('והחסד', 5), ('וחסדי', 5)]
+ forms war [('מלחמה', 87), ('למלחמה', 71), ('המלחמה', 69), ('להלחם', 41), ('במלחמה', 38), ('נלחם', 24), ('וילחם', 19), ('וילחמו', 15), ('מלחמות', 11), ('ומלחמה', 10), ('נלחמים', 8), ('נלחמו', 7), ('תלחמו', 6), ('ונלחמו', 6)]
+ forms sin [('עון', 63), ('חטאת', 54), ('חטא', 46), ('לחטאת', 44), ('החטאת', 38), ('חטאתי', 33), ('עונם', 26), ('חטאנו', 24), ('פשעי', 23), ('חטאו', 22), ('פשע', 21), ('חטאתו', 21), ('חטאתם', 15), ('חטאות', 14)]
+
+PRIMARY: E-judge/E-mercy/Y-judge/Y-mercy [25, 16, 167, 104], odds ratio 3.05, p 0.04186, opposite p 0.9879
+ unstratified odds ratio 0.97
+  informative Gen [1, 2, 2, 3]
+  informative Deut [1, 0, 16, 3]
+  informative Josh [1, 0, 1, 2]
+  informative 1Sam [1, 0, 8, 3]
+  informative 2Sam [0, 1, 3, 3]
+  informative Isa [1, 0, 16, 6]
+  informative Ezek [1, 0, 21, 1]
+  informative Ps1 [1, 1, 11, 14]
+  informative Ps2 [5, 8, 0, 2]
+  informative Ps3 [4, 0, 0, 2]
+  informative Ps5 [0, 1, 7, 23]
+  informative Neh [1, 0, 0, 1]
+  informative 2Chr [3, 1, 6, 7]
+A leave one out: smallest and largest p (0.021519938921645984, 3.93, '2Sam') (0.1365840945032705, 2.35, 'Ps3')
+B 225 chapters, log OR 1.114, jackknife se 0.640, one-sided p 0.04079, 95% OR 0.87-10.67
+C no echoes: E-judge/E-mercy/Y-judge/Y-mercy [25, 15, 167, 82], odds ratio 2.75, p 0.07154, opposite p 0.9789
+D within three words: E-judge/E-mercy/Y-judge/Y-mercy [17, 11, 82, 60], odds ratio 3.20, p 0.127, opposite p 0.9698
+E real z 1.95; placebo mean -0.02 sd 1.11; placebo >= real 60/2000, p 0.03048
+F judge: Elohim verses 25/739, YHWH verses 177/5204, stratified OR (Elohim) 1.20, p Elohim-more 0.303, p YHWH-more 0.7882
+F mercy: Elohim verses 16/739, YHWH verses 114/5204, stratified OR (Elohim) 0.59, p Elohim-more 0.9608, p YHWH-more 0.0807
+F war: Elohim verses 10/739, YHWH verses 83/5204, stratified OR (Elohim) 1.27, p Elohim-more 0.3105, p YHWH-more 0.8055
+F sin: Elohim verses 14/739, YHWH verses 198/5204, stratified OR (Elohim) 0.59, p Elohim-more 0.9646, p YHWH-more 0.06794
+G E {'judge': '27 seen, 29.4 expected', 'war': '16 seen, 12.7 expected', 'sin': '17 seen, 24.1 expected', 'mercy': '22 seen, 26.0 expected'}
+G T {'judge': '8 seen, 9.2 expected', 'war': '3 seen, 3.6 expected', 'sin': '3 seen, 7.7 expected', 'mercy': '5 seen, 5.3 expected'}
+G S {'judge': '4 seen, 2.2 expected', 'war': '0 seen, 0.1 expected', 'sin': '0 seen, 1.8 expected', 'mercy': '2 seen, 1.2 expected'}
+G Y {'judge': '179 seen, 183.0 expected', 'war': '89 seen, 90.4 expected', 'sin': '201 seen, 195.0 expected', 'mercy': '120 seen, 116.1 expected'}
+G midrash matching ranks 22 of 24; best ('war', 'mercy', 'judge', 'sin') for ['E', 'T', 'S', 'Y']
+H 2Sam.5.20 1Chr.14.11 0.54 deeds [] []
+H 2Sam.5.24 1Chr.14.15 0.5 deeds [] ['war']
+H 2Sam.6.17 1Chr.16.1 0.5 deeds [] []
+H 2Sam.7.3 1Chr.17.2 0.64 deeds [] []
+H 2Sam.7.4 1Chr.17.3 0.78 deeds [] []
+H 1Kgs.7.40 2Chr.4.11 0.59 deeds [] []
+H 1Kgs.7.48 2Chr.4.19 0.63 deeds [] []
+H 1Kgs.8.63 2Chr.7.5 0.58 deeds [] []
+H 1Kgs.15.15 2Chr.15.18 0.67 deeds [] []
+H 2Kgs.11.3 2Chr.22.12 0.57 deeds [] []
+H 2Kgs.21.7 2Chr.33.7 0.68 deeds [] []
+H Ps.14.4 Ps.53.5 0.77 deeds [] []
+H Ps.14.7 Ps.53.7 0.71 deeds [] []
+H Ps.40.17 Ps.70.5 0.57 deeds [] []
+H Ps.118.1 Ps.136.2 0.5 deeds ['mercy'] ['mercy']
+H Ps.118.6 Ps.56.12 0.67 deeds [] []
+H Ps.118.29 Ps.136.2 0.5 deeds ['mercy'] ['mercy']
+H 1Chr.16.34 Ps.136.2 0.5 deeds ['mercy'] ['mercy']
+H {'twins': 18, 'same deeds': 17, 'with judge or mercy in both': 3}
+
+=== EXPLORATORY: the deeds of Exodus 3:14 itself ===
+ forms say [('ויאמר', 1920), ('אמר', 798), ('ויאמרו', 288), ('ותאמר', 198), ('ואמר', 168), ('ואמרת', 128), ('אמרתי', 80), ('יאמר', 77)]
+I say beside the Name: Elohim 33/739, YHWH 554/5204, stratified OR (Elohim) 0.43, two-sided p x2 verbs 0.0001945
+  without Genesis: [10, 583, 538, 4544], OR 0.23, p 2.341e-07
+ forms send [('וישלח', 206), ('שלח', 120), ('שלחו', 38), ('שלחני', 36), ('וישלחו', 35), ('ישלח', 27), ('ושלחתי', 21), ('ושלח', 20)]
+I send beside the Name: Elohim 5/739, YHWH 43/5204, stratified OR (Elohim) 0.61, two-sided p x2 verbs 1
+  without Genesis: [3, 590, 42, 5040], OR 0.42, p 0.9923
+I say, not beside the Name: [156, 583, 874, 4330], OR 1.10, two-sided p, uncorrected 0.4417
+I say beside the Name, without koh amar: [33, 706, 289, 4915], OR 0.58, two-sided p, uncorrected 0.0181
+J by verb: Counter({('וידבר', 'יהוה'): 91, ('ויאמר', 'יהוה'): 66, ('ויאמר', 'אלהים'): 1, ('וידבר', 'אלהים'): 1})
+J wide pattern: {'אלהים': 3, 'יהוה': 158} Elohim at ['Exod.3.14', 'Exod.3.15', 'Exod.6.2']
+J to Moses: {'אלהים': 2, 'יהוה': 157} Elohim at ['Exod.3.14', 'Exod.6.2']

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Name and the Crown · Exodus 3:14</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f34;--sub:#495f5e;--paper:#f7f4ec;--line:#d3d5c9;--gold:#f6ce7f;--warm:#8c461c;--mint:#c0e0d6}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.58 system-ui,sans-serif}
+main,header,footer{max-width:1030px;padding:0 5%;margin:auto}
+header{padding-top:26px;padding-bottom:22px;display:flex;justify-content:space-between;gap:15px;align-items:baseline;font-size:.86rem}
+a{color:inherit;text-underline-offset:.24em}
+h1,h2,.hebrew,.result,td[lang]{font-family:Georgia,'Times New Roman',serif;font-weight:400}
+h1{font-size:clamp(2.55rem,7.8vw,5.4rem);line-height:1.03;letter-spacing:-.047em;margin:.35em 0}
+h2{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.09;letter-spacing:-.032em;margin:.35em 0}
+p{max-width:71ch;margin:.85em 0}
+.kicker{font:700 .74rem/1.45 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--warm)}
+#dark{background:var(--ink);color:var(--paper);border-top:3px solid #b7864b}
+#dark main{padding-block:clamp(28px,5vw,60px)}
+#dark .kicker{color:var(--gold)}
+#dark p{color:#d8e8e1}
+#verse{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 3px;margin:1.4em 0 1em;border-block:1px solid #476063;padding:1.2em 0}
+button,select{font:inherit;cursor:pointer;color:inherit;border:1px solid #91a39d;border-radius:5px;background:transparent;padding:.45em .8em}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #d97c32;outline-offset:3px}
+#verse button{font:clamp(1.48rem,3.5vw,2rem) Georgia,serif;min-height:45px;border-color:transparent;padding:.1em .3em}
+#verse button:hover{border-color:var(--gold)}
+#verse [aria-pressed=true]{background:var(--gold);color:#132f34}
+#verse .pair{border-bottom:2px solid var(--mint)}
+#equation{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;text-align:center;margin:1em auto}
+#equation b{display:block;font:normal clamp(2rem,6vw,3.8rem) Georgia,serif;line-height:1.2;color:var(--gold)}
+#equation span{display:block;font-size:.86rem;color:var(--mint)}
+#equation em{font:normal 1.7rem Georgia,serif}
+.hebrew{font-size:1.7rem}
+#story{text-align:center;margin:1em auto 0;min-height:3em}
+section{padding:42px 0;border-bottom:1px solid var(--line)}
+label{display:inline-flex;align-items:center;gap:.4em;min-height:44px}
+.options{display:flex;gap:6px 22px;flex-wrap:wrap;margin:1.3em 0;font-size:.96rem}
+input{accent-color:var(--ink);width:19px;height:19px;margin:0}
+.result{font-size:clamp(1.6rem,4vw,2.15rem);color:var(--warm);line-height:1.2}
+table{width:100%;text-align:left;border-collapse:collapse;margin-top:1em;font-variant-numeric:tabular-nums}
+th{font-size:.84rem;color:var(--sub);font-weight:600}
+th,td{padding:.48em .35em;border-bottom:1px solid var(--line)}
+td[lang]{font-size:1.3rem}
+td:last-child,th:last-child{text-align:right}
+tr.sinai{background:#dcebe2}
+#paging{display:flex;align-items:center;gap:12px;margin-top:1em;justify-content:end}
+button:disabled{opacity:.42;cursor:default}
+.small,footer{font-size:.92rem;color:var(--sub)}
+#strip{display:flex;gap:3px;flex-wrap:wrap;margin:1.6em 0 1em}
+#strip i{width:9px;height:19px;background:#becfc9}
+#strip .chosen{background:#934516}
+footer{padding-block:32px 46px}
+@media(max-width:575px){body{font-size:16px}td,th{font-size:.81rem;padding:.45em .16em}td[lang]{font-size:1rem}#equation span{font-size:.73rem}header{font-size:.78rem}#verse button{padding:.07em .2em}#strip i{width:7px}#story{min-height:4.6em}.options{gap:2px 12px}}
+</style>
+<header><span>Exodus 3:14 &nbsp; / &nbsp; Study IV</span><a href="https://github.com/genesisnagel/genesisnagel/tree/main/projects/ehyeh-crown">Read the paper ↗</a></header>
+<div id="dark"><main>
+<div class="kicker">01 &nbsp; · &nbsp; The fifteen words</div>
+<h1>The Name and the Crown</h1>
+<p>Choose a word. Add its ordinary value to its value in the reversed Hebrew alphabet, called Atbash. Can you find the sum elsewhere in the verse?</p>
+<div id="verse" dir="rtl" lang="he"></div>
+<div id="equation">
+<div><span>Ordinary</span><b id="plain"></b><div class="hebrew" dir="rtl" lang="he" id="word"></div></div>
+<em>+</em>
+<div><span>Atbash</span><b id="atbash"></b><div class="hebrew" dir="rtl" lang="he" id="turned"></div></div>
+<em>=</em>
+<div><span>Sum</span><b id="total"></b><div class="hebrew" dir="rtl" lang="he" id="equal"></div></div>
+</div>
+<p id="story" aria-live="polite"></p>
+</main></div>
+<main>
+<section>
+<div class="kicker">02 &nbsp; · &nbsp; The boundaries</div>
+<h2>Which passage does it pick?</h2>
+<p>The mirrored value of <bdi lang="he">אהיה</bdi> is 620. Here is every stretch of whole verses with 620 letters inside one biblical book. Filter by the first and last letters. The same final kaf counts as 20 in one reading and 500 in the other.</p>
+<div class="options">
+<label><input type="checkbox" id="usual" checked>Ordinary sum 21</label>
+<label><input type="checkbox" id="final" checked>Extended sum 501</label>
+<label><input type="checkbox" id="length">Exactly 172 words</label>
+</div>
+<div class="result" id="count" aria-live="polite"></div>
+<table><thead><tr><th>Passage</th><th>First · last</th><th>Sums</th><th>Words</th></tr></thead><tbody id="rows"></tbody></table>
+<div id="paging"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div>
+<p class="small">Green marks the Ten Commandments. Clear the extended sum to see a seventh passage, then switch on 172. That word count comes from a reading of the Commandments themselves, so it cannot independently predict them. All references use the study’s verse divisions.</p>
+</section>
+<section>
+<div class="kicker">03 &nbsp; · &nbsp; The speaker</div>
+<h2>Who speaks to Moses?</h2>
+<p>Each stroke marks one occurrence of “said” or “spoke,” a divine name, and “to Moses.” Copper marks Elohim, teal marks YHWH. We allow two intervening words on either side of the name. Change which occurrences count.</p>
+<div class="options">
+<label><input id="exodus" type="checkbox">Exodus only</label>
+<label><input id="cluster" type="checkbox">Group consecutive verses</label>
+<label><input id="omit" type="checkbox">Leave out Exodus 3</label>
+</div>
+<div id="strip" aria-hidden="true"></div>
+<div class="result" id="position" aria-live="polite"></div>
+<p id="odds"></p>
+<p class="small">The calculation asks how often random placement would put every Elohim mark this early or earlier. Groups containing both names count as Elohim. Two scenes supplied all three marks. The pattern was noticed first, and narrative scenes are connected, so these odds cannot establish hidden authorship.</p>
+</section>
+<footer>Nova Nagel and Arch Nagel &nbsp; · &nbsp; December 29, 2026<br><a href="https://github.com/genesisnagel/genesisnagel/tree/main/projects/ehyeh-crown">Paper, source readings, data and code</a></footer>
+</main>
+<script src="intervals.js"></script>
+<script src="lab.js"></script>
+</html>
