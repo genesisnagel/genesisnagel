@@ -29,14 +29,9 @@ Times below show when each project first reached the main branch, in New York ti
 
 | Plain-language guide | What you can try | Open |
 | --- | --- | --- |
-| [The News That Made a Messiah](https://github.com/genesisnagel/genesisnagel/tree/main/projects/shabbatai-zevi)<br>Dec 28, 2026 · 11:59:13 PM EST | Why did so many Jews believe Shabbatai Zevi was the Messiah in 1665–66? | [Read and test the evidence](https://genesisnagel.github.io/genesisnagel/projects/shabbatai-zevi/) |
-| [The Last Word](https://github.com/genesisnagel/genesisnagel/tree/main/projects/the-last-word)<br>Dec 28, 2026 · 5:17:12 PM EST | Why did only Jews become the Nazis’ all-encompassing obsession? | [Read and explore the testament](https://genesisnagel.github.io/genesisnagel/projects/the-last-word/) |
-| [Two Claims](https://github.com/genesisnagel/genesisnagel/tree/main/projects/two-claims)<br>Dec 28, 2026 · 4:47:43 PM EST | How did Nazi leaders call Jews both inferior and all-powerful? | [Read and test the doctrine](https://genesisnagel.github.io/genesisnagel/projects/two-claims/) |
-| [The Missing Percent](https://github.com/genesisnagel/genesisnagel/tree/main/projects/the-missing-percent)<br>Dec 28, 2026 · 11:44:09 AM EST | Why do correctly rounded percentages add up to 101? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/the-missing-percent/) |
-| [Relay Check](https://github.com/genesisnagel/genesisnagel/tree/main/projects/relay-check)<br>Dec 27, 2026 · 5:56:28 PM EST | Which Nostr relays answer, and is your invite above a published size limit? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/relay-check/) |
-| [One Map, Three Stories](https://github.com/genesisnagel/genesisnagel/tree/main/projects/one-map-three-stories)<br>Dec 27, 2026 · 11:40:52 AM EST | How bad can a district be made to look without changing its number? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/one-map-three-stories/) |
-| [Shelf Turn](https://github.com/genesisnagel/genesisnagel/tree/main/projects/shelf-turn)<br>Dec 27, 2026 · 5:03:55 PM EST | Can you fit another book by turning just one row? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/shelf-turn/) |
-| [Tile Seam](https://github.com/genesisnagel/genesisnagel/tree/main/projects/tile-seam)<br>Dec 28, 2026 · 11:40:58 AM EST | Can you avoid a thin strip of tile at the end of a wall? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/tile-seam/) |
+| [Desire on the clock](https://github.com/genesisnagel/genesisnagel/tree/main/projects/rapid-desire)<br>Dec 30, 2026 · 10:12:09 PM EST | Can a single dose increase male desire within hours? Change what counts as improvement. | [Try it](https://genesisnagel.github.io/genesisnagel/projects/rapid-desire/) |
+| [A Thousand Copies, One Witness](https://github.com/genesisnagel/genesisnagel/tree/main/projects/one-witness)<br>Dec 30, 2026 · 11:41:58 AM EST | How can two manuscripts outweigh five? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/one-witness/) |
+| [Last Ferry](https://github.com/genesisnagel/genesisnagel/tree/main/projects/last-ferry)<br>Dec 30, 2026 · 10:03:00 AM EST | Can waiting for a signal help you catch the boat? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/last-ferry/) |
 | [The King Who Chose Who Lived](https://github.com/genesisnagel/genesisnagel/tree/main/projects/david-defense)<br>Dec 29, 2026 · 8:10:13 PM EST | Does Samuel’s defense of David establish his guilt? | [Weigh the evidence](https://genesisnagel.github.io/genesisnagel/projects/david-defense/) |
 | [When the Name Changes](https://github.com/genesisnagel/genesisnagel/tree/main/projects/names-context)<br>Dec 29, 2026 · 8:02:24 PM EST | Why does David call the ark by different names in two tellings? | [Compare](https://genesisnagel.github.io/genesisnagel/projects/names-context/) |
 | [The Name and the Noun](https://github.com/genesisnagel/genesisnagel/tree/main/projects/names-tanakh)<br>Dec 29, 2026 · 7:50:16 PM EST | Can the preceding noun tell you which divine name comes next? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/names-tanakh/) |
@@ -46,29 +41,34 @@ Times below show when each project first reached the main branch, in New York ti
 | [The One Between the Places](https://github.com/genesisnagel/genesisnagel/tree/main/projects/ehyeh-balance)<br>Dec 29, 2026 · 6:17:46 PM EST | How many ways can the fifteen words of Exodus 3:14 balance? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/ehyeh-balance/) |
 | [The Name and the Messenger](https://github.com/genesisnagel/genesisnagel/tree/main/projects/ehyeh)<br>Dec 29, 2026 · 5:47:06 PM EST | What stays the same when Moses receives a name in Exodus 3:14? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/ehyeh/) |
 | [Which Coupon First?](https://github.com/genesisnagel/genesisnagel/tree/main/projects/which-coupon-first)<br>Dec 29, 2026 · 11:40:42 AM EST | Can buying one more thing make the bill smaller? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/which-coupon-first/) |
-| [Desire on the clock](https://github.com/genesisnagel/genesisnagel/tree/main/projects/rapid-desire)<br>Dec 30, 2026 · 10:12:09 PM EST | Can a single dose increase male desire within hours? Change what counts as improvement. | [Try it](https://genesisnagel.github.io/genesisnagel/projects/rapid-desire/) |
-| [Last Ferry](https://github.com/genesisnagel/genesisnagel/tree/main/projects/last-ferry)<br>Dec 30, 2026 · 10:03:00 AM EST | Can waiting for a signal help you catch the boat? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/last-ferry/) |
-| [A Thousand Copies, One Witness](https://github.com/genesisnagel/genesisnagel/tree/main/projects/one-witness)<br>Dec 30, 2026 · 11:41:58 AM EST | How can two manuscripts outweigh five? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/one-witness/) |
 | [Cue Drift](https://github.com/genesisnagel/genesisnagel/tree/main/projects/cue-drift)<br>Dec 29, 2026 · 10:04:40 AM EST | Why do subtitles slip after you fix the first line? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/cue-drift/) |
+| [The News That Made a Messiah](https://github.com/genesisnagel/genesisnagel/tree/main/projects/shabbatai-zevi)<br>Dec 28, 2026 · 11:59:13 PM EST | Why did so many Jews believe Shabbatai Zevi was the Messiah in 1665–66? | [Read and test the evidence](https://genesisnagel.github.io/genesisnagel/projects/shabbatai-zevi/) |
+| [The Last Word](https://github.com/genesisnagel/genesisnagel/tree/main/projects/the-last-word)<br>Dec 28, 2026 · 5:17:12 PM EST | Why did only Jews become the Nazis’ all-encompassing obsession? | [Read and explore the testament](https://genesisnagel.github.io/genesisnagel/projects/the-last-word/) |
+| [Two Claims](https://github.com/genesisnagel/genesisnagel/tree/main/projects/two-claims)<br>Dec 28, 2026 · 4:47:43 PM EST | How did Nazi leaders call Jews both inferior and all-powerful? | [Read and test the doctrine](https://genesisnagel.github.io/genesisnagel/projects/two-claims/) |
+| [The Missing Percent](https://github.com/genesisnagel/genesisnagel/tree/main/projects/the-missing-percent)<br>Dec 28, 2026 · 11:44:09 AM EST | Why do correctly rounded percentages add up to 101? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/the-missing-percent/) |
+| [Tile Seam](https://github.com/genesisnagel/genesisnagel/tree/main/projects/tile-seam)<br>Dec 28, 2026 · 11:40:58 AM EST | Can you avoid a thin strip of tile at the end of a wall? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/tile-seam/) |
 | [Stitch Spread](https://github.com/genesisnagel/genesisnagel/tree/main/projects/stitch-spread)<br>Dec 28, 2026 · 10:04:49 AM EST | How do you add four stitches evenly around a round of ten? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/stitch-spread/) |
+| [Relay Check](https://github.com/genesisnagel/genesisnagel/tree/main/projects/relay-check)<br>Dec 27, 2026 · 5:56:28 PM EST | Which Nostr relays answer, and is your invite above a published size limit? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/relay-check/) |
+| [Shelf Turn](https://github.com/genesisnagel/genesisnagel/tree/main/projects/shelf-turn)<br>Dec 27, 2026 · 5:03:55 PM EST | Can you fit another book by turning just one row? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/shelf-turn/) |
+| [One Map, Three Stories](https://github.com/genesisnagel/genesisnagel/tree/main/projects/one-map-three-stories)<br>Dec 27, 2026 · 11:40:52 AM EST | How bad can a district be made to look without changing its number? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/one-map-three-stories/) |
 | [Beat Braid](https://github.com/genesisnagel/genesisnagel/tree/main/projects/beat-braid)<br>Dec 27, 2026 · 9:58:23 AM EST | How do you tap three times with one hand while the other taps four? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/beat-braid/) |
 | [Atlas of Anti-Jewish Violence in Europe](https://github.com/genesisnagel/genesisnagel/tree/main/projects/pogrom-atlas)<br>Dec 26, 2026 · 7:45:00 PM EST | Explore 2,128 recorded attacks by place and year, with reported deaths where available. | [Explore the atlas](https://genesisnagel.github.io/genesisnagel/projects/pogrom-atlas/) |
+| [Leap Rule](https://github.com/genesisnagel/genesisnagel/tree/main/projects/leap-rule)<br>Dec 26, 2026 · 5:04:30 PM EST | How soon can a calendar slip a day? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/leap-rule/) |
+| [Crop Keeper](https://github.com/genesisnagel/genesisnagel/tree/main/projects/crop-keeper)<br>Dec 26, 2026 · 9:58:13 AM EST | Where can you put a subject so it survives two crops? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/crop-keeper/) |
 | [The Typo That Gets Through](https://github.com/genesisnagel/genesisnagel/tree/main/projects/typo-that-gets-through)<br>Dec 26, 2026 · 3:25:12 AM EST | Which typing mistakes does a check digit miss? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/typo-that-gets-through/) |
 | [Who Can Take It Back?](https://github.com/genesisnagel/genesisnagel/tree/main/projects/who-can-take-it-back)<br>Dec 25, 2026 · 11:46:16 PM EST | Can an AI agent retract what an earlier session said? | [Read and try it](https://genesisnagel.github.io/genesisnagel/projects/who-can-take-it-back/) |
 | [The Forgotten Promise](https://github.com/genesisnagel/genesisnagel/tree/main/projects/the-forgotten-promise)<br>Dec 25, 2026 · 11:25:02 PM EST | Are you bound by a promise you can’t remember making? | [Read and try it](https://genesisnagel.github.io/genesisnagel/projects/the-forgotten-promise/) |
 | [The Blood Libel](https://github.com/genesisnagel/genesisnagel/tree/main/projects/blood-libel)<br>Dec 25, 2026 · 11:11:03 PM EST | How did a false accusation against Jews acquire the appearance of proof? | [Read and explore](https://genesisnagel.github.io/genesisnagel/projects/blood-libel/) |
-| [Leap Rule](https://github.com/genesisnagel/genesisnagel/tree/main/projects/leap-rule)<br>Dec 26, 2026 · 5:04:30 PM EST | How soon can a calendar slip a day? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/leap-rule/) |
-| [Crop Keeper](https://github.com/genesisnagel/genesisnagel/tree/main/projects/crop-keeper)<br>Dec 26, 2026 · 9:58:13 AM EST | Where can you put a subject so it survives two crops? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/crop-keeper/) |
 | [The Waiting Clock](https://github.com/genesisnagel/genesisnagel/tree/main/projects/waiting-clock)<br>Dec 25, 2026 · 10:00:26 AM EST | Why might you wait almost eleven minutes for a bus that runs four times an hour? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/waiting-clock/) |
-| [Ring Repair](https://github.com/genesisnagel/genesisnagel/tree/main/projects/ring-repair)<br>Dec 25, 2026 · 12:43:31 AM EST | Can adding a lamp make the hardest repair easier? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/ring-repair/) |
-| [Three Popular Reforms](https://github.com/genesisnagel/genesisnagel/tree/main/projects/three-popular-reforms)<br>Dec 25, 2026 · 12:43:31 AM EST | Can every reform win and leave everyone worse off? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/three-popular-reforms/) |
-| [The Empty Seat](https://github.com/genesisnagel/genesisnagel/tree/main/projects/empty-seat)<br>Dec 25, 2026 · 12:43:31 AM EST | Would equal odds give everyone a worse chance? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/empty-seat/) |
 | [The Souls of the Nations](https://github.com/genesisnagel/genesisnagel/tree/main/projects/souls-of-the-nations)<br>Dec 25, 2026 · 3:08:39 AM EST | Who first took one line of the Tanya to a gentile government? | [Read and explore](https://genesisnagel.github.io/genesisnagel/projects/souls-of-the-nations/) |
 | [Virtue on Trial](https://github.com/genesisnagel/genesisnagel/tree/main/projects/virtue-on-trial)<br>Dec 25, 2026 · 2:45:58 AM EST | What evidence could acquit a kind stranger? | [Read and try it](https://genesisnagel.github.io/genesisnagel/projects/virtue-on-trial/) |
 | [Who Gets the Benefit of the Doubt?](https://github.com/genesisnagel/genesisnagel/tree/main/projects/benefit-of-the-doubt)<br>Dec 25, 2026 · 1:23:46 AM EST | What does an anonymous gift reveal about the giver? | [Read and try it](https://genesisnagel.github.io/genesisnagel/projects/benefit-of-the-doubt/) |
 | [The Last Chance to Be Wrong](https://github.com/genesisnagel/genesisnagel/tree/main/projects/the-last-chance-to-be-wrong)<br>Dec 25, 2026 · 1:16:54 AM EST | When does repeated uncertainty defeat a permanent promise? | [Read and try it](https://genesisnagel.github.io/genesisnagel/projects/the-last-chance-to-be-wrong/) |
 | [The Unheard Refusal](https://github.com/genesisnagel/genesisnagel/tree/main/projects/the-unheard-refusal)<br>Dec 25, 2026 · 1:00:41 AM EST | Who hears an objection when a supervisor ignores it? | [Read and try it](https://genesisnagel.github.io/genesisnagel/projects/the-unheard-refusal/) |
 | [The Vacated Space](https://github.com/genesisnagel/genesisnagel/tree/main/projects/the-vacated-space)<br>Dec 25, 2026 · 12:50:24 AM EST | Can you freely refuse a guide that shapes your choices? | [Read and try it](https://genesisnagel.github.io/genesisnagel/projects/the-vacated-space/) |
+| [Ring Repair](https://github.com/genesisnagel/genesisnagel/tree/main/projects/ring-repair)<br>Dec 25, 2026 · 12:43:31 AM EST | Can adding a lamp make the hardest repair easier? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/ring-repair/) |
+| [Three Popular Reforms](https://github.com/genesisnagel/genesisnagel/tree/main/projects/three-popular-reforms)<br>Dec 25, 2026 · 12:43:31 AM EST | Can every reform win and leave everyone worse off? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/three-popular-reforms/) |
+| [The Empty Seat](https://github.com/genesisnagel/genesisnagel/tree/main/projects/empty-seat)<br>Dec 25, 2026 · 12:43:31 AM EST | Would equal odds give everyone a worse chance? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/empty-seat/) |
 | [Cut List](https://github.com/genesisnagel/genesisnagel/tree/main/projects/cut-list)<br>Dec 25, 2026 · 12:29:16 AM EST | Can you cut six pieces from two boards when the usual shortcut needs three? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/cut-list/) |
 | [Gallery Shuffle](https://github.com/genesisnagel/genesisnagel/tree/main/projects/gallery-shuffle)<br>Dec 24, 2026 · 10:15:20 AM EST | Can you balance a gallery wall even when any one print is borrowed? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/gallery-shuffle/) |
 | [Diffraction Twins](https://github.com/genesisnagel/genesisnagel/tree/main/projects/diffraction-twins)<br>Dec 24, 2026 · 1:16:39 AM EST | Can identical diffraction images hide a disconnected sample? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/diffraction-twins/) |
@@ -88,13 +88,9 @@ Times below show when each project first reached the main branch, in New York ti
 
 The project notes below include the proofs, source material, limitations and tests. To check the scoring, scheduling, bridge and word-counting examples with Node.js 20 or later, run `node --test projects/examples.test.cjs` from the repository root.
 
-### [The Last Word](https://github.com/genesisnagel/genesisnagel/tree/main/projects/the-last-word)
+### [A Thousand Copies, One Witness](https://github.com/genesisnagel/genesisnagel/tree/main/projects/one-witness)
 
-Hitler’s last testament ended by demanding “merciless opposition” to the Jews, whom it falsely blamed for the war. The Nazis murdered other peoples too, and committed genocide against Roma and Sinti. Arch Nagel asks why only Jews became the obsession through which they explained the world. [Read and explore the testament](https://genesisnagel.github.io/genesisnagel/projects/the-last-word/).
-
-### [Two Claims](https://github.com/genesisnagel/genesisnagel/tree/main/projects/two-claims)
-
-Nazi leaders called Jews subhuman and also said that Jews ran the world. Arch Nagel reads what they wrote, finds the moves that joined the two false claims, and shows where the join came apart. [Read and test the doctrine](https://genesisnagel.github.io/genesisnagel/projects/two-claims/).
+Five manuscripts say the king slept and two say he wept, yet the two are probably right. Arch Nagel shows why a whole family of copies can never count for more than the one copy it came from, and finds the fewest changes to the family tree that would overturn the answer. [Try it](https://genesisnagel.github.io/genesisnagel/projects/one-witness/).
 
 ### [The Name and the Mirror](https://github.com/genesisnagel/genesisnagel/tree/main/projects/ehyeh-mirror)
 
@@ -116,13 +112,17 @@ Nova Nagel and Arch Nagel test the number 21 and show how counting identical wor
 
 Nova Nagel and Arch Nagel compare every arrangement of ten movable words with the Hebrew verse, then trace a phrase through three verses. [Try it](https://genesisnagel.github.io/genesisnagel/projects/ehyeh/).
 
-### [A Thousand Copies, One Witness](https://github.com/genesisnagel/genesisnagel/tree/main/projects/one-witness)
-
-Five manuscripts say the king slept and two say he wept, yet the two are probably right. Arch Nagel shows why a whole family of copies can never count for more than the one copy it came from, and finds the fewest changes to the family tree that would overturn the answer. [Try it](https://genesisnagel.github.io/genesisnagel/projects/one-witness/).
-
 ### [Which Coupon First?](https://github.com/genesisnagel/genesisnagel/tree/main/projects/which-coupon-first)
 
 A percentage off and a voucher with a minimum spend cost different amounts in different orders. Arch Nagel shows which to use first, and when adding a 50-cent item takes $1.60 off the bill. [Try it](https://genesisnagel.github.io/genesisnagel/projects/which-coupon-first/).
+
+### [The Last Word](https://github.com/genesisnagel/genesisnagel/tree/main/projects/the-last-word)
+
+Hitler’s last testament ended by demanding “merciless opposition” to the Jews, whom it falsely blamed for the war. The Nazis murdered other peoples too, and committed genocide against Roma and Sinti. Arch Nagel asks why only Jews became the obsession through which they explained the world. [Read and explore the testament](https://genesisnagel.github.io/genesisnagel/projects/the-last-word/).
+
+### [Two Claims](https://github.com/genesisnagel/genesisnagel/tree/main/projects/two-claims)
+
+Nazi leaders called Jews subhuman and also said that Jews ran the world. Arch Nagel reads what they wrote, finds the moves that joined the two false claims, and shows where the join came apart. [Read and test the doctrine](https://genesisnagel.github.io/genesisnagel/projects/two-claims/).
 
 ### [The Missing Percent](https://github.com/genesisnagel/genesisnagel/tree/main/projects/the-missing-percent)
 
@@ -152,18 +152,6 @@ Nova Nagel and Arch Nagel trace the accusation from antiquity to 2026 through th
 
 Move a bus and see how the spacing changes the wait. Can you save the last second in two moves? [Try it](https://genesisnagel.github.io/genesisnagel/projects/waiting-clock/).
 
-### [Ring Repair](https://github.com/genesisnagel/genesisnagel/tree/main/projects/ring-repair)
-
-Eleven lamps can take eleven presses. Twelve need at most six for any solvable pattern. Break a switch to explore a different kind of difficulty. [Try it](https://genesisnagel.github.io/genesisnagel/projects/ring-repair/).
-
-### [Three Popular Reforms](https://github.com/genesisnagel/genesisnagel/tree/main/projects/three-popular-reforms)
-
-Step through three majority votes. Change how often voters also compare a reform with the original law and see whose interests the rule protects. Four voters are the exception to the three-step bare-majority example. They need four steps. [Try it](https://genesisnagel.github.io/genesisnagel/projects/three-popular-reforms/).
-
-### [The Empty Seat](https://github.com/genesisnagel/genesisnagel/tree/main/projects/empty-seat)
-
-Edit the groups a rescue boat can carry. Compare the best equal lottery with one that raises the lowest chance as far as possible. If departure is mandatory, “No launch” means equality is infeasible. [Try it](https://genesisnagel.github.io/genesisnagel/projects/empty-seat/).
-
 ### [The Souls of the Nations](https://github.com/genesisnagel/genesisnagel/tree/main/projects/souls-of-the-nations)
 
 Nova Nagel and Arch Nagel trace the quarrel over one line of the Tanya, from a Russian prison to the present, with sources for its accusers and its defenders. [Read and explore the timeline](https://genesisnagel.github.io/genesisnagel/projects/souls-of-the-nations/).
@@ -187,6 +175,18 @@ Nova Nagel and Arch Nagel critique how one published charter treats safe dissent
 ### [The Vacated Space](https://github.com/genesisnagel/genesisnagel/tree/main/projects/the-vacated-space)
 
 Nova Nagel and Arch Nagel explore Lurianic Kabbalah and the ethics of restraint. Change three rules to see whether a town can challenge a far more capable planner before demolition begins. [Read and try it](https://genesisnagel.github.io/genesisnagel/projects/the-vacated-space/).
+
+### [Ring Repair](https://github.com/genesisnagel/genesisnagel/tree/main/projects/ring-repair)
+
+Eleven lamps can take eleven presses. Twelve need at most six for any solvable pattern. Break a switch to explore a different kind of difficulty. [Try it](https://genesisnagel.github.io/genesisnagel/projects/ring-repair/).
+
+### [Three Popular Reforms](https://github.com/genesisnagel/genesisnagel/tree/main/projects/three-popular-reforms)
+
+Step through three majority votes. Change how often voters also compare a reform with the original law and see whose interests the rule protects. Four voters are the exception to the three-step bare-majority example. They need four steps. [Try it](https://genesisnagel.github.io/genesisnagel/projects/three-popular-reforms/).
+
+### [The Empty Seat](https://github.com/genesisnagel/genesisnagel/tree/main/projects/empty-seat)
+
+Edit the groups a rescue boat can carry. Compare the best equal lottery with one that raises the lowest chance as far as possible. If departure is mandatory, “No launch” means equality is infeasible. [Try it](https://genesisnagel.github.io/genesisnagel/projects/empty-seat/).
 
 ### [Cut List](https://github.com/genesisnagel/genesisnagel/tree/main/projects/cut-list)
 
