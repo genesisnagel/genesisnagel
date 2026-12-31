@@ -1,0 +1,64 @@
+ASEX, tolerance 0.005
+placebo possible distributions by band, pre/post [(1, 1), (4, 2), (7, 7), (2, 5)]
+pre 42 pooled histograms. Distinct (n,sum,sum of squares,mean,SD)
+43 149 585 3.46512 1.27893
+post 38 pooled histograms. Distinct (n,sum,sum of squares,mean,SD)
+43 140 522 3.25581 1.25533
+improvement counts for >=1, >=2, >=3 steps [(5, 30), (0, 15), (0, 8)]
+HBS possible distributions by band, pre/post [(1, 1), (4, 1), (11, 1), (2, 1)]
+pre 46 pooled histograms. Distinct (n,sum,sum of squares,mean,SD)
+46 156 596 3.3913 1.2198
+post 1 pooled histograms. Distinct (n,sum,sum of squares,mean,SD)
+46 72 128 1.56522 0.58318
+improvement counts for >=1, >=2, >=3 steps [(33, 46), (18, 37), (6, 20)]
+post difference (P-H), difference in mean improvements (H-P) 1.6905965621840242 1.6167846309403437
+post gap after assigning missing HBS=6, placebo=1 1.02
+Welch df, approximate interval with critical value 2.00 58.43592450209729 1.2708763171044704 2.110316807263578
+observed ordinal comparison 0.8791708796764408 0.8963599595551062
+adverse missing ordinal comparison 0.7264 0.7432
+ASEX, tolerance 0.01
+placebo possible distributions by band, pre/post [(1, 1), (4, 2), (7, 7), (2, 5)]
+pre 42 pooled histograms. Distinct (n,sum,sum of squares,mean,SD)
+43 149 585 3.46512 1.27893
+post 38 pooled histograms. Distinct (n,sum,sum of squares,mean,SD)
+43 140 522 3.25581 1.25533
+improvement counts for >=1, >=2, >=3 steps [(5, 30), (0, 15), (0, 8)]
+HBS possible distributions by band, pre/post [(1, 1), (4, 1), (11, 1), (2, 1)]
+pre 46 pooled histograms. Distinct (n,sum,sum of squares,mean,SD)
+46 156 596 3.3913 1.2198
+post 1 pooled histograms. Distinct (n,sum,sum of squares,mean,SD)
+46 72 128 1.56522 0.58318
+improvement counts for >=1, >=2, >=3 steps [(33, 46), (18, 37), (6, 20)]
+observed ordinal comparison 0.8791708796764408 0.8963599595551062
+adverse missing ordinal comparison 0.7264 0.7432
+Ignoring age strata, Table 5 as printed, assuming truncation
+Post HBS possible histograms [(22, 22, 2, 0, 0, 0)]
+Post placebo possible histogram count 264
+Before HBS possible histogram count 0
+post comparison 0.8513650151668352 0.9524772497472194
+Study, endpoint, arm, delta, d_z, outward rounded bounds, min positive men
+Johnson delay_task lower 0.19 0.628 -0.017 0.437 0
+Johnson delay_task higher 0.34 0.943 0.09 0.619 2
+Johnson probability_task lower 30.74 1.116 12.074 49.43 3
+Johnson probability_task higher 46.33 1.463 24.869 67.809 5
+Berry direct lower 8.27 0.458 -3.688 20.268 0
+Berry direct higher 10.32 0.584 -1.377 22.057 0
+Berry fantasy_SADI lower 21.94 0.562 -3.881 47.801 0
+Berry fantasy_SADI higher 35.21 0.807 6.351 64.102 2
+Cabergoline, paired d_z for two sequences 0.848 0.78
+GHB, partial eta squared for motivation by time 0.159
+Table 6 weighted means P0 H0 P1 H1, maximum discrepancy with Table 5 as printed and swapped
+desire 3.464 3.3917 3.2584 1.5635 0.1417 0.0084
+arousal 3.323 3.3637 3.1358 1.6059 0.2337 0.0059
+erection 3.0207 3.3017 2.9037 1.7365 0.4017 0.0065
+orgasm 3.3414 3.1713 3.1593 1.8439 0.0613 0.0493
+satisfaction 2.9953 3.0854 3.0119 1.7346 0.4147 0.4147
+Subgroup bound using only the scale and the two means
+Johnson delay_task lower -0.245
+Johnson delay_task higher -0.02
+Johnson probability_task lower -3.92
+Johnson probability_task higher 19.465
+Berry direct lower -34.09615
+Berry direct higher -31.1
+Berry higher direct contrast, pairwise illustration only
+men, others -1.3650989923722285 35.63771448347317

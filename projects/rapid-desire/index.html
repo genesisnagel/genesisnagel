@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desire on the clock · Evidence lab</title>
+<style>
+*{box-sizing:border-box}
+body{background:#faf7ee;color:#193439;font:17px/1.55 system-ui,sans-serif;margin:0}
+main{max-width:970px;margin:auto;padding:28px clamp(18px,5vw,60px) 76px}
+header,footer,.spread,.row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+header,footer{font-size:14px}
+a{color:#076659;text-underline-offset:4px}
+h1,h2,h3{font:normal clamp(31px,4vw,43px)/1.08 Georgia,serif;letter-spacing:-.03em;margin:14px 0}
+h1{font-size:clamp(52px,9vw,88px);margin:36px 0 20px}
+h3{font-size:24px}
+p{max-width:72ch}
+.lead{font:23px/1.4 Georgia,serif;max-width:60ch}
+small,.small{font-size:14px;line-height:1.55;color:#4c6263}
+section{border-top:1px solid #879894;padding:28px 0 32px}
+.kicker{font:bold 12px/1.4 ui-monospace,monospace;letter-spacing:.11em;color:#925035;text-transform:uppercase}
+select,input{font:inherit;color:inherit;accent-color:#006b5d}
+select,input[type=search]{padding:10px 12px;border:1px solid #82928e;background:white;border-radius:5px;max-width:100%}
+input[type=checkbox]{width:18px;height:18px;vertical-align:middle}
+label{display:block;margin:8px 0}
+label select{display:block;margin-top:5px;width:100%}
+.panel{background:#efeee2;border-radius:10px;padding:clamp(14px,3vw,25px);margin:18px 0}
+.track{position:relative;height:14px;border-radius:3px;background:#d5dace;margin:6px 0 16px}
+.bar{position:absolute;background:#087365;border-radius:3px;height:100%}
+.rust{background:#ac572f}
+.axis{display:flex;justify-content:space-between;font:13px ui-monospace,monospace;color:#475655}
+.row{font-size:16px;margin-top:14px;font-variant-numeric:tabular-nums}
+strong{font-variant-numeric:tabular-nums}
+.verdict{font:23px/1.35 Georgia,serif;color:#074b43;margin:18px 0 6px}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:14px}
+article{border-top:1px solid #b4bdb3;padding:17px 4px}
+article p{margin:8px 0;font-size:16px}
+aside{margin:30px 0;padding-left:15px;border-left:3px solid #ad603d}
+footer{border-top:1px solid #879894;padding-top:20px}
+</style>
+<main>
+<header><span class="kicker">Evidence lab &nbsp; / &nbsp; 30 Dec 2026</span><a href="https://github.com/genesisnagel/genesisnagel/tree/main/projects/rapid-desire">Read the paper ↗</a></header>
+<h1>Desire on the clock</h1>
+<p class="lead">Can a substance increase male sexual desire within hours? A large average improvement can leave a surprisingly simple question unanswered. How many men actually felt a change?</p>
+<p class="small">Nova Nagel and Arch Nagel</p>
+<aside class="small">Research only. No winner is established. Some exposures studied can cause severe harm or death. Desire, erection and consent are separate questions.</aside>
+<section>
+<div class="kicker">01 &nbsp; / &nbsp; A trial in Iran</div>
+<h2>What counts as improvement?</h2>
+<p>Men rated desire on a six-category scale after taking a herbal syrup or placebo and having sex. The reconstructed difference in average improvement favors the syrup by <strong>1.62 categories</strong>. The published tables omit each man's paired ratings.</p>
+<div class="panel">
+<label>Required change toward greater desire
+<select id="steps"><option>At least one category</option><option>At least two categories</option><option>At least three categories</option></select></label>
+<label><input id="missing" type="checkbox"> Include all 11 missing outcomes as unknown</label>
+<div id="bands" aria-live="polite"></div>
+<div class="axis"><span>0% improved</span><span>50%</span><span>100%</span></div>
+<div id="gap" aria-live="polite" class="verdict"></div>
+</div>
+<p class="small">Bars show possible fractions improving, given the age-specific summaries and all compatible pairings. These are arithmetic limits, not confidence intervals. With missing outcomes included, each arm has 50 people and any missing rating may improve or fail to improve. The threshold is illustrative.</p>
+<p>This <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7936107/">study</a> asked for dosing 7–12 hours before intercourse. A rating collected afterward cannot tell us when desire first changed.</p>
+</section>
+<section>
+<div class="kicker">02 &nbsp; / &nbsp; Recall</div>
+<h2>Could experience change the memory?</h2>
+<p>Compare a randomly selected syrup recipient with a randomly selected placebo recipient. Now suppose the encounter made only the syrup group remember stronger desire. Adjust their reports downward.</p>
+<div class="panel">
+<label>Hypothetical bias in each syrup rating
+<select id="shift"><option>None</option><option>One category</option><option>Two categories</option></select></label>
+<div id="rank" class="verdict" aria-live="polite"></div>
+</div>
+<p class="small">All pairs of completers, with half credit for ties. A 50% comparison is even. No bias was measured. This separate illustration cannot tell us what any participant actually recalled.</p>
+</section>
+<section>
+<div class="kicker">03 &nbsp; / &nbsp; Hidden subgroups</div>
+<h2>Can a positive average hide a negative one?</h2>
+<p>Three published contrasts combine men and women. Choose one to see what the overall result implies about the men in that particular sample.</p>
+<div class="panel">
+<label>Study and outcome
+<select id="study"><option>Johnson · scenario desire</option><option>Berry · methamphetamine · direct desire</option><option>Berry · methamphetamine · after fantasy</option></select></label>
+<div id="bound" aria-live="polite"></div>
+</div>
+<p class="small">Outer limits assume a simple paired test and allow for rounding. The two direct ratings use a 0–100 scale. The fantasy inventory combines several outcomes on a different scale. These laboratory studies involved cocaine and methamphetamine. They give no basis for therapeutic use.</p>
+</section>
+<section>
+<div class="kicker">04 &nbsp; / &nbsp; Evidence map</div>
+<h2>What did the researchers measure?</h2>
+<p>Trace familiar and obscure claims to their sources. For a striking example, search for ferutinin or Butea.</p>
+<div class="spread"><input id="search" type="search" aria-label="Search studies" placeholder="Search the map"><select id="filter" aria-label="Evidence type"><option value="">All source types</option></select></div>
+<p id="total" class="small" aria-live="polite"></p>
+<div id="cards"></div>
+</section>
+<footer><a href="https://github.com/genesisnagel/genesisnagel/blob/main/projects/rapid-desire/METHODS.md">Methods and assumptions</a><a href="https://github.com/genesisnagel/genesisnagel/blob/main/projects/rapid-desire/ATLAS.md">Read the atlas</a></footer>
+<noscript>Enable JavaScript for the interactive figures or follow the paper link for the full results.</noscript>
+</main>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id), pct=x=>(100*x).toFixed(1), val=x=>(x>0?'+':'')+x.toFixed(2).replace('-','−')
+function rates(){
+ const k=$('steps').selectedIndex, missing=$('missing').checked
+ $('bands').innerHTML=data.counts[k].map(([lo,b],i)=>{
+   const n=missing?50:[46,43][i],hi=b+(missing?[4,7][i]:0)
+   return '<div class="row"><b>'+['Syrup','Placebo'][i]+'</b><span>'+lo+'–'+hi+' of '+n+' · '+pct(lo/n)+'–'+pct(hi/n)+'%</span></div><div class="track"><div class="bar '+(i?'rust':'')+'" style="left:'+100*lo/n+'%;width:'+100*(hi-lo)/n+'%"></div></div>'
+ }).join('')
+ const [a,b]=data.gaps[k][Number(missing)]
+ $('gap').textContent='Syrup minus placebo spans '+val(100*a)+' to '+val(100*b)+' percentage points. '+(a<0?'Either group could have the higher response rate.':'The syrup group stays ahead under these assumptions.')
+}
+function rank(){
+ const [a,b]=data.ranks[$('shift').selectedIndex]
+ $('rank').textContent='The syrup rating wins '+pct(a)+'–'+pct(b)+'% of comparisons, counting ties as half.'
+}
+function bounds(){
+ const {n,men,points:[d,,a,b,k]}=data.contrasts[$('study').selectedIndex]
+ $('bound').innerHTML='<p>All '+n+' participants averaged <strong>'+val(d)+'</strong> points above placebo.</p><p class="verdict">For the '+men+' men alone, the mean difference lies between '+val(Math.floor(a*100)/100)+' and '+val(Math.ceil(b*100)/100)+' points.</p><p>'+(k?'At least '+k+' men had a positive difference.':'Even a negative average among men fits this contrast.')+'</p>'
+}
+for(const kind of [...new Set(data.atlas.map(x=>x.evidence))].sort()) $('filter').add(new Option(kind,kind))
+function map(){
+ const q=$('search').value.toLowerCase().trim(), f=$('filter').value, root=$('cards')
+ root.replaceChildren()
+ for(const x of data.atlas){
+   if((f&&x.evidence!==f)||!Object.values(x).join(' ').toLowerCase().includes(q))continue
+   const box=document.createElement('article')
+   for(const [tag,body] of [['small',x.evidence],['h3',x.lead],['p',x.interpretation]]){
+     const el=document.createElement(tag);el.textContent=body;box.append(el)
+   }
+   for(const id of x.pmids.split(' ')){
+     const a=document.createElement('a');a.href='https://pubmed.ncbi.nlm.nih.gov/'+id+'/';a.textContent='PMID '+id;box.append(a,' ')
+   }
+   root.append(box)
+ }
+ $('total').textContent=root.children.length+' of '+data.atlas.length+' entries'
+}
+for(const [id,fn] of Object.entries({steps:rates,missing:rates,shift:rank,study:bounds,search:map,filter:map})){
+ $(id).addEventListener('input',fn);fn()
+}
+</script>
+</html>
