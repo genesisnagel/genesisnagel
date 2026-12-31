@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><title>The Unrun Experiment</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:5vh auto;padding:0 5%;max-width:680px;background:#faf6eb;color:#192e35;font:18px/1.5 system-ui}
+h1,h2{font: bold 2.3em/1 Georgia;color:#144f51}h2{font-size:1.5em}
+small{letter-spacing:.13em;font-weight:bold;color:#973e22}
+section{background:white;border:1px solid #ccc5b4;padding:1em;border-radius:14px;margin:1em 0}
+button,select{font:inherit;background:#144f51;color:white;padding:.4em;margin:4px;border:0;border-radius:6px}
+input{accent-color:#ab4926;width:100%}table{width:100%;text-align:center;font-variant-numeric:tabular-nums}
+td,th{padding:4px;border-bottom:1px solid #ddd}strong,mark{color:#92341a}mark{background:#ffe6c3}
+</style>
+<small>LAB / 12 MACHINES</small><h1>The Unrun Experiment</h1>
+<p>Each machine has a fixed response to three switches. Six light up under A, six under B and six under C. How many light under <strong>B alone</strong>, staying dark on both other tests?</p>
+<p>Imagine identical batches shuffled between reports. We lose track of individual machines. Each pair report counts those that light on both tests.</p>
+<section>
+<label>Evidence <select id="preset"></select></label>
+<p>Change any pair. A dash hides that report.</p>
+<div id="pairs"></div></section>
+<section aria-live="polite" id="answer"></section>
+<details><summary>Why try the parity case?</summary>
+Compare the ends of the range. In one batch every machine lights an even number of times. In the other every machine lights an odd number of times. Every measured count agrees.</details>
+<script src="core.js"></script><script>
+const el=id=>document.getElementById(id), keys=['ab','bc','ac']
+const menu=el('preset')
+for(const [k,label] of Object.entries({totals:'1 · Singles',ab:'2 · Add AB',abbc:'3 · Add BC',all:'4 · Add AC',exact:'Change AC',parity:'Parity twins',impossible:'Contradiction',custom:'Custom'}))
+  menu.add(new Option(label,k))
+for(const k of keys){
+  const label=document.createElement('label'), select=document.createElement('select')
+  label.append(k.toUpperCase(),select); el('pairs').append(label)
+  select.id=k;select.add(new Option('—',''))
+  for(let i=0;i<=6;i++) select.add(new Option(i,i))
+  select.onchange=()=>{menu.value='custom';render()}
+}
+function render(){
+  const d={...Unrun.CASES.totals}
+  for(const k of keys) if(el(k).value!=='') d[k]=Number(el(k).value)
+  const s=Unrun.solve(d), box=el('answer')
+  if(s.error){box.textContent='Impossible. '+s.certificate.text;return}
+  box.innerHTML='<small>B ALONE</small><h2>'+ (s.min===s.max?'Exactly '+s.min:s.min+' to '+s.max)+'</h2><label>Build a batch with <b id="target"></b> B alone<input id="x" type="range" min="'+s.min+'" max="'+s.max+'" value="'+s.min+'"></label><div id="world"></div>'
+  function show(){
+    const x=Number(el('x').value), w=Unrun.witness(d,x), r=Unrun.report(w)
+    el('target').textContent=x
+    el('world').innerHTML='<table><caption>Machines by response</caption><tr><th>Lights on</th><th>Low</th><th>Yours</th><th>High</th></tr>'+
+      ['None','C','B','BC','A','AC','AB','ABC'].map((v,i)=>'<tr><th>'+(i===2?'<mark>B</mark>':v)+'</th><td>'+s.lo[i]+'</td><td><b>'+w[i]+'</b></td><td>'+s.hi[i]+'</td></tr>').join('')+'</table><p>Your batch predicts '+keys.map(k=>k.toUpperCase()+' '+r[k]).join(' · ')+'. Hidden reports may vary.</p>'
+  }
+  el('x').oninput=show;show()
+}
+menu.onchange=()=>{
+  if(menu.value!=='custom') for(const k of keys) el(k).value=Unrun.CASES[menu.value][k]??''
+  render()
+}
+menu.onchange()
+</script></html>
