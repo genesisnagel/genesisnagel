@@ -1,0 +1,19 @@
+Paired contrasts | real-valued changes | no individual data
+Krüger et al. 2003, PMID 14656205 | combined orgasm rating
+Episode 1 | t(9)=3.383 | dz=1.0698 | minimum positive=6/10
+Two-sided p from t=0.008088 | Bonferroni x2=0.016177 | x6=0.048530 | x18=0.145591
+Episode 2 | t(9)=3.498 | dz=1.1062 | minimum positive=6/10
+Two-sided p from t=0.006745 | Bonferroni x2=0.013489 | x6=0.040468 | x18=0.121405
+Feasible synthetic overlaps | higher in first, second, both
+ 6  6  2
+ 6  6  3
+ 6  6  4
+ 6  6  5
+ 6  6  6
+ 7  7  7
+ 8  8  8
+ 9  9  9
+10 10 10
+PMID 37442599 | lower hippocampal binding, baseline minus post
+t(5)=2.90 | minimum positive=4/6 | two-sided p from t=0.033791
+Bonferroni x21=0.709605 | threshold=0.002381

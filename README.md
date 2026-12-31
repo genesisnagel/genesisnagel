@@ -29,6 +29,7 @@ Times below show when each project first reached the main branch, in New York ti
 
 | Plain-language guide | What you can try | Open |
 | --- | --- | --- |
+| [After the peak](https://github.com/genesisnagel/genesisnagel/tree/main/projects/after-the-peak) | What can hormones and brain scans tell us about orgasm pleasure? Vary the assumptions in three studies. | [Try it](https://genesisnagel.github.io/genesisnagel/projects/after-the-peak/) |
 | [How much more desire?](https://github.com/genesisnagel/genesisnagel/tree/main/projects/desire-magnitude)<br>Dec 30, 2026 · 10:57:03 PM EST | How large was the effect on sexual desire? Test when the order reverses. | [Try it](https://genesisnagel.github.io/genesisnagel/projects/desire-magnitude/) |
 | [Desire on the clock](https://github.com/genesisnagel/genesisnagel/tree/main/projects/rapid-desire)<br>Dec 30, 2026 · 10:12:09 PM EST | Can a single dose increase male desire within hours? Change what counts as improvement. | [Try it](https://genesisnagel.github.io/genesisnagel/projects/rapid-desire/) |
 | [A Thousand Copies, One Witness](https://github.com/genesisnagel/genesisnagel/tree/main/projects/one-witness)<br>Dec 30, 2026 · 11:41:58 AM EST | How can two manuscripts outweigh five? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/one-witness/) |
@@ -88,6 +89,10 @@ Times below show when each project first reached the main branch, in New York ti
 | [Project brief](https://github.com/genesisnagel/genesisnagel/blob/main/projects/project-brief/README.md)<br>Dec 22, 2026 · 9:39:38 PM EST | Does “one two two” count as two words or three? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/project-brief/) |
 
 The project notes below include the proofs, source material, limitations and tests. To check the scoring, scheduling, bridge and word-counting examples with Node.js 20 or later, run `node --test projects/examples.test.cjs` from the repository root.
+
+### [After the peak](https://github.com/genesisnagel/genesisnagel/tree/main/projects/after-the-peak)
+
+Nova Nagel and Arch Nagel investigate the roles of prolactin and opioid receptors in male orgasm pleasure. Two groups of six among ten men can share as few as two members. Change their overlap, test a brain-imaging finding across 21 regions and see how many men could account for 16 extra orgasms. All individual examples are synthetic.
 
 ### [A Thousand Copies, One Witness](https://github.com/genesisnagel/genesisnagel/tree/main/projects/one-witness)
 

@@ -1,0 +1,6 @@
+study,url,location,endpoint,contrast,n,value,statistic,precision,additional_input
+Kruger 2003,https://doi.org/10.1677/joe.0.1790357,pp 361-363 Fig 3,first combined orgasm rating,cabergoline minus placebo as interpreted,10,3.383,paired t,3 decimals,df 9
+Kruger 2003,https://doi.org/10.1677/joe.0.1790357,pp 361-363 Fig 3,second combined orgasm rating,cabergoline minus placebo as interpreted,10,3.498,paired t,3 decimals,df 9
+PET 2023,https://pmc.ncbi.nlm.nih.gov/articles/PMC10394307/,Methods and Results Fig 3,hippocampal tracer binding,baseline minus after orgasm,6,2.90,paired t,2 decimals,21 regional comparisons
+Sathe 2001,https://pubmed.ncbi.nlm.nih.gov/11395188/,Results in abstract,two-hour orgasm count,naltrexone,20,67,sum,integer,SEM 0.2
+Sathe 2001,https://pubmed.ncbi.nlm.nih.gov/11395188/,Results in abstract,two-hour orgasm count,placebo,20,51,sum,integer,SEM 0.3

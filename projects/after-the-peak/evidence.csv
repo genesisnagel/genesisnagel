@@ -1,0 +1,36 @@
+id,source,scope,measurement,interpretation,limit
+PR01,https://pubmed.ncbi.nlm.nih.gov/38203281/,physiology review,hypothalamic dopamine,explains pituitary control,cannot read pleasure circuitry from blood
+PR02,https://doi.org/10.1152/physrev.2000.80.4.1523,physiology review,prolactin secretion,feedback mechanisms,not a hedonic contrast
+PR03,https://pubmed.ncbi.nlm.nih.gov/10674282/,9 men and 9 women,arousal without climax,arousal rose without detected prolactin change,specific to film task
+PR04,https://pubmed.ncbi.nlm.nih.gov/12697037/,10 men,serial prolactin,sustained rise after orgasm,two-minute resolution
+PR05,https://pubmed.ncbi.nlm.nih.gov/42861881/,22590 men in infertility care,post-ejaculation hormone medians,early elevation,different groups at different times
+PR06,https://pubmed.ncbi.nlm.nih.gov/16095799/,3 study comparison,prolactin change,larger after intercourse,not a pleasure ratio
+PR07,https://pubmed.ncbi.nlm.nih.gov/23421490/,women,orgasm quality and hormone response,associated,no male calibration
+PR08,https://doi.org/10.1677/joe.0.1790357,10 men,combined orgasm ratings,higher in two episodes on cabergoline,indirect manipulation
+PR09,https://pubmed.ncbi.nlm.nih.gov/24345293/,2948 men with prolactin measurements,remembered change in enjoyment,lower levels associated with less enjoyment,observational
+PR10,https://pubmed.ncbi.nlm.nih.gov/26944776/,131 male clinic patients,self-reported orgasm improvement,87 reported improvement,uncontrolled
+PR11,https://pubmed.ncbi.nlm.nih.gov/29746287/,patients with elevated prolactin,sexual function,improvement in male orgasmic function under cabergoline,different population and outcome
+PR12,https://pubmed.ncbi.nlm.nih.gov/11979330/,1 man and 9 comparators,prolactin after multiple orgasms,no detectable rise in case,no causal contrast
+PR13,https://pmc.ncbi.nlm.nih.gov/articles/PMC7782750/,mice,recovery behaviour,raising or suppressing prolactin fails simple switch predictions,nonhuman behaviour
+PR14,https://www.sciencedirect.com/science/article/pii/S0896627326008184,mice,mating motivation over days,preoptic dopamine dynamics,nonhuman motivation
+OP01,https://pmc.ncbi.nlm.nih.gov/articles/PMC10394307/,6 men,regional mu binding,lower after orgasm in hippocampus,21 uncorrected contrasts
+OP02,https://pubmed.ncbi.nlm.nih.gov/9695139/,10 men,blood beta-endorphin,no significant change detected,peripheral assay
+OP03,https://pubmed.ncbi.nlm.nih.gov/199128/,one participant,sexual response under naloxone,no difference reported,single case
+OP04,https://pubmed.ncbi.nlm.nih.gov/2401707/,8 men,pleasure and arousal at orgasm,reduced under naloxone,abstract gives no separate pleasure effect size
+OP05,https://pubmed.ncbi.nlm.nih.gov/11395188/,20 men,intensity arousal and count,higher under naltrexone,ratings do not isolate pleasure
+OP06,https://pubmed.ncbi.nlm.nih.gov/36356514/,64 participants including 32 women,arousal and prolactin,less arousal and blunted hormone increment,drug assignment between subjects
+OP07,https://pubmed.ncbi.nlm.nih.gov/2839637/,5 volunteers,central blockade duration,blockade can outlast early plasma decline,different regimen
+OP08,https://pmc.ncbi.nlm.nih.gov/articles/PMC7613944/,occupancy review,opioid antagonists,binding can vary by subtype and time,no subject-specific occupancy
+OP09,https://pubmed.ncbi.nlm.nih.gov/32050055/,11 men in prolactin analysis,endocrine response,higher prolactin with antagonists outside sex task,fixed order
+OP10,https://pubmed.ncbi.nlm.nih.gov/34811707/,52 men,mu availability and sexual activity,association,sexual activity frequency
+OP11,https://pubmed.ncbi.nlm.nih.gov/30444488/,human reward study,pleasure from erotic pictures,reduced under naloxone,not climax
+OP12,https://pubmed.ncbi.nlm.nih.gov/25826331/,rats,ejaculatory reflexes,spinal mu and delta roles,reflex
+OP13,https://pubmed.ncbi.nlm.nih.gov/8070500/,human agonist study,kappa and affect,dysphoria reported,outside sexual activity
+OP14,https://pubmed.ncbi.nlm.nih.gov/23933468/,rats,sexual behaviour after exhaustion,opposite effects across states,not a human pleasure outcome
+OP15,https://pubmed.ncbi.nlm.nih.gov/24140428/,rats,mu and delta internalization,changes with ejaculatory activity,indirect
+OP16,https://pubmed.ncbi.nlm.nih.gov/32770254/,endocrine review,opioids and reproductive function,axis effects,chronic exposure
+OP17,https://pubmed.ncbi.nlm.nih.gov/40341995/,sexual reward review,mechanisms of orgasm,integrative hypotheses,secondary evidence
+PR15,https://onlinelibrary.wiley.com/doi/10.1111/jne.13432,neuroendocrine review,prolactin receptor and dopamine feedback,negative feedback on pituitary secretion,no human pleasure outcome
+OP18,https://pubmed.ncbi.nlm.nih.gov/23575843/,rats,ventral pallidum inputs to midbrain,mu activation weakens inhibitory input,no human orgasm measure
+OP19,https://pubmed.ncbi.nlm.nih.gov/2156520/,male rats,conditioned place preference after ejaculation,naloxone shifts preference to avoidance,learned choice cannot isolate peak pleasure
+OP20,https://pubmed.ncbi.nlm.nih.gov/24647944/,rats,facial responses to sweet taste,opioid effects reverse with site,other reward and species

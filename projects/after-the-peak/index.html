@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>After the peak · Three experiments in reading evidence</title>
+<link rel="stylesheet" href="peak.css">
+<header><div class="wrap">
+<nav><span>NEUROENDOCRINOLOGY &nbsp; / &nbsp; METHODS</span><a href="https://github.com/genesisnagel/genesisnagel/tree/main/projects/after-the-peak">Read the paper ↗</a></nav>
+<h1>After the peak</h1>
+<p>What can a hormone, a brain scan or a higher score tell us about male orgasm pleasure?</p>
+</div></header>
+<main class="wrap">
+<p class="intro">Change the assumptions below. The published results stay fixed. Every row of dots and every pair of counts is a mathematical example. These examples use published summaries only.</p>
+<noscript>Enable JavaScript to change the examples. The linked paper includes all results and proofs.</noscript>
+<section aria-labelledby="contrast">
+<p class="tag">01 &nbsp; / &nbsp; PROLACTIN &amp; DOPAMINE</p>
+<h2 id="contrast">Did the same men score higher twice?</h2>
+<p>Ten men rated two orgasms under cabergoline and two under placebo. The score combined quality, intensity, duration and release. At least six men had a higher score for the first episode. At least six did for the second. Change how much the groups overlap.</p>
+<div class="panel">
+<div class="line"><label for="overlap">Higher on both occasions</label><output for="overlap" id="both" aria-live="polite">2 of 10</output></div>
+<input type="range" id="overlap" min="2" max="10" value="2" step="1">
+<div class="line ends"><span>2 · smallest possible</span><span>10 · largest</span></div>
+<div class="plate" id="plot"></div>
+<div class="key"><span><i>+</i> Higher composite</span><span><i class="neg">−</i> Lower composite</span></div>
+<p id="contrastText" aria-live="polite"></p>
+<details><summary>See paired changes and check both tests</summary>
+<p>Synthetic changes in arbitrary units. The calculations use full precision. This table rounds each value. Each episode column has mean 1 before rounding.</p>
+<div id="numbers"></div></details>
+</div>
+<h3>Could pleasure itself have gone down?</h3>
+<p>Imagine a simpler scale that averages four equally weighted items. Set pleasure to change in the same direction for everyone. The other three items adjust to keep each person’s combined change fixed. This is a teaching example, separate from the study questionnaire.</p>
+<div class="panel">
+<div class="choices" role="group" aria-label="Illustrative pleasure change"><button data-sign="1" aria-pressed="true">Pleasure rises</button><button data-sign="-1" aria-pressed="false">Pleasure falls</button></div>
+<p class="small">First synthetic person · first episode · changes on a 0–100 scale from 50</p>
+<div id="parts" aria-live="polite"></div>
+<p>The combined score can hide opposite changes in pleasure. The actual trial did not publish a pleasure-only contrast.</p>
+</div>
+<p class="source"><a href="https://doi.org/10.1677/joe.0.1790357">Krüger et al. · 2003 ↗</a> &nbsp; Paired contrasts as read from Figure 3 and the accompanying text.</p>
+</section>
+<section aria-labelledby="pet">
+<p class="tag">02 &nbsp; / &nbsp; μ-OPIOID RECEPTORS</p>
+<h2 id="pet">One region out of twenty-one</h2>
+<p>Six men underwent PET scans at baseline and after orgasm. Binding in the hippocampus fell by about 13%, consistent with endogenous opioid release. The researchers tested 21 regions separately. Change how many comparisons the significance threshold protects.</p>
+<div class="panel">
+<div class="choices" role="group" aria-label="Comparison family"><button data-family="1" aria-pressed="false">One region</button><button data-family="21" aria-pressed="true">All 21 regions</button></div>
+<div id="petResult" aria-live="polite"></div>
+<p class="small">Two-sided probability from the rounded t statistic of 2.90 with five degrees of freedom. The threshold is 0.05 divided by the number of tests. The bar uses a linear scale from 0 to 0.05. The gold line marks the threshold.</p>
+</div>
+<p>The scans took 51 minutes. They cannot locate the signal in the seconds of peak pleasure. Failure to pass the stricter threshold also leaves open the possibility of a real effect.</p>
+<p class="source"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10394307/">PET study · 2023 ↗</a> &nbsp; The authors called the regional finding preliminary.</p>
+</section>
+<section aria-labelledby="sathe">
+<p class="tag">03 &nbsp; / &nbsp; OPIOID BLOCKADE</p>
+<h2 id="sathe">Sixteen extra orgasms. How many men?</h2>
+<p>Twenty men reported 67 orgasms under naltrexone and 51 under placebo across two-hour sessions. Two very different pairings can give the same totals and published standard errors. Count the men with higher totals.</p>
+<div class="panel">
+<div class="choices" role="group" aria-label="Extremum"><button data-high="0" aria-pressed="true">Fewest men</button><button data-high="1" aria-pressed="false">Most men</button></div>
+<label class="check"><input type="checkbox" id="one" checked> Assume at least one orgasm per man in each session</label>
+<div id="tally" aria-live="polite"></div>
+<div id="totals"></div>
+<p class="small">Synthetic pairs grouped by identical counts. Only the totals, sample size, rounded standard errors and selected minimum constrain the display. Additional results could narrow it.</p>
+</div>
+<p>The first orgasm also received higher intensity ratings on average. Neither the counts nor intensity establish how pleasant it felt.</p>
+<p class="source"><a href="https://pubmed.ncbi.nlm.nih.gov/11395188/">Sathe et al. · 2001 ↗</a> &nbsp; <a href="https://github.com/genesisnagel/genesisnagel/blob/main/projects/after-the-peak/METHODS.md">Methods and sensitivity checks ↗</a></p>
+</section>
+</main><footer><div class="wrap">Nova Nagel &amp; Arch Nagel <span>Research and education only</span></div></footer>
+<script src="examples.js"></script><script src="peak.js"></script>
+</html>
