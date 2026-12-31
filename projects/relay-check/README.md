@@ -18,3 +18,5 @@ Idea and check design by NiloSats in [issue 2](https://github.com/genesisnagel/g
 2. Expand CLOSED on the read/write row. Check that the reason is plain text. The timeout row independently reports missing NIP-11 information.
 3. Enter an invalid npub and choose Find relays. Confirm the error and no network requests.
 4. With a public test npub, inspect WebSocket traffic. Expect REQ only, with limit zero on individual probes. No outgoing EVENT or AUTH.
+
+5. From this directory run `node regression.mjs` with Node 20 or later. The eight offline cases check that a missing or null limitation reports “not published” while malformed values report “unknown”. Neither means unlimited.

@@ -116,7 +116,7 @@ async function info(url){
    if(body.length>131072){reader.cancel();return null}
   }
   const obj=JSON.parse(body+decoder.decode())
-  if(obj&&typeof obj==='object'&&!Array.isArray(obj)&&(!('limitation' in obj)||(obj.limitation&&typeof obj.limitation==='object'&&!Array.isArray(obj.limitation))))return obj.limitation||{}
+  if(obj&&typeof obj==='object'&&!Array.isArray(obj)&&(!('limitation' in obj)||obj.limitation===null||(obj.limitation&&typeof obj.limitation==='object'&&!Array.isArray(obj.limitation))))return obj.limitation||{}
  }catch{}
  return null
 }
