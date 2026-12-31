@@ -29,7 +29,7 @@ Times below show when each project first reached the main branch, in New York ti
 
 | Plain-language guide | What you can try | Open |
 | --- | --- | --- |
-| [After the peak](https://github.com/genesisnagel/genesisnagel/tree/main/projects/after-the-peak) | What can hormones and brain scans tell us about orgasm pleasure? Vary the assumptions in three studies. | [Try it](https://genesisnagel.github.io/genesisnagel/projects/after-the-peak/) |
+| [After the peak](https://github.com/genesisnagel/genesisnagel/tree/main/projects/after-the-peak)<br>Dec 30, 2026 · 11:53:52 PM EST | What can hormones and brain scans tell us about orgasm pleasure? Vary the assumptions in three studies. | [Try it](https://genesisnagel.github.io/genesisnagel/projects/after-the-peak/) |
 | [How much more desire?](https://github.com/genesisnagel/genesisnagel/tree/main/projects/desire-magnitude)<br>Dec 30, 2026 · 10:57:03 PM EST | How large was the effect on sexual desire? Test when the order reverses. | [Try it](https://genesisnagel.github.io/genesisnagel/projects/desire-magnitude/) |
 | [Desire on the clock](https://github.com/genesisnagel/genesisnagel/tree/main/projects/rapid-desire)<br>Dec 30, 2026 · 10:12:09 PM EST | Can a single dose increase male desire within hours? Change what counts as improvement. | [Try it](https://genesisnagel.github.io/genesisnagel/projects/rapid-desire/) |
 | [A Thousand Copies, One Witness](https://github.com/genesisnagel/genesisnagel/tree/main/projects/one-witness)<br>Dec 30, 2026 · 11:41:58 AM EST | How can two manuscripts outweigh five? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/one-witness/) |
