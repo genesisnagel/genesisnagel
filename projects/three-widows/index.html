@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Three Widows</title>
+<style>
+:root{--ink:#221a14;--paper:#efe6d6;--card:#faf5ea;--water:#2f6f8f;--glass:#8a7a66;--good:#1f6b3a;--bad:#9b2c1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Georgia,"Times New Roman",serif}
+main{max-width:60rem;margin:0 auto;padding:2rem 1rem 3rem}
+h1{font-size:clamp(2rem,7vw,3.3rem);line-height:1.05;margin:0 0 .6rem;font-weight:600}
+h2{font-size:1.25rem;margin:2rem 0 .4rem}
+p{margin:.5rem 0;max-width:42rem}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.6rem;align-items:start;margin-top:1rem}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--ink);padding:.8rem}
+svg{display:block;width:100%;height:auto}
+svg text{font:15px Georgia,serif;text-anchor:middle;fill:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:right;padding:.25rem .5rem .25rem 0;font-weight:400;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{font-size:.92rem;border-bottom:1px solid var(--ink)}
+tr.main td{font-weight:700}
+input,button,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--ink);border-radius:3px;padding:.3rem .45rem;max-width:100%}
+input[type=number]{width:6.5rem}
+input[type=range]{width:100%;padding:0;accent-color:var(--water)}
+button{cursor:pointer;margin:.25rem .4rem .25rem 0}
+.claims label{display:flex;align-items:center;gap:.5rem;margin:.3rem 0}
+.claims span{min-width:5.2rem}
+.yes{color:var(--good)}.no{color:var(--bad)}
+ul{margin:.3rem 0;padding-left:1.2rem}
+li{margin:.25rem 0}
+#bad{color:var(--bad);font-weight:700}
+small{font-size:.9rem}
+:focus-visible{outline:3px solid #b56a00;outline-offset:2px}
+a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<h1>The Three Widows</h1>
+<p>A man dies and leaves three widows. Their marriage contracts promise them 100, 200 and 300. The estate is too small to pay all three. Who gets what?</p>
+<p>The Mishnah, about 1,800 years ago, gave three answers for three sizes of estate. They look as if they follow three different rules. Try them, then change the estate and the claims.</p>
+<div><button type="button" data-e="100">Estate of 100</button><button type="button" data-e="200">Estate of 200</button><button type="button" data-e="300">Estate of 300</button><button type="button" data-e="400">Estate of 400</button></div>
+
+<div class="cols">
+<section>
+<label for="estate"><b>Estate</b></label>
+<div style="display:flex;gap:.6rem;align-items:center;margin:.3rem 0"><input id="estate" type="number" min="0" step="1"><input id="slide" type="range" min="0" step="1" aria-label="Estate"></div>
+<p><b>Claims</b></p>
+<div class="claims" id="claims"></div>
+<div><button type="button" id="more">Add a claim</button><button type="button" id="fewer">Remove the last</button></div>
+<p id="bad" role="alert"></p>
+</section>
+<section class="card">
+<svg id="glass" role="img" aria-label="One vessel for each claim, filled to a common height"></svg>
+<p><small>Each vessel holds half the claim at the bottom and half at the top, joined by a thin pipe. Pour in the estate and it settles at one height. What each vessel holds is what the Mishnah’s rule awards.</small></p>
+</section>
+</div>
+
+<h2>Four ways to divide it</h2>
+<div class="scroll" role="status"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+<p><small>Equal shares gives everyone the same, up to their claim. Equal losses takes the same from everyone, down to nothing.</small></p>
+
+<h2>The test the Mishnah’s rule passes</h2>
+<p>Another passage settles a simpler case. Two people hold one garment. One claims all of it, the other half. The half nobody disputes goes to the first, and the disputed half is split. Take any two widows, put together what they received, and divide it between them in the same way.</p>
+<p><label>Check the division by <select id="which"><option value="talmud">the Mishnah’s rule</option><option value="proportional">proportion</option><option value="equalAwards">equal shares</option><option value="equalLosses">equal losses</option></select></label></p>
+<ul id="pairs"></ul>
+<p id="pairnote"></p>
+
+<h2>Should two widows pool their claims?</h2>
+<p>Suppose two of them present one joint claim and share what it brings. Or suppose one presents her claim as two smaller ones. The page tries every pooling and every split in whole units, under the rule chosen above.</p>
+<ul id="moves" role="status"></ul>
+<p id="flip"></p>
+</main>
+<script src="estate.js"></script>
+<script>
+'use strict';
+const E = Estate, $ = id => document.getElementById(id), T = E.text;
+const LABEL = { talmud: 'The Mishnah’s rule', proportional: 'In proportion', equalAwards: 'Equal shares', equalLosses: 'Equal losses' };
+const letter = i => 'Widow ' + 'ABCDEF'[i];
+let claims = [100, 200, 300];
+const el = (tag, text, cls) => { const x = document.createElement(tag); if (text != null) x.textContent = text; if (cls) x.className = cls; return x; };
+const svg = (tag, attrs) => { const x = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) x.setAttribute(k, attrs[k]); return x; };
+const names = list => list.map(letter).join(list.length > 2 ? ', ' : ' and ').replace(/, ([^,]*)$/, ' and $1');
+
+function rows() {
+  const box = $('claims'); box.textContent = '';
+  claims.forEach((c, i) => {
+    const label = el('label'); label.append(el('span', letter(i)));
+    const input = el('input'); input.type = 'number'; input.min = 1; input.max = 1000000; input.step = 1; input.value = c;
+    input.addEventListener('input', () => { claims[i] = Number(input.value); draw(); });
+    label.append(input); box.append(label);
+  });
+  $('more').disabled = claims.length >= 6; $('fewer').disabled = claims.length <= 2;
+}
+
+function glass(v, awards) {
+  const g = $('glass'), n = claims.length, W = 96, H = 230, top = E.num(v.top), y = h => 20 + H - H * h / top;
+  g.textContent = ''; g.setAttribute('viewBox', `0 0 ${Math.max(3, n) * W} ${H + 78}`);
+  const off = (Math.max(3, n) - n) * W / 2, level = E.num(v.height);
+  claims.forEach((c, i) => {
+    const x = off + i * W + 18, w = W - 36, half = c / 2, mid = x + w / 2;
+    const wet = (lo, hi) => { const to = Math.min(hi, level); if (to > lo) g.append(svg('rect', { x, y: y(to), width: w, height: y(lo) - y(to), fill: 'var(--water)' })); };
+    wet(0, half); wet(top - half, top);
+    if (level > half && top - half > half) g.append(svg('rect', { x: mid - 2, y: y(Math.min(level, top - half)), width: 4, height: y(half) - y(Math.min(level, top - half)), fill: 'var(--water)' }));
+    g.append(svg('rect', { x, y: y(half), width: w, height: y(0) - y(half), fill: 'none', stroke: 'var(--glass)', 'stroke-width': 2 }));
+    g.append(svg('rect', { x, y: y(top), width: w, height: y(top - half) - y(top), fill: 'none', stroke: 'var(--glass)', 'stroke-width': 2 }));
+    if (top - half > half) g.append(svg('rect', { x: mid - 3, y: y(top - half), width: 6, height: y(half) - y(top - half), fill: 'none', stroke: 'var(--glass)', 'stroke-width': 1 }));
+    const a = svg('text', { x: mid, y: H + 42 }); a.textContent = letter(i).slice(6) + ' · ' + c; g.append(a);
+    const b = svg('text', { x: mid, y: H + 64, 'font-weight': 700 }); b.textContent = T(awards[i]); g.append(b);
+  });
+}
+
+function draw() {
+  const estate = Number($('estate').value), bad = $('estate').value === '' || !Number.isInteger(estate) ? 'The estate must be a whole number.' : E.check(claims, estate);
+  $('bad').textContent = bad;
+  if (bad) return;
+  const sum = claims.reduce((a, b) => a + b, 0);
+  $('slide').max = sum; $('slide').value = estate; $('estate').max = sum;
+  const out = {}; for (const r in E.RULES) out[r] = E.RULES[r](claims, estate);
+  glass(E.vessels(claims, estate), out.talmud);
+
+  const head = el('tr'); head.append(el('th', 'Rule')); claims.forEach((c, i) => head.append(el('th', letter(i).slice(6) + ' (' + c + ')')));
+  $('head').replaceChildren(head);
+  $('body').replaceChildren(...Object.keys(E.RULES).map(r => { const tr = el('tr', null, r === 'talmud' ? 'main' : ''); tr.append(el('td', LABEL[r])); out[r].forEach(x => tr.append(el('td', T(x)))); return tr; }));
+
+  const rule = $('which').value, pairs = E.pairs(claims, out[rule]);
+  $('pairs').replaceChildren(...pairs.map(p => {
+    const li = el('li');
+    li.append(`${letter(p.i)} and ${letter(p.j)} hold ${T(p.pot)} together. As a garment it divides ${T(p.fair[0])} and ${T(p.fair[1])}. They received ${T(out[rule][p.i])} and ${T(out[rule][p.j])}. `);
+    li.append(el('b', p.agrees ? 'Agrees.' : 'Differs.', p.agrees ? 'yes' : 'no'));
+    return li;
+  }));
+  const ok = pairs.filter(p => p.agrees).length;
+  $('pairnote').textContent = ok === pairs.length
+    ? (rule === 'talmud' ? 'Every pair agrees. For any estate and any claims, the Mishnah’s rule is the only division of which that is true.' : 'Every pair agrees here, so for this estate this rule gives the Mishnah’s division.')
+    : `${pairs.length - ok} of ${pairs.length} pairs differ, so this is not the Mishnah’s division.`;
+
+  const zero = E.F(0), pool = E.bestPool(rule, claims, estate), split = E.bestSplit(rule, claims, estate), items = [];
+  const poolLine = (r, word) => `${names(r.members)} pool into one claim of ${r.members.reduce((s, i) => s + claims[i], 0)} and ${word} ${T(E.F(Math.abs(r.gain.n), r.gain.d))}.`;
+  if (E.cmp(pool.best.gain, zero) > 0) items.push(['Pooling pays. ' + poolLine(pool.best, 'gain'), 'yes']);
+  else if (E.cmp(pool.worst.gain, zero) < 0) items.push(['Pooling never pays here. At worst, ' + poolLine(pool.worst, 'lose'), 'no']);
+  else items.push(['Pooling changes nothing here.', '']);
+  const splitLine = (r, word) => `${letter(r.i)} presents her ${claims[r.i]} as claims of ${r.part} and ${claims[r.i] - r.part} and ${word} ${T(E.F(Math.abs(r.gain.n), r.gain.d))}.`;
+  if (!split.best) items.push(['No claim is large enough to split.', '']);
+  else if (E.cmp(split.best.gain, zero) > 0) items.push(['Splitting pays. ' + splitLine(split.best, 'gains'), 'yes']);
+  else if (E.cmp(split.worst.gain, zero) < 0) items.push(['Splitting never pays here. At worst, ' + splitLine(split.worst, 'loses'), 'no']);
+  else items.push(['Splitting changes nothing here.', '']);
+  $('moves').replaceChildren(...items.map(([text, cls]) => { const li = el('li'); const i = text.indexOf('. ') + 1 || text.length; li.append(el('b', text.slice(0, i), cls), text.slice(i)); return li; }));
+  const half = E.F(sum, 2), side = E.cmp(E.F(estate), half);
+  $('flip').textContent = rule === 'talmud'
+    ? `Half the debts is ${T(half)}. This estate is ${side < 0 ? 'below' : side > 0 ? 'above' : 'exactly'} that. Below half, pooling can only lose and splitting can only gain. Above half it is the other way round. At exactly half, neither changes anything.`
+    : rule === 'proportional' ? 'Division in proportion is never changed by pooling or splitting. That is its strongest defence.'
+    : rule === 'equalAwards' ? 'Under equal shares, pooling can only lose and splitting can only gain, at every size of estate.'
+    : 'Under equal losses, pooling can only gain and splitting can only lose, at every size of estate.';
+}
+
+$('estate').addEventListener('input', draw);
+$('slide').addEventListener('input', () => { $('estate').value = $('slide').value; draw(); });
+$('which').addEventListener('change', draw);
+$('more').addEventListener('click', () => { claims.push(100 * (claims.length + 1)); rows(); draw(); });
+$('fewer').addEventListener('click', () => { claims.pop(); const sum = claims.reduce((a, b) => a + b, 0); if (Number($('estate').value) > sum) $('estate').value = sum; rows(); draw(); });
+document.querySelectorAll('[data-e]').forEach(b => b.addEventListener('click', () => { claims = [100, 200, 300]; $('estate').value = b.dataset.e; rows(); draw(); }));
+$('estate').value = 200; rows(); draw();
+</script>
+</body>
+</html>
