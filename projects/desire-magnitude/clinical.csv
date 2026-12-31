@@ -1,0 +1,14 @@
+study,intervention,visit,comparison,estimate,active_gain,comparator_gain,contrast,lo,hi,reference
+Mutha,Ashwagandha,8 weeks,Placebo,change,1.81,-0.50,2.31,1.20,3.42,https://pmc.ncbi.nlm.nih.gov/articles/PMC12266485/
+Ganu,Eight-plant combination,30 days,Placebo,change,2.51,0.19,2.32,,,https://pmc.ncbi.nlm.nih.gov/articles/PMC11948292/
+Ganu,Eight-plant combination,60 days,Placebo,change,3.11,0.98,2.13,,,https://pmc.ncbi.nlm.nih.gov/articles/PMC11948292/
+Ganu,Eight-plant combination,90 days,Placebo,change,3.00,1.17,1.83,,,https://pmc.ncbi.nlm.nih.gov/articles/PMC11948292/
+Srivastava,Pomegranate and cacao,84 days,Placebo,change,4.74,2.93,1.81,,,https://pmc.ncbi.nlm.nih.gov/articles/PMC11704686/
+Nickel,Cabergoline,4 months,Placebo,change,3.50,2.00,1.50,,,https://www.nature.com/articles/3901483
+Safarinejad,Cabergoline,6 months,Placebo,reconstructed,2.10,0.10,2.00,,,https://www.nature.com/articles/3901476
+Modabbernia,Saffron,4 weeks,Placebo,change,0.50,0.20,0.30,-0.70,1.40,https://pubmed.ncbi.nlm.nih.gov/22552758/
+Yee,Bupropion,6 weeks,Placebo,adjusted,,,0.70,-0.18,1.59,https://pmc.ncbi.nlm.nih.gov/articles/PMC6142124/
+Metabolic crossover,Clomiphene,12 weeks,Placebo,adjusted,,,0.90,,,https://pubmed.ncbi.nlm.nih.gov/35249510/
+Oral androgen trial,Testosterone undecanoate,16 weeks,Placebo,adjusted,,,-1.00,-2.20,0.30,https://doi.org/10.3109/13685530903294388
+Oral androgen trial,DHEA,16 weeks,Placebo,adjusted,,,-0.50,-1.70,0.60,https://doi.org/10.3109/13685530903294388
+Methadone active comparator,Bupropion,1 month,Amantadine,change,3.50,2.52,0.98,,,https://brieflands.com/journals/ijpbs/articles/145407

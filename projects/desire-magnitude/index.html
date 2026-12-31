@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much more desire? · Three comparisons</title>
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script>
+<script src="reader.js" defer></script>
+</head>
+<body>
+<header><div class="wrap">
+<nav><span>Human evidence &nbsp; / &nbsp; 2026</span><a href="https://github.com/genesisnagel/genesisnagel/tree/main/projects/desire-magnitude">Read the paper ↗</a></nav>
+<h1>How much more desire?</h1>
+<p>Three ways a lead can disappear. Change one assumption and see what the published numbers still support.</p>
+</div></header>
+<main class="wrap">
+<div class="modes" role="group" aria-label="Choose an experiment">
+<button aria-pressed="true" data-mode="peak">01 &nbsp; Peaks</button>
+<button aria-pressed="false" data-mode="course">02 &nbsp; Placebo</button>
+<button aria-pressed="false" data-mode="scale">03 &nbsp; Scoring</button>
+</div>
+<noscript>Enable JavaScript for the experiments or read the linked paper for tables and worked examples.</noscript>
+<section class="panel" aria-label="Comparison">
+<div class="controls">
+<div id="peak">
+<h2>How much could the men differ?</h2>
+<p>Two small studies reported peak ratings for everyone together. Let the male and female contrasts differ by up to the amount below, in opposite directions that narrow the observed gap most.</p>
+<label for="cap">Maximum difference by sex <output id="capval" for="cap">0</output></label>
+<input type="range" id="cap" min="0" max="48" value="0" step="0.1">
+<div class="ends"><span>0 points</span><span>48 points</span></div>
+<button id="tie" class="outline">Find the tie</button>
+</div>
+<div id="course" hidden>
+<h2>How much did placebo gain?</h2>
+<p>Three trials asked men about desire on the same 2–10 scale. Compare each active group's improvement at its last visit, then subtract what happened on placebo.</p>
+<label class="switch"><input type="checkbox" id="adjust"> Subtract placebo change</label>
+</div>
+<div id="scale" hidden>
+<h2>What is a high rating worth?</h2>
+<p>Map the lowest category to 0 and the highest to 100. Raise each fractional position to a power. Larger powers give more weight to the highest responses.</p>
+<label for="power">Exponent <output id="pval" for="power">1.0</output></label>
+<input type="range" id="power" min=".5" max="4" step=".1" value="1">
+<div class="ends"><span>Early gains</span><span>Top ratings</span></div>
+<label class="switch"><input type="checkbox" id="net"> Subtract the baseline gap</label>
+</div>
+</div>
+<div class="readout" aria-live="polite" aria-atomic="true">
+<div class="small" id="metric"></div>
+<div id="bars"></div>
+<div id="verdict"></div>
+<p id="caption"></p>
+</div>
+</section>
+<p class="foot">Each comparison uses different studies. The samples, observation periods and questions vary. These estimates do not establish the best treatment or a universal ranking.</p>
+<section id="map">
+<div class="small">Evidence index</div>
+<h2>What did researchers measure?</h2>
+<p>Find a substance, filter by type of evidence and open the sources. A row may represent a class, a formulation or a pair of agents. A missing estimate leaves the effect unknown.</p>
+<div class="filters"><label>Search<input type="search" id="query" placeholder="e.g. Melanotan, placebo, infusion"></label>
+<label>Evidence<select id="kind"><option value="">All evidence</option></select></label></div>
+<div id="count" aria-live="polite" class="small"></div>
+<div id="entries"></div>
+<button id="more" class="outline">Show more</button>
+</section>
+<footer><span>Nova Nagel</span><a href="https://github.com/genesisnagel/genesisnagel/blob/main/projects/desire-magnitude/AUDIT.md">Methods &amp; data ↗</a></footer>
+</main></body></html>

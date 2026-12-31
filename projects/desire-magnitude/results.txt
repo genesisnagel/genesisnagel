@@ -1,0 +1,33 @@
+Khanna
+post histograms, ascending desire (counts of possibilities then first vector)
+active 1 (0, 2, 22, 14)
+placebo 3 (3, 33, 0, 2)
+cuts [7.895, 13.158] [78.947, 89.474] [31.579, 36.842]
+change [2.632, 13.158] [73.684, 94.737] [28.947, 39.474]
+power 0.5 post [31.750, 33.237], net [29.487, 32.462]
+power 1 post [42.982, 42.982], net [42.105, 42.105]
+power 2 post [48.246, 48.246], net [47.953, 47.953]
+power 4 post [42.008, 44.347], net [40.806, 45.484]
+same bounds at .01 tolerance: True
+Ebrahimpour
+post histograms, ascending desire (counts of possibilities then first vector)
+active 1 (0, 0, 0, 2, 22, 22)
+placebo 38 (0, 11, 4, 16, 9, 3)
+cuts [0.000, 9.302] [11.628, 27.907] [27.907, 39.535] [58.443, 72.396] [40.849, 47.826]
+change [-4.954, 15.672] [-5.713, 35.238] [5.005, 54.651] [39.788, 87.260] [32.154, 59.454]
+power 0.5 post [22.128, 24.365], net [19.495, 24.842]
+power 1 post [33.812, 33.812], net [32.336, 32.336]
+power 2 post [43.721, 43.721], net [42.770, 42.770]
+power 4 post [47.328, 49.471], net [44.957, 52.644]
+same bounds at .01 tolerance: True
+Peak, mixed mean difference and outer male limits
+Johnson A 38.340 [11.243, 70.020] unsigned assumption [11.243, 70.020]
+Johnson B 51.340 [26.995, 83.772] unsigned assumption [26.995, 83.772]
+Berry A 11.730 [-14.227, 37.687] unsigned assumption [-6.672, 29.077]
+Berry B 20.420 [-10.464, 51.304] unsigned assumption [-2.908, 41.778]
+Mutha required excluded sum / maximum
+[30] 9
+[13] 12
+EDRS conditional vs overall, percentages (approximate)
+Mephedrone 67 19 12.73
+2C-B 41 46 18.86

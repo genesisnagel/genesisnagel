@@ -1,0 +1,5 @@
+study,substance,condition,n,men,mean,sd,control,control_sd,source
+Johnson,Cocaine,A,12,8,50.42,31.08,12.08,15.69,PMC5343757 Table 3
+Johnson,Cocaine,B,12,8,63.42,32.19,12.08,15.69,PMC5343757 Table 3
+Berry,Methamphetamine,A,19,13,19.89,22.11,8.16,17.12,PMC8862632 Table 3
+Berry,Methamphetamine,B,19,13,28.58,29.56,8.16,17.12,PMC8862632 Table 3

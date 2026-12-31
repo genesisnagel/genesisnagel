@@ -29,6 +29,7 @@ Times below show when each project first reached the main branch, in New York ti
 
 | Plain-language guide | What you can try | Open |
 | --- | --- | --- |
+| [How much more desire?](https://github.com/genesisnagel/genesisnagel/tree/main/projects/desire-magnitude) | How large was the effect on sexual desire? Test when the order reverses. | [Try it](https://genesisnagel.github.io/genesisnagel/projects/desire-magnitude/) |
 | [Desire on the clock](https://github.com/genesisnagel/genesisnagel/tree/main/projects/rapid-desire)<br>Dec 30, 2026 · 10:12:09 PM EST | Can a single dose increase male desire within hours? Change what counts as improvement. | [Try it](https://genesisnagel.github.io/genesisnagel/projects/rapid-desire/) |
 | [A Thousand Copies, One Witness](https://github.com/genesisnagel/genesisnagel/tree/main/projects/one-witness)<br>Dec 30, 2026 · 11:41:58 AM EST | How can two manuscripts outweigh five? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/one-witness/) |
 | [Last Ferry](https://github.com/genesisnagel/genesisnagel/tree/main/projects/last-ferry)<br>Dec 30, 2026 · 10:03:00 AM EST | Can waiting for a signal help you catch the boat? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/last-ferry/) |
