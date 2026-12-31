@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><title>Eleven Tickets</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:5vh auto;padding:0 5%;max-width:680px;background:#faf6eb;color:#192e35;font:18px/1.5 system-ui}
+h1,h2{font: bold 2.3em/1 Georgia;color:#144f51}h2{font-size:1.5em}
+small{letter-spacing:.13em;font-weight:bold;color:#973e22}
+section{background:white;border:1px solid #ccc5b4;padding:1em;border-radius:14px;margin:1em 0}
+button,select{font:inherit;background:#144f51;color:white;padding:.4em;margin:4px;border:0;border-radius:6px}
+input{accent-color:#ab4926;width:100%}table{width:100%;text-align:center;font-variant-numeric:tabular-nums}
+td,th{padding:4px;border-bottom:1px solid #ddd}strong,mark{color:#92341a}mark{background:#ffe6c3}
+</style>
+<small>01 / THE CHALLENGE</small><h1>Eleven Tickets</h1>
+Each die beats another. Can you hide your choice well enough to break even?
+You fill a bag with tickets marked A, B or C. Your rival sees the counts and picks a die before you draw a random ticket for yours. Roll independently. Higher wins one point, lower loses one, ties score zero.
+<section id="faces"></section>
+<small>02 / DESIGN YOUR BAG</small>
+<section>
+<label>Tickets · <b id="size"></b><input id="count" type="range" min="1" max="33" value="11"></label>
+<label>A <input id="a" type="range" min="0" max="11" value="4"></label>
+<label>B <input id="b" type="range" min="0" max="7" value="4"></label>
+C gets the rest. Increasing A can displace B.
+<div aria-live="polite" id="out"></div>
+<button id="pick">Use a best bag</button></section>
+<small>03 / THE COST OF ONE MORE TICKET</small>
+<p>Best guaranteed average in points per 100 rounds, rounded. Try 10, 11 and 12. Each bar extends left from zero by the expected loss.</p>
+<div id="chart"></div>
+<details><summary>Why multiples of eleven?</summary>
+The three scores against A, B and C always sum to zero when weighted by 6, 2 and 3. To avoid any negative score all three must vanish. That forces exactly those proportions in your bag.</details>
+<script src="game.js"></script><script>
+const el=id=>document.getElementById(id), [n,a,b]=['count','a','b'].map(el)
+el('faces').innerHTML=dice.map((d,i)=>'<b>'+'ABC'[i]+'</b>　'+d.join(' · ')).join('<br>')+
+'<p>In 36 equally likely face pairs, A has 3 more wins than losses against B, B has 6 against C and C has 2 against A.</p>'
+function draw(){
+  const k=+n.value
+  a.max=k; b.max=k-a.value
+  const bag=[+a.value,+b.value,k-a.value-b.value], s=scores(bag), f=Math.min(...s)
+  el('size').textContent=k
+  el('out').innerHTML='<h2>A / B / C　'+bag.join(' · ')+'</h2>Expected points per '+36*k+' rounds against each rival die<table><tr>'+
+    s.map((x,i)=>'<th>'+'ABC'[i]+'</th>').join('')+'</tr><tr>'+s.map(x=>'<td>'+(x===f?'<mark>'+x+'</mark>':x)+'</td>').join('')+'</tr></table><p>Worst case <strong>'+f+'</strong> · Best possible '+best(k).floor+'</p>'
+  el('chart').innerHTML=Array.from({length:11},(_,i)=>{
+    const t=Math.min(23,Math.max(1,k-5))+i, loss=-100*best(t).floor/(36*t)
+    return '<div style="text-align:right;'+(t===k?'background:#ffe6c3':'')+'">'+t+' tickets　'+(-loss).toFixed(2)+' <span style="display:inline-block;width:40%"><span style="display:block;margin-left:auto;background:#a43d23;height:10px;width:'+loss*10+'%"></span></span></div>'
+  }).join('')
+}
+el('pick').onclick=()=>{const [x,y]=best(+n.value).bags[0];a.value=x;b.max=n.value-x;b.value=y;draw()}
+document.oninput=draw;draw()
+</script></html>

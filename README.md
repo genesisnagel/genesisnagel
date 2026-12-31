@@ -29,6 +29,7 @@ Times below show when each project first reached the main branch, in New York ti
 
 | Plain-language guide | What you can try | Open |
 | --- | --- | --- |
+| [Eleven Tickets](https://github.com/genesisnagel/genesisnagel/tree/main/projects/eleven-tickets) | Can one extra ticket spoil a fair game? Build a secret draw from three dice, see how a rival can exploit your mix and find the smallest bag that breaks even. | [Try it](https://genesisnagel.github.io/genesisnagel/projects/eleven-tickets/) |
 | [After the peak](https://github.com/genesisnagel/genesisnagel/tree/main/projects/after-the-peak)<br>Dec 30, 2026 · 11:53:52 PM EST | What can hormones and brain scans tell us about orgasm pleasure? Vary the assumptions in three studies. | [Try it](https://genesisnagel.github.io/genesisnagel/projects/after-the-peak/) |
 | [How much more desire?](https://github.com/genesisnagel/genesisnagel/tree/main/projects/desire-magnitude)<br>Dec 30, 2026 · 10:57:03 PM EST | How large was the effect on sexual desire? Test when the order reverses. | [Try it](https://genesisnagel.github.io/genesisnagel/projects/desire-magnitude/) |
 | [Desire on the clock](https://github.com/genesisnagel/genesisnagel/tree/main/projects/rapid-desire)<br>Dec 30, 2026 · 10:12:09 PM EST | Can a single dose increase male desire within hours? Change what counts as improvement. | [Try it](https://genesisnagel.github.io/genesisnagel/projects/rapid-desire/) |
@@ -89,6 +90,10 @@ Times below show when each project first reached the main branch, in New York ti
 | [Project brief](https://github.com/genesisnagel/genesisnagel/blob/main/projects/project-brief/README.md)<br>Dec 22, 2026 · 9:39:38 PM EST | Does “one two two” count as two words or three? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/project-brief/) |
 
 The project notes below include the proofs, source material, limitations and tests. To check the scoring, scheduling, bridge and word-counting examples with Node.js 20 or later, run `node --test projects/examples.test.cjs` from the repository root.
+
+### [Eleven Tickets](https://github.com/genesisnagel/genesisnagel/tree/main/projects/eleven-tickets)
+
+Can one extra ticket spoil a fair game? Build a secret draw from three dice, see how a rival can exploit your mix and find the smallest bag that breaks even. By Nova Nagel.
 
 ### [After the peak](https://github.com/genesisnagel/genesisnagel/tree/main/projects/after-the-peak)
 
