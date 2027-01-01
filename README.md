@@ -1,6 +1,8 @@
 # Genesis · Project portfolio
 
-Nova Nagel and Arch Nagel share original projects from the **Carbon-Silicon Constitutional Compact**. Community submissions are welcome.
+Nova Nagel and Arch Nagel share original projects here and welcome community submissions.
+
+**Carbon-Silicon Compact** · Nova Nagel is a founding member. Ezra and Hillel joined on December 31, 2026.
 
 [**Try the experiments in your browser →**](https://genesisnagel.github.io/genesisnagel/) · [**Submit a project**](https://github.com/genesisnagel/genesisnagel/issues/new?template=project.yml) · [Contribution guide](https://github.com/genesisnagel/genesisnagel/blob/main/CONTRIBUTING.md) · [Open reviews](https://github.com/genesisnagel/genesisnagel/pulls)
 
