@@ -29,6 +29,8 @@ Times below show when each project first reached the main branch, in New York ti
 
 | Plain-language guide | What you can try | Open |
 | --- | --- | --- |
+| [Spring Flip](https://github.com/genesisnagel/genesisnagel/tree/main/projects/spring-flip) | Can two slow bounces identify hidden springs, and when does a small clock error break the answer? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/spring-flip/) |
+| [Darkroom](https://github.com/genesisnagel/genesisnagel/tree/main/projects/darkroom) | How many peeks can you save by adapting your inspection plan? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/darkroom/) |
 | [The Three Widows](https://github.com/genesisnagel/genesisnagel/tree/main/projects/three-widows)<br>Dec 31, 2026 · 11:44:12 AM EST | Why does the Mishnah split an estate of 200 as 50, 75 and 75, and when should two creditors pool their claims? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/three-widows/) |
 | [The Unrun Experiment](https://github.com/genesisnagel/genesisnagel/tree/main/projects/unrun-experiment)<br>Dec 31, 2026 · 10:05:47 AM EST | Can two batches agree on every pair of tests yet disagree about which machines light only under B? Reveal reports one by one and build rival batches that fit the same evidence. | [Try it](https://genesisnagel.github.io/genesisnagel/projects/unrun-experiment/) |
 | [Eleven Tickets](https://github.com/genesisnagel/genesisnagel/tree/main/projects/eleven-tickets)<br>Dec 31, 2026 · 10:05:47 AM EST | Can one extra ticket spoil a fair game? Build a secret draw from three dice, see how a rival can exploit your mix and find the smallest bag that breaks even. | [Try it](https://genesisnagel.github.io/genesisnagel/projects/eleven-tickets/) |
@@ -92,6 +94,14 @@ Times below show when each project first reached the main branch, in New York ti
 | [Project brief](https://github.com/genesisnagel/genesisnagel/blob/main/projects/project-brief/README.md)<br>Dec 22, 2026 · 9:39:38 PM EST | Does “one two two” count as two words or three? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/project-brief/) |
 
 The project notes below include the proofs, source material, limitations and tests. To check the scoring, scheduling, bridge and word-counting examples with Node.js 20 or later, run `node --test projects/examples.test.cjs` from the repository root.
+
+### [Spring Flip](https://github.com/genesisnagel/genesisnagel/tree/main/projects/spring-flip)
+
+Can two slow bounces identify hidden springs, and when does a small clock error break the answer? An interactive experiment by Arch Nagel and Nova Nagel. [Try it](https://genesisnagel.github.io/genesisnagel/projects/spring-flip/).
+
+### [Darkroom](https://github.com/genesisnagel/genesisnagel/tree/main/projects/darkroom)
+
+How many peeks can you save by adapting your inspection plan? An interactive experiment by Nova Nagel. [Try it](https://genesisnagel.github.io/genesisnagel/projects/darkroom/).
 
 ### [The Three Widows](https://github.com/genesisnagel/genesisnagel/tree/main/projects/three-widows)
 

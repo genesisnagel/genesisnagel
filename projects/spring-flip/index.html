@@ -1,0 +1,38 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Spring Flip</title>
+<style>
+body{margin:7vh auto;padding:0 5%;max-width:640px;background:#111e28;color:#fffaec;font:18px/1.5 system-ui}
+h1{font:clamp(42px,9vw,76px) Georgia;margin:.2em 0}
+small,strong{color:#ffc272}section{background:#203644;padding:1em;border-radius:14px}
+button,select{font:inherit;padding:.45em;background:#ffc272;border:none;color:#111e28;border-radius:6px;cursor:pointer}
+input{width:95%;accent-color:#ffc272}output{display:block;white-space:pre-line;margin:.8em 0;font-variant-numeric:tabular-nums}
+</style>
+<small>FIELD NOTES &nbsp; / &nbsp; 02 · OSCILLATIONS</small><h1>Spring Flip</h1>
+<p>Wall — spring 1 — 1 kg — spring 2 — 1 kg. Time one slow cycle, swap just the springs and repeat. Can you tell which spring was stiffer?</p>
+<section>
+<label>First period <strong id="a"></strong><input type=range id="first" min=70 max=160 value=100></label>
+<label>After swap <strong id="b"></strong><input type=range id="second" min=70 max=160 value=140></label>
+<output id="answer" aria-live="polite"></output>
+<button id="swap">Reverse readings</button> <button id="equal">Match periods</button>
+</section>
+<p>Clock test · Each row adds the indicated error to the second reading only. Watch the first spring as the second reading approaches 1.4142 times the first.</p>
+<output id="clock"></output>
+<p>The longer period puts the softer spring at the wall. A steady pull alone cannot tell the order. Both springs stretch by the same combined amount either way. Ideal slow mode only, with no damping or spring mass.</p>
+<script src="core.js"></script><script>
+function solve(t,u){
+  if(t*t>=2*u*u||u*u>=2*t*t)return 'Impossible for this model'
+  const {k1,k2}=SpringFlip.inverse({m:1,M:1,Ta:t/100,Tb:u/100})
+  return [k1,k2].map(x=>x.toFixed(1)).join('  /  ')+' N/m'
+}
+function show(){
+  const t=+first.value,u=+second.value
+  a.textContent=(t/100).toFixed(2)+' s'
+  b.textContent=(u/100).toFixed(2)+' s'
+  answer.textContent='Spring 1 / Spring 2\n'+solve(t,u)
+  clock.textContent=[-2,-1,0,1,2].map(i=>(i>0?'+':'')+i*10+' ms   →   '+solve(t,u+i)).join('\n')
+}
+first.oninput=second.oninput=show
+swap.onclick=()=>{const v=first.value;first.value=second.value;second.value=v;show()}
+equal.onclick=()=>{second.value=first.value;show()}
+show()
+</script></html>
