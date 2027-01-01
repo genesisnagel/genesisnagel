@@ -33,6 +33,13 @@ def compare():
     # Compare only Y H W. An unspecified last H does not settle its realization.
     first = [x[:3] for x in by_id['bahya']['forms']]
     assert first == [x[:3] for x in by_id['ibn_gaon']['forms']]
+    # The JTS Bahir differs from the decoded whisper only at the start of form 2.
+    jts = [x[:3] for x in by_id['bahir_jts']['forms']]
+    assert jts[0] == ['q', 'q', 'q']
+    assert jts[1:] == [x[:3] for x in by_id['bahir_treves']['forms'][1:]]
+    differences = [(i, j, a, b) for i, (x, y) in enumerate(zip(first, jts), 1)
+                   for j, (a, b) in enumerate(zip(x, y), 1) if a != b]
+    assert differences == [(2, 1, 'q', 'a')]
     assert first[:2] == [x[:3] for x in by_id['milan']['forms']][:2]
     assert first[2] != by_id['milan']['forms'][2][:3]
     assert by_id['elhanan']['forms'][2][:3] == ['a', ':', 's']

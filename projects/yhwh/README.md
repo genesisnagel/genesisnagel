@@ -285,7 +285,7 @@ The last column is a teaching aid using *w* for waw and *a* for qamats. Actual r
 
 In a [1641 manuscript copy of Naftali Hertz Treves, *Naftulei Elohim Niftalti*, Columbia University, PDF p. 84, glosses 9 and 11](https://archive.org/details/ldpd_15304515_000/page/n83/mode/1up), the gloss on the whisper connects מן הניקוד, “from the vocalization,” with שלשה שמות, “three Names,” followed by the three words. We read the cursive hand from the image. A preceding gloss points the patterns attributed to the *Bahir*. Compare the digital Hebrew of [Recanati on the Torah, Nasso 20–22](https://www.sefaria.org/Recanati_on_the_Torah%2C_Nasso.20-22), which prints יַפַעַל יַפוֹעֵל יִפְעוֹל. Recanati's quotation treats the three occurrences of four letters as a twelve-letter name. This explains how one medieval reader could connect two traditions which the Talmud distinguishes.
 
-The first two templates use *pataḥ* where the whisper gives *qamats*. Both can be represented by *a* in a simplified guide. They are different signs. Bahya's “but” suggests a contrast, and we cannot assume his own copy of the *Bahir* had precisely these points. In Naples the examples preceding the whisper are themselves unpointed.
+Treves and Recanati give *pataḥ* where the whisper gives *qamats* in the first two templates. A simple guide can render either sign as *a*. How far does the difference extend? In the *Bahir* copy on JTS MS 8118, f. 99r (§11), the **first** template has three *qamats* signs, just like הָהָרָה. In the **second**, the initial *pataḥ* still differs from the whisper’s *qamats*. The third agrees throughout. Bahya’s “but” may distinguish the traditions he is reporting. It cannot tell us which points stood in his copy of the *Bahir*. The Naples edition leaves the examples before the whisper unpointed.
 
 ### The parallel that makes the case
 
@@ -305,6 +305,7 @@ Moses Cordovero writes רבו בו הפרושים, “interpretations of it mult
 |---|---|---|---|
 | Bahya as decoded and Ibn Gaon as edited | qamats ×3 | qamats, ḥolam, tsere | ḥiriq, sheva, ḥolam |
 | *Bahir* patterns in Treves and Recanati, also Cordovero's first opinion | pataḥ ×3 | pataḥ, ḥolam, tsere | ḥiriq, sheva, ḥolam |
+| *Bahir*, JTS MS 8118, f. 99r, on model words | qamats ×3 | pataḥ, ḥolam, tsere | ḥiriq, sheva, ḥolam |
 | Cordovero's second opinion | qamats ×3 | segol ×3 | ḥiriq, sheva, ḥolam |
 | *Tiqqunim* as reported in Cordovero's third opinion | all segol | qamats, pataḥ | ḥiriq, sheva, ḥolam |
 | [Ḥayyim Vital, *Shaʿar ha-Kavvanot*, Morning Prayers 7](https://www.sefaria.org/Sha'ar_HaKavanot%2C_Morning_Prayers.7), contemplative intention | segol on Y and W | pataḥ on Y and W | ḥiriq, sheva, ḥolam |
@@ -327,11 +328,21 @@ A grammatical explanation is close at hand. The three invocations can be associa
 | Start of third line from bottom | יַהֹוֶה | The first sign is faint. We read pataḥ, ḥolam, segol. |
 | Next word | **יַהְוֶה** | **Pataḥ beneath yod, the vertical pair of sheva beneath he, and the three dots of segol beneath waw.** |
 
-This last word is clear evidence of a **pointed written form in this copy** conventionally rendered *Yahweh*. In the middle word, Scholem’s Roman *e* represents what we read as segol. The *e* in the guide to Ibn Gaon in §10 represents tsere. The Roman spellings can conceal a difference of signs. It does not settle whether the reader used *w* or *v*. It also tells us why a striking agreement in sound need not establish a chain of transmission. Immediately afterward we read וכתבו מגיד שלש הויות, approximately “and its written form indicates three modes of being.” Forms of the verb of being follow. The passage offers a reason someone could arrive at a form like *Yahweh* through reflection on time and language. It does not label the third form the only true one or direct a teacher to pronounce it over water.
+The third word has the points conventionally rendered *Yahweh*. The signs alone cannot tell us whether the reader used *w* or *v*. In the middle word, Scholem’s Roman *e* represents what we read as segol. The *e* in the guide to Ibn Gaon in §10 represents tsere. The Roman spellings can conceal a difference of signs.
+
+Immediately after the three readings we read ובכתבו מגיד שלש הויות, approximately “and in its spelling it indicates three modes of being.” Forms of the verb of being follow. **The last line of the leaf explains why the same four letters appear three times.**
+
+> כי שלש קריאות אלה נכתבות בכתב אחד ולא ישתנה הכתב
+>
+> “For these three readings are written with a single spelling, and the spelling does not change.”
+
+Even if a later hand supplied the points, the prose itself would still attest three readings of one spelling. The particular vowels depend on the marks. The discussion of being gives us a reason a reader could arrive at a form like *Yahweh* by reflecting on time and language. The writer neither singles it out as the only true reading nor directs a teacher to say it over water.
 
 [Elhanan was active in the thirteenth century](https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/elhanan-ben-yakar). The [JTS record](https://makor.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma990000767950107706&vid=01JTS_INST:01JTS) gives the broad range 1200–1399 for the collection. The National Library of Israel entry for this particular text assigns the copy to the fifteenth century. We cannot identify the hand or date of the points on MS 8118, f. 49v. Attribution of the text to Elhanan does not establish that he supplied these marks.
 
-**Turn fifty leaves further.** On [f. 99r of the very same volume](https://makor.primo.exlibrisgroup.com/discovery/delivery/01JTS_INST:01JTS/1260160360007706#1360158730007706), image 203, the *Bahir* describes the twelve letters of the priestly blessing. After ונקודו כן, “and its pointing is as follows,” look across the line break at the three examples on יפעל. The last has the ḥiriq, sheva and ḥolam pattern. We thus have a control inside a single binding. Folio 49v offers a third reading ending in *e* directly on YHWH. Folio 99r offers a third template ending in *o* for the blessing. A shared binding does not imply a shared author, copyist or purpose. It does let us see why even an exact match on the four letters cannot simply be moved from one passage to another.
+**Turn fifty leaves further.** On [f. 99r of the very same volume](https://makor.primo.exlibrisgroup.com/discovery/delivery/01JTS_INST:01JTS/1260160360007706#1360158730007706), image 203, the *Bahir* describes the twelve letters of the priestly blessing. After ונקודו כן, “and its pointing is as follows,” look across the line break at the three examples on יפעל. The first two stand at the left end of the line. Under the first, יָפָעָל, look for the three faint downward strokes of *qamats*. The next example begins with the horizontal stroke of *pataḥ*. The third, at the right of the following line, has ḥiriq, sheva and ḥolam. Comparing the first three positions of each model with the decoded whisper in §10, we find just one difference in nine signs, at the start of the middle word. The *Bahir* witnesses differ among themselves.
+
+There is a second comparison to make within the same volume. Folio 49v offers a third reading ending in *e* directly on YHWH. Folio 99r offers a third template ending in *o* for the blessing. A shared binding does not imply a shared author, copyist or purpose. A point on one leaf cannot decide what the teacher on another occasion said aloud.
 
 ## 12 · A method and a letter
 

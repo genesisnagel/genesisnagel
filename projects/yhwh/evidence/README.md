@@ -46,6 +46,8 @@ Run `python3 -B witnesses.py /path/to/morphhb/wlc rebuilt` and compare `diff -u 
 
 The same script compares [selected readings](vocalizations.json) in §§10–11. Its assertions test our transcription of the comparison, not the authority of the sources. In particular, two early series agree on the first three signs in each Name under Idel's reconstruction. In the Milan report the third differs. The data also record a variant which specifies only two signs in the middle reading. We do not infer the missing one. A sheva is a written sign, not necessarily a spoken vowel.
 
+For JTS MS 8118, compare the readings on the four letters at f. 49v (`elhanan`) with the templates on יפעל at f. 99r (`bahir_jts`). To compare the latter with Bahya’s decoded whisper (`bahya`), pair the three forms in order and compare the first three vowel signs of each. The only mismatch in these nine positions is form 2, position 1. The whisper gives qamats and the JTS *Bahir* gives pataḥ. The script also checks that the first template in this copy has three qamats signs and that its last two templates match the Treves row. These comparisons concern written signs. They do not establish a transmission route.
+
 ### The interactive edition
 
 Open the parent folder's index.html locally. The paper and all three biblical comparisons work without a connection. External references and the data files linked to GitHub require a connection. To rebuild the edition from the paper and the three main tables, run `python3 -B reader.py` in this directory with Pandoc installed. It uses the included HTML template. There are no external scripts, fonts or analytics.

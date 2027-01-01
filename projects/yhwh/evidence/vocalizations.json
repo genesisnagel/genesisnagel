@@ -83,6 +83,33 @@
       "seen": "manuscript image read"
     },
     {
+      "id": "bahir_jts",
+      "source": "Bahir, Jewish Theological Seminary MS 8118, f. 99r, image 203",
+      "date": "Date of pointing unknown",
+      "claim": "Priestly blessing. Vowel templates on יפעל.",
+      "seen": "Direct image. First three signs faint. Compare the beginning of the second template. Marks on model letters, mapped by position.",
+      "forms": [
+        [
+          "q",
+          "q",
+          "q",
+          "-"
+        ],
+        [
+          "a",
+          "o",
+          "e",
+          "-"
+        ],
+        [
+          "i",
+          ":",
+          "o",
+          "-"
+        ]
+      ]
+    },
+    {
       "id": "cordovero_1",
       "source": "Cordovero, Pardes Rimmonim 21:9, opinion 1",
       "date": "1548",
