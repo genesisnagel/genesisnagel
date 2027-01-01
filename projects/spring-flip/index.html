@@ -18,6 +18,10 @@ input{width:95%;accent-color:#ffc272}output{display:block;white-space:pre-line;m
 <p>Clock test · Each row adds the indicated error to the second reading only. Watch the first spring as the second reading approaches 1.4142 times the first.</p>
 <output id="clock"></output>
 <p>The longer period puts the softer spring at the wall. A steady pull alone cannot tell the order. Both springs stretch by the same combined amount either way. Ideal slow mode only, with no damping or spring mass.</p>
+<h2>Real-world applications</h2>
+<p>In a physics class, set the first period to 1.00 s and the second to 1.40 s. Ask students whether a clock accurate to within 0.02 s on the second reading can settle how stiff the first spring is. Compare the rows in the clock test. At 1.42 s the model has no solution. That is a reason to check the timing and the assumptions before blaming a spring.</p>
+<p>On a test bench, a technician could try identifying two unmarked springs when only the slow motion is easy to track. With the two 1 kg masses shown here, film several slow cycles, divide the elapsed time by the cycle count, swap only the springs and repeat. The shorter period puts the stiffer spring next to the wall.</p>
+<p>This bench method is a proposal. We have tested the mathematics in software. To check it on hardware, compare the estimates with the force needed per unit of stretch for each spring separately. Repeat the test to see how much the estimates vary. Spring mass, damping and a mixture of slow and fast motion can shift the readings.</p>
 <script src="core.js"></script><script>
 function solve(t,u){
   if(t*t>=2*u*u||u*u>=2*t*t)return 'Impossible for this model'
