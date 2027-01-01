@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>How was YHWH pronounced? · Paper and evidence</title>
+<style>
+*{box-sizing:border-box}body{--ink:#142e32;--red:#983e22;--line:#c9c6b8;background:#faf8f1;color:var(--ink);margin:0;font:16px/1.53 system-ui,sans-serif}
+main{max-width:990px;margin:auto;padding:26px clamp(14px,4vw,42px) 57px}
+h1,h2,p{margin:0 0 .6rem}h1,h2{font-family:Georgia,serif;line-height:1.12;font-weight:500;text-wrap:balance}
+h1{font-size:clamp(2.4rem,7vw,4.4rem);letter-spacing:-.045em}h2{font-size:clamp(1.6rem,4vw,2.3rem)}
+header{border-top:4px solid var(--ink);padding:1.15rem 0}header p,section p{max-width:74ch}
+small,.note,footer{font-size:.88rem;color:#465d5e}a{color:#175965;text-underline-offset:3px}
+.eyebrow{font-size:.78rem;font-weight:bold;letter-spacing:.13em;text-transform:uppercase;color:var(--red)}
+nav, .controls, .pager{display:flex;flex-wrap:wrap;gap:9px;align-items:end}
+button,input,select{font:inherit;color:inherit;padding:9px 12px;border:1px solid #789091;border-radius:5px;background:#fffefa;max-width:100%;min-height:44px}
+label{font-size:.84rem;font-weight:600;flex:1 1 220px;min-width:0}
+input,select{display:block;font-size:1rem;font-weight:400;margin-top:4px;width:100%}
+button{font-weight:600;cursor:pointer}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:disabled{opacity:.4;cursor:default}button:enabled:hover{box-shadow:inset 0 -3px #ba5c36} :focus-visible{outline:3px solid #cc5a28;outline-offset:2px}
+section{padding:22px 0 10px}nav{border-bottom:1px solid var(--line);padding-bottom:15px}
+.pager{align-items:center;padding:18px 0 10px}.pager strong{flex:1 1 190px}
+article{display:grid;align-items:center;grid-template-columns:150px 1fr minmax(180px,auto);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+article small{display:block;font-size:.78rem}article b{font-size:.93rem}
+.he{font:1.92rem/1.7 'SBL Hebrew','Ezra SIL','Times New Roman',serif;direction:rtl;text-align:center;unicode-bidi:isolate}
+mark{color:#842c16;background:#fae6c9;border-bottom:2px solid #cc7b57}article .note{text-align:right}
+footer{overflow-wrap:anywhere;padding-top:15px;margin-top:20px;border-top:2px solid var(--ink)}
+summary{cursor:pointer;color:var(--red);padding:.5rem 0;font-weight:650}
+@media(max-width:700px){article{grid-template-columns:1fr 1fr;gap:0}article .he{grid-row:2;grid-column:1/-1;font-size:1.66rem}nav button{font-size:.875rem;flex:auto;padding:.5rem} .pager strong{flex-basis:100%}article .note{font-size:.78rem}}
+
+.mode{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:.92rem;font-weight:650}
+.mode a:first-child{margin-right:auto;color:var(--red)}
+#paper{max-width:920px;padding:24px clamp(16px,4vw,45px) 90px;margin:auto}
+#study{font:1.2rem/1.7 Georgia,serif;overflow-wrap:anywhere}
+#study h1{margin:2.2rem 0 1.7rem}#study h2{padding-top:1.2rem;border-top:2px solid var(--ink);margin:3rem 0 1.4rem;letter-spacing:-.02em}
+#study h3{font-size:1.42rem;line-height:1.26;margin:2.2rem 0 1rem}
+#study p{margin:1.1em 0}#study p:first-of-type{font-size:1.3rem}
+#study>p:nth-of-type(2),#study>p:nth-of-type(3),#contents{font:600 .94rem/1.6 system-ui,sans-serif}
+#contents{padding:1rem 0 1.6rem}#contents a{display:block;padding:.28rem 0;border-bottom:1px solid var(--line);text-decoration:none}#contents a:hover{text-decoration:underline}
+#study .wrap{overflow-x:auto;margin:1.65rem 0}table{font:1rem/1.55 system-ui,sans-serif;border-collapse:collapse;min-width:100%;overflow-wrap:normal}
+th,td{vertical-align:top;padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--ink);color:#fff;font-weight:600}tr:nth-child(even){background:#efede4}
+blockquote{margin:1.8rem 0;padding:1px 1.25rem;border-left:4px solid #ac582c;background:#f3ead9}
+#study bdi{font:1.19em/1.55 'Times New Roman',serif}#study strong bdi{font-weight:bold}
+#study blockquote bdi{font-size:1.35em}
+@media(max-width:680px){#study{font-size:1.1rem}table{font-size:.9rem;min-width:555px}#study p:first-of-type{font-size:1.16rem}#study .wrap{border-right:2px solid #ba5c36}}
+@media print{main,.mode,#contents{display:none}#paper{padding:0}#study{font-size:11pt}table{font-size:9pt;min-width:0}tr,blockquote{break-inside:avoid}#study h2,#study h3{break-after:avoid}.wrap{overflow:visible!important}a{color:inherit}}
+</style>
+<main id="reader">
+<div class="mode"><a href="#paper">Read the paper ↓</a> <a href="#a-hebrew-manuscript-that-actually-points-the-name-as-yahweh">JTS 8118 · 49v</a> <a href="#8--a-teacher-a-student-and-the-water">The water rite</a></div>
+<header>
+<p class="eyebrow">YHWH &nbsp; / &nbsp; Hebrew Bible</p>
+<h1>Four letters in context</h1>
+<p>Follow a sound across the space between words. Check when a vowel changes, or examine the prefix attached to the Name. Each result comes from one written text.</p>
+</header>
+<nav aria-label="Choose a test"><button data-tab="joins" aria-pressed="true">Across words</button><button data-tab="names" aria-pressed="false">Vowel marks</button><button data-tab="lamed" aria-pressed="false">The prefix</button></nav>
+<section>
+<h2 id="heading"></h2><p id="desc"></p>
+<div class="controls">
+<label>Show<select id="filter"></select></label>
+<label>Find a verse or Hebrew word<input type="search" id="find" dir="auto" placeholder="1Kgs.21.20 or אליהו"></label>
+<button id="clear">Reset</button>
+</div>
+</section>
+<div class="pager"><strong id="count" aria-live="polite"></strong><button id="prev">Previous</button><button id="next">Next</button></div>
+<div id="list"></div><noscript>JavaScript is required for the filters. The same rows are available in the three TSV files.</noscript>
+<footer>
+<details open><summary>How to read a row</summary>
+<p id="legend"></p>
+<p>Use the book abbreviations displayed in the rows. Search ignores Hebrew points. Words are numbered within a verse from 1. Verse divisions can differ in English Bibles. Results follow alphabetical file order, then text order.</p>
+</details>
+<p>Original work of the Open Scriptures Hebrew Bible available at <a href="https://github.com/openscriptures/morphhb">https://github.com/openscriptures/morphhb</a>. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> for the annotations. We retain word boundaries and add comparison labels. Westminster Leningrad Codex via <a href="https://github.com/openscriptures/morphhb/tree/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc">Open Scriptures Hebrew Bible</a>. Accents and punctuation removed. These are occurrences in one transcription. These comparisons cannot establish what individual speakers intended.</p>
+<p>Nova Nagel and Arch Nagel · The tables and reader work offline. Opening external sources requires an internet connection.</p>
+</footer>
+</main>
+<div id="paper">
+<div class="mode"><a href="#reader">↑ Evidence reader</a><a href="#contents">Contents</a><a href="#13--what-can-we-say-aloud">Conclusion</a></div>
+<div id="study">@@PAPER@@</div>
+<div class="mode"><a href="#paper">↑ Paper</a><a href="#reader">↑ Compare the verses</a></div>
+</div>
+<script>
+const data=@@CORPUS@@;
+const $=s=>document.getElementById(s), all=()=>true, mixed=new Set(), seen=new Map();
+for(const [r,,,c,v] of data.names){if(seen.has(r)&&v!==seen.get(r)) mixed.add(r);seen.set(r,v)}
+const bare=s=>s.normalize('NFD').replace(/[\u0591-\u05c7]/g,'').toLowerCase();
+const sections={
+ joins:['Where does the word end?',
+ 'Read from right to left. The highlighted letters spell YHWH across a word boundary. Compare 1Kgs.18.36 with 1Kgs.21.20, where the second word begins a question.',
+ 'Each pair ends its first word with YHW and starts the second with H. A vowel match allows yod with or without doubling. “Prophet” checks the spelling of the second word.',
+ [['All joins',all],['Matches yāhû ha',r=>r[6]==='1'],['Other points or unpointed',r=>r[6]==='0'],['Match with “the prophet”',r=>r[6]+r[7]==='11'],['Match without “the prophet”',r=>r[6]+r[7]==='10'],['Elijah or Isaiah + “the prophet”',r=>r[6]+r[7]==='11'&&/(אליהו|ישעיהו)$/.test(bare(r[2]))]]],
+ names:['Read the neighboring words',
+ 'Judges 16:28 has two pointings of the same name. Search Judg.16.28 or show all verses where both occur. Try the two exceptions to the adjacency rule.',
+ 'Each row shows the Name and one word on either side where available. Qamats and ḥiriq refer to the point beneath waw. The holam label records the dot over the first he. A neighbor classified as Adonai must end in אדני with qamats under nun.',
+ [['All occurrences',all],['Both marks in one verse',r=>mixed.has(r[0])],['Adonai with qamats on YHWH',r=>r[3].includes('Adonai')&&r[4]==='q'],['After Adonai',r=>r[3]==='after-Adonai'],['Before Adonai',r=>r[3]==='before-Adonai'],['Other ADNY neighbor',r=>r[3].includes('other')],['Ḥiriq on waw',r=>r[4]==='i'],['Qamats on waw',r=>r[4]==='q'],['Holam present',r=>r[5]==='1'],['Exact unprefixed יְהֹוָה',r=>r[2]==='יְהֹוָה'.normalize('NFD')]]],
+ lamed:['A clue outside the Name',
+ 'Compare the highlighted lamed in the three groups. The usual reading of the Name follows Adonai here. The eight selected personal names begin with Yəho- when read alone.',
+ 'Only one initial lamed is allowed, with no other prefix. The written group לאדני is split by its vowel beneath nun. The other ADNY cases are kept as a separate control.',
+ [['All comparisons',all],['YHWH',r=>r[3]==='YHWH'],['Adonai',r=>r[3]==='Adonai'],['Yəho- names',r=>r[3]==='control'],['Other ADNY',r=>r[3]==='other-adny']]]
+};
+let tab='joins',page=0;
+const size=12;
+function render(){
+ const query=bare($('find').value.trim()), test=sections[tab][3][$('filter').selectedIndex][1];
+ const rows=data[tab].filter(r=>test(r)&&(!query||bare(r[0]).includes(query)||bare(words(r).join(' ')).includes(query)));
+ const first=page*size;
+ $('count').textContent=rows.length? (first+1)+'–'+Math.min(first+size,rows.length)+' of '+rows.length.toLocaleString('en-US'):'No matching rows';
+ $('prev').disabled=!page;$('next').disabled=first+size>=rows.length;$('list').replaceChildren();
+ for(const r of rows.slice(first,first+size)){
+  const a=document.createElement('article');
+  const ref=document.createElement('div'),label=document.createElement('b'),pos=document.createElement('small');
+  label.textContent=r[0];pos.textContent=(tab==='joins'?'First word ':'Word ')+r[1];ref.append(label,pos);
+  const heb=document.createElement('div'),note=document.createElement('div');
+  heb.className='he';heb.lang='he';note.className='note';
+  function mark(s){const m=document.createElement('mark');m.textContent=s;heb.append(m)}
+  if(tab==='joins'){
+   const i=r[2].length-r[4].length;
+   heb.append(r[2].slice(0,i));mark(r[4]);heb.append(' ');mark(r[5]);heb.append(r[3].slice(r[5].length));
+   note.textContent=(r[6]==='1'?'Vowel match':'Different or missing points')+(r[7]==='1'?' · prophet':'');
+  }else if(tab==='names'){
+   heb.append(r[6]+' ');mark(r[2]);heb.append(' '+r[7]);
+   note.textContent=(r[4]==='q'?'Qamats':'Ḥiriq')+(r[5]==='1'?' · holam':'');
+  }else{
+   mark(r[4]);heb.append(r[2].slice(r[4].length));note.textContent=({control:'Yəho- name','other-adny':'Other ADNY'})[r[3]]||r[3];
+  }
+  a.append(ref,heb,note);$('list').append(a)
+ }
+}
+function words(r){return tab==='names'?[r[6],r[2],r[7]]:tab==='joins'?[r[2],r[3]]:[r[2]]}
+function choose(k){
+ tab=k;page=0;$('find').value='';
+ document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(k===b.dataset.tab)));
+ const [h,d,l,f]=sections[k];
+ $('heading').textContent=h;$('desc').textContent=d;$('legend').textContent=l;
+ $('filter').replaceChildren(...f.map(([title])=>new Option(title)));render()
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>choose(b.dataset.tab));
+$('find').oninput=$('filter').onchange=()=>{page=0;render()};
+$('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};
+$('clear').onclick=()=>choose(tab);choose(tab);
+</script>
+</html>

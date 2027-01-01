@@ -1,0 +1,307 @@
+{
+  "note": "Signs on Y H W and the state of final H. a=patah, q=qamats, s=segol, e=tsere, i=hiriq, o=holam, :=sheva, -=not assigned here, m=mappiq. Partial sequences preserve stated order, not inferred placement. Selected comparisons only. A row can summarize several sources. These are not independent observations or uniform instructions to speak. See sections 10–11.",
+  "sets": [
+    {
+      "id": "bahya",
+      "source": "Bahya ben Asher on Num 6:27, decoded by Idel 2007",
+      "date": "1290s",
+      "claim": "Ashkenazi tradition received in a whisper",
+      "forms": [
+        [
+          "q",
+          "q",
+          "q",
+          "-"
+        ],
+        [
+          "q",
+          "o",
+          "e",
+          "-"
+        ],
+        [
+          "i",
+          ":",
+          "o",
+          "-"
+        ]
+      ],
+      "seen": "Naples 1492, Inc. hebr. 58 f.185v and 2 f.181v. Vowels inferred using Idel 2007."
+    },
+    {
+      "id": "ibn_gaon",
+      "source": "Shem Tov ibn Gaon, Keter Shem Tov",
+      "date": "early 14th c.",
+      "claim": "what the Temple priests pronounced",
+      "forms": [
+        [
+          "q",
+          "q",
+          "q",
+          "m"
+        ],
+        [
+          "q",
+          "o",
+          "e",
+          "m"
+        ],
+        [
+          "i",
+          ":",
+          "o",
+          "m"
+        ]
+      ],
+      "seen": "Idel 2007 n. 35, Paris 838 f. 62v by report. Second reading follows his English translation in relocating displaced text. See separate Vatican entry."
+    },
+    {
+      "id": "bahir_treves",
+      "source": "Bahir patterns as pointed in Treves, Naftulei Elohim, Columbia MS 1641 and in the digital text of Recanati, Naso",
+      "date": "16th c. work, copied 1641",
+      "claim": "vocalization according to the Bahir",
+      "forms": [
+        [
+          "a",
+          "a",
+          "a",
+          "-"
+        ],
+        [
+          "a",
+          "o",
+          "e",
+          "-"
+        ],
+        [
+          "i",
+          ":",
+          "o",
+          "-"
+        ]
+      ],
+      "seen": "manuscript image read"
+    },
+    {
+      "id": "cordovero_1",
+      "source": "Cordovero, Pardes Rimmonim 21:9, opinion 1",
+      "date": "1548",
+      "claim": "some vocalize so",
+      "forms": [
+        [
+          "a",
+          "a",
+          "a",
+          "-"
+        ],
+        [
+          "a",
+          "o",
+          "e",
+          "-"
+        ],
+        [
+          "i",
+          ":",
+          "o",
+          "-"
+        ]
+      ],
+      "seen": "Hebrew read"
+    },
+    {
+      "id": "cordovero_2",
+      "source": "Cordovero, Pardes Rimmonim 21:9, opinion 2",
+      "date": "1548",
+      "claim": "some wrote so",
+      "forms": [
+        [
+          "q",
+          "q",
+          "q",
+          "-"
+        ],
+        [
+          "s",
+          "s",
+          "s",
+          "-"
+        ],
+        [
+          "i",
+          ":",
+          "o",
+          "-"
+        ]
+      ],
+      "seen": "Hebrew read"
+    },
+    {
+      "id": "cordovero_3",
+      "source": "Tiqqunei Zohar as reported in Pardes 21:9",
+      "date": "Reported by Cordovero in the 16th century",
+      "claim": "vowels of melekh, malakh, yimlokh",
+      "forms": [
+        [
+          "s",
+          "s",
+          "s",
+          "-"
+        ],
+        [
+          "q",
+          "a",
+          "-",
+          "-"
+        ],
+        [
+          "i",
+          ":",
+          "o",
+          "-"
+        ]
+      ],
+      "seen": "Hebrew read. Second form lists two signs only, placement unspecified. First is described as all segol."
+    },
+    {
+      "id": "vital",
+      "source": "Vital, Sha'ar HaKavanot, Morning Prayers 7",
+      "date": "c. 1600",
+      "claim": "silent intention",
+      "forms": [
+        [
+          "s",
+          "-",
+          "s",
+          "-"
+        ],
+        [
+          "a",
+          "-",
+          "a",
+          "-"
+        ],
+        [
+          "i",
+          ":",
+          "o",
+          "-"
+        ]
+      ],
+      "seen": "Hebrew read"
+    },
+    {
+      "id": "elhanan",
+      "source": "Sod ha-Sodot attributed to Elhanan ben Yaqar, JTS 8118 f. 49v",
+      "date": "13th-century author. See section 11 for dating dispute.",
+      "claim": "Three readings in a discussion of being",
+      "scholem": [
+        "Yahwah",
+        "Yahoweh",
+        "Yahweh"
+      ],
+      "forms": [
+        [
+          "a",
+          ":",
+          "q",
+          "-"
+        ],
+        [
+          "a",
+          "o",
+          "s",
+          "-"
+        ],
+        [
+          "a",
+          ":",
+          "s",
+          "-"
+        ]
+      ],
+      "seen": "Direct image, first qamats and first sign of second form less clear. Compare Scholem, Origins p. 100 n. 83."
+    },
+    {
+      "id": "vatican",
+      "source": "Ibn Gaon, Barb. or. 110 f. 127v and Vat. ebr. 211 f. 108r, 214 f. 150r and 434 f. 68v",
+      "date": "Multiple copies",
+      "claim": "Shorter wording. First sign in second form unstated.",
+      "seen": "Direct images. In the third, the description of the middle sign as reduced is represented here by sheva following the parallel. No assignment to final he in this coding.",
+      "forms": [
+        [
+          "q",
+          "q",
+          "q",
+          "-"
+        ],
+        [
+          "-",
+          "o",
+          "e",
+          "-"
+        ],
+        [
+          "i",
+          ":",
+          "o",
+          "-"
+        ]
+      ]
+    },
+    {
+      "id": "milan",
+      "source": "Keter Shem Tov associated with Abraham Axelrod",
+      "date": "Versions reported in 2007",
+      "claim": "Variant triple reading",
+      "seen": "Milan reading via Idel scan 11, n. 63. Catalogue numbers differ in body and note.",
+      "forms": [
+        [
+          "q",
+          "q",
+          "q",
+          "-"
+        ],
+        [
+          "q",
+          "o",
+          "e",
+          "-"
+        ],
+        [
+          "a",
+          ":",
+          "q",
+          "-"
+        ]
+      ]
+    },
+    {
+      "id": "print",
+      "source": "Keter Shem Tov associated with Abraham Axelrod",
+      "date": "Versions reported in 2007",
+      "claim": "Variant triple reading",
+      "seen": "Amudei ha-Qabbalah via Idel scan 11, n. 58.",
+      "forms": [
+        [
+          "a",
+          "a",
+          "a",
+          "-"
+        ],
+        [
+          "a",
+          "o",
+          "a",
+          "-"
+        ],
+        [
+          "a",
+          ":",
+          "a",
+          "-"
+        ]
+      ]
+    }
+  ]
+}
