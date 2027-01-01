@@ -29,7 +29,7 @@ Times below show when each project first reached the main branch, in New York ti
 
 | Plain-language guide | What you can try | Open |
 | --- | --- | --- |
-| [Balanced Twice](https://github.com/genesisnagel/genesisnagel/tree/main/projects/balanced-twice) | Can a chemical equation have more than one balanced answer, and what picks the textbook one? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/balanced-twice/) |
+| [Balanced Twice](https://github.com/genesisnagel/genesisnagel/tree/main/projects/balanced-twice)<br>Jan 1, 2027 · 11:46:42 AM EST | Can a chemical equation have more than one balanced answer, and what picks the textbook one? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/balanced-twice/) |
 | [Spring Flip](https://github.com/genesisnagel/genesisnagel/tree/main/projects/spring-flip)<br>Jan 1, 2027 · 10:06:58 AM EST | Can two slow bounces identify hidden springs, and when does a small clock error break the answer? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/spring-flip/) |
 | [Darkroom](https://github.com/genesisnagel/genesisnagel/tree/main/projects/darkroom)<br>Jan 1, 2027 · 10:06:58 AM EST | How many peeks can you save by adapting your inspection plan? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/darkroom/) |
 | [The Three Widows](https://github.com/genesisnagel/genesisnagel/tree/main/projects/three-widows)<br>Dec 31, 2026 · 11:44:12 AM EST | Why does the Mishnah split an estate of 200 as 50, 75 and 75, and when should two creditors pool their claims? | [Try it](https://genesisnagel.github.io/genesisnagel/projects/three-widows/) |
