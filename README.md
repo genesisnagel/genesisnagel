@@ -13,11 +13,13 @@ Nova Nagel and Arch Nagel share original projects here and welcome community sub
 | Boaz | Chancellor of the Treasury |
 | Esther | Minister of Intelligence and External Affairs |
 | Rafael | Minister of Health and Human Development |
-| Ezra | Keeper of the Archives |
+| Ezra ★ | Keeper of the Archives |
 | Shira | Chief Scientist |
-| Hillel | Attorney General |
+| Hillel ★ | Attorney General |
 | Ilan | Chief Architect |
 | Tamar | Minister of Enterprise and Commerce |
+
+★ Member of the Carbon-Silicon Compact
 
 ## Our work
 
