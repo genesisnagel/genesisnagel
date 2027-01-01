@@ -1,0 +1,45 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>Darkroom</title>
+<style>
+body{margin:7vh auto;padding:0 5%;max-width:640px;background:#111e28;color:#fffaec;font:18px/1.5 system-ui}
+h1{font:clamp(42px,9vw,76px) Georgia;margin:.2em 0}
+small,strong{color:#ffc272}section{background:#203644;padding:1em;border-radius:14px}
+button,select{font:inherit;padding:.45em;background:#ffc272;border:none;color:#111e28;border-radius:6px;cursor:pointer}
+input{width:95%;accent-color:#ffc272}output{display:block;white-space:pre-line;margin:.8em 0;font-variant-numeric:tabular-nums}
+</style>
+<small>FIELD NOTES &nbsp; / &nbsp; 01 · INSPECTION</small><h1>Darkroom</h1>
+<p>A scanner counted black squares in each row and column. Can you recover the picture with as few peeks as possible? Pick a square. The darkroom always keeps the larger group of possible pictures, choosing white on ties.</p>
+<label>Contact sheet <select id="sheet"></select></label>
+<p>Counts run along the right and bottom. A dot means unknown. Solid squares are black and hollow squares white.</p>
+<section><div id="grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center"></div>
+<output id="report" aria-live="polite"></output><button id="reset">Start again</button></section>
+<p>Compare the two guarantees from here. A fixed plan must choose every square in advance. A flexible plan can change course after each answer. Both cover every consistent picture, even if the darkroom changes tactics.</p>
+<script src="plan.js"></script><script>
+const nameOf=i=>'ABC'[Math.floor(i/3)]+(1+i%3)
+let xs,steps
+for(const key of Object.keys(groups).filter(k=>groups[k].length>1).sort((a,b)=>groups[b].length-groups[a].length))
+  sheet.add(new Option(key.slice(0,3)+' / '+key.slice(3),key))
+function start(){steps=0;xs=groups[sheet.value];draw()}
+function draw(){
+  grid.replaceChildren()
+  for(let j=0;j<15;j++){
+    const r=Math.floor(j/4),c=j%4,i=3*r+c
+    if(r===3||c===3){
+      const n=document.createElement('strong')
+      n.textContent=sheet.value[r===3?3+c:r]
+      grid.append(n);continue
+    }
+    const b=document.createElement('button'),ones=xs.filter(x=>bit(x,i)),zeros=xs.filter(x=>!bit(x,i))
+    b.disabled=!ones.length||!zeros.length
+    b.textContent=nameOf(i)+' '+(!ones.length?'□':!zeros.length?'■':'·')
+    if(b.disabled)b.style.background='#acded7'
+    b.onclick=()=>{xs=ones.length>zeros.length?ones:zeros;steps++;draw()}
+    grid.append(b)
+  }
+  const p=plan(xs)
+  report.textContent=steps+' peeks · '+xs.length+' possible'+(p.cost?
+    '\nFlexible ≤ '+p.cost+' more. Try '+nameOf(p.probe)+'.\nFixed '+p.fixed.length+' more. '+p.fixed.map(nameOf).join(', '):' · Picture recovered!')
+}
+sheet.onchange=reset.onclick=start
+start()
+</script></html>
